@@ -8,11 +8,14 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v5 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v6 (10/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v6 · 10/12/2026
+- Arreglado: «Enviar en PDF» decía que el generador se estaba cargando y no hacía nada. Pasaba cuando la carpeta `lib/` no estaba subida a GitHub. Ahora el generador de PDF va dentro de `index.html` y la carpeta `lib/` ya no hace falta.
 
 ### v5 · 10/12/2026
 - Al añadir un producto se puede escribir una **nota corta** (hasta 80 caracteres): marca, talla, para quién… Se ve debajo del producto, en el PDF y en el texto de WhatsApp. Se puede cambiar después tocando el producto.
@@ -28,7 +31,7 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - **Campana de novedades** en la cabecera, con el número de cambios de otras personas desde tu última visita.
 - **Avisos en el móvil** cuando alguien cambia una lista (ver límites más abajo).
 - Al entrar con una invitación, si ya usas la app en otro móvil, puedes elegir **«Soy …»** para seguir con el mismo nombre.
-- El PDF funciona sin conexión (la librería va incluida en `lib/`).
+- El PDF funciona sin conexión.
 
 ### v3 · 10/12/2026
 - Logo nuevo: la bolsa amarilla con el listado, sin escudo.
@@ -50,14 +53,13 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 | `sw.js` | Guarda la app en el móvil para que funcione sin cobertura y gestiona los avisos. |
 | `manifest.webmanifest` | Nombre, colores e icono al instalarla. |
 | `icons/` | Icono de la app y logo (`logo-nombre.png` es el logo con el nombre debajo). |
-| `lib/jspdf.umd.min.js` | Librería para crear los PDF. |
 | `supabase.sql` | Tabla y funciones para compartir entre la familia. |
 | `README.md` | Este documento. |
 
 ## 1. Publicar la app en GitHub Pages
 
 1. En github.com crea un repositorio **público** llamado `shoplist360`.
-2. **Add file → Upload files**: sube el **contenido** de la carpeta (`index.html` y `sw.js` en la raíz) y las carpetas `icons/` y `lib/`. **Commit changes**.
+2. **Add file → Upload files**: sube el **contenido** de la carpeta (`index.html` y `sw.js` en la raíz) y la carpeta `icons/`. **Commit changes**.
 3. **Settings → Pages → Deploy from a branch → main / (root) → Save**.
 4. En 1–2 minutos estará en `https://TU_USUARIO.github.io/shoplist360/`.
 
@@ -146,7 +148,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 7. Publicar una versión nueva
 
 1. Sube el `index.html` nuevo (y lo que haya cambiado) a GitHub.
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v6`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v7`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
