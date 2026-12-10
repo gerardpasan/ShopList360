@@ -9,11 +9,26 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v10 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v12 (10/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v12 · 10/12/2026
+- Arreglado: quien ya tenía la app instalada no podía unirse a un grupo, porque el enlace de WhatsApp se abría en el navegador y no en la app (en iPhone, siempre; en Android, cuando WhatsApp usa su navegador interno).
+- **Pegar invitación dentro de la app**: Grupos → **Tengo una invitación** → **Pegar invitación** (vale el mensaje entero de WhatsApp). Sale el aviso para unirse.
+- Si el enlace se abre en el navegador, la página explica «¿Ya tienes ShopList360 instalada?» con el botón **Copiar invitación** y los pasos.
+- El mensaje de invitación de WhatsApp incluye esas instrucciones.
+- Nuevo apartado en Ayuda: «Me han invitado y se abrió en el navegador».
+
+### v11 · 10/12/2026
+- **Recorrido inicial**: la primera vez que alguien abre la app (al empezar, al entrar con una invitación o en el ejemplo) ve 6 pantallas que explican lo básico. Se puede saltar y volver a ver desde Ayuda.
+- **Pestaña Ayuda** (manual): 16 apartados con todo lo que se puede hacer, buscador y problemas frecuentes.
+- **Eliminar productos dejando registro**:
+  - En el producto, **Eliminar** (antes «Quitar») lo quita de la lista; queda en la Actividad y se puede deshacer. Opción «no volver a sugerirlo».
+  - En «Ver todos» / «Gestionar productos de otras veces», la **✕** quita un producto de las sugerencias. Los eliminados se pueden **recuperar** desde «Eliminados de las sugerencias».
+  - Todo queda anotado en la Actividad.
 
 ### v10 · 10/12/2026
 - Arreglado: en Android solo salía «Añadir a pantalla de inicio» y sin logo. Causa: la carpeta `icons/` no estaba en GitHub (desde el móvil no se pueden subir carpetas) y, al faltar los iconos, el service worker fallaba entero.
@@ -191,7 +206,19 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
 2. Borra el acceso directo sin logo que se creó antes (mantén pulsado → Quitar).
 3. Abre la dirección en **Chrome** (no dentro de WhatsApp), recarga la página dos veces con internet y vuelve a pulsar **Descarga App** → **Instalar app** (o menú ⋮ → **Instalar aplicación**).
 
-## 4. Grupos: quién ve cada cesta
+## 4. Recorrido inicial y manual
+
+- La primera vez que se abre la app sale un **recorrido** de 6 pantallas (Saltar / Anterior / Siguiente). Solo sale una vez por móvil.
+- La pestaña **Ayuda** tiene el **manual** completo con buscador y el botón **Ver el recorrido inicial**.
+- Si añades funciones nuevas, actualiza también los textos del manual (en `index.html`, lista `MANUAL`) y, si hace falta, del recorrido (`TOUR`).
+
+## 4b. Eliminar productos
+
+- **De una lista**: toca el producto → **Eliminar**. Queda anotado en la Actividad y se puede deshacer. Si marcas «no volver a sugerirlo», tampoco saldrá en las sugerencias.
+- **De las sugerencias** («Comprados otras veces»): en la cesta, «Ver todos» → **✕**. Los eliminados se ven en «Eliminados de las sugerencias» y se pueden **recuperar**.
+- Las sugerencias son personales: eliminarlas no afecta a los demás.
+
+## 4c. Grupos: quién ve cada cesta
 
 - Cada cesta pertenece a **un grupo** (o es privada, «Solo yo»). Solo los miembros de ese grupo la ven.
 - Para que una cesta la vean solo algunas personas, créala con **«+ Nuevo grupo…»** y marca a quién invitar. Ejemplo: «Regalo de Iris» en un grupo «Sorpresa Iris» con Pau, sin Iris.
@@ -208,6 +235,15 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
    - Muestra el total, cuánto toca a cada uno y **quién paga cuánto a quién**.
 4. **Quién participa**: elige entre quiénes se divide (por defecto, todo el grupo).
 5. **Enviar reparto** por WhatsApp, o envía el PDF de la cesta, que incluye el reparto.
+
+## 5b. Si la invitación se abre en el navegador y no en la app
+
+WhatsApp suele abrir los enlaces en el navegador, y la app instalada no se entera (en iPhone las apps instaladas desde la pantalla de inicio nunca se abren desde un enlace). Para unirse desde la app:
+1. En la página que se abrió, pulsar **Copiar invitación** (o copiar el mensaje entero de WhatsApp).
+2. Abrir ShopList360 desde su icono.
+3. **Grupos → Tengo una invitación → Pegar invitación**, y luego **Unirme**.
+
+Quien todavía no tiene la app puede unirse directamente en el navegador y después instalarla con el botón amarillo de la flecha.
 
 ## 6. Invitar a una cesta
 
@@ -258,7 +294,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 11. Publicar una versión nueva
 
 1. Sube los archivos nuevos a GitHub (a la raíz).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v11`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v13`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
