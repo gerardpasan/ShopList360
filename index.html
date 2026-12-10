@@ -20,20 +20,32 @@
 :root{color-scheme:dark;--fc:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--bg:#04112b;--ink:#e5ebf5;--mut:#9fb3d6;--pan:#0a1d44;--edge:#1e3a6e;--in:#061633;--navy:#002b66;--sec:#0f2a5c;--secb:#2a4a85;--yel:#ffcc00;--ok:#10b981;--okl:#34d399;--red:#ef4444;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fc);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fc);overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:var(--fc);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(28px,6.5vw,40px);text-wrap:balance}h2{font-size:22px}h3{font-size:19px}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
 .note{font-size:14px;color:var(--mut);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* cabecera */
-.top{background:var(--navy);border-bottom:3px solid var(--yel);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:40}
+.top{background:var(--navy);border-bottom:3px solid var(--yel);padding-top:env(safe-area-inset-top);position:fixed;top:0;left:0;right:0;z-index:40}
+body{padding-top:var(--hh,72px)}
+.ib{position:relative;flex:none;width:42px;height:42px;border-radius:12px;background:var(--sec);border:1px solid var(--secb);color:var(--yel);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib .badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font:800 12px/20px var(--fc);text-align:center}
+.hr{display:flex;align-items:center;gap:8px}
+.ver{text-align:center;font-size:11px;color:var(--mut);padding:0 0 4px;letter-spacing:.3px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;border:2px solid var(--edge);background:var(--in);color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.opt b{font:800 18px var(--fc)}.opt span{font-size:14px;color:var(--mut)}
+.opt[aria-pressed=true]{border-color:var(--yel);background:#1a2a12;background:var(--sec)}
+.opt[aria-pressed=true] b{color:var(--yel)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:380px){.opts{grid-template-columns:1fr}.brand b{font-size:22px}}
 .top .wrap{display:flex;align-items:center;gap:8px 12px;min-height:62px;flex-wrap:wrap;padding-block:8px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;text-decoration:none}
 .brand svg{width:44px;height:44px;flex:none}
 .brand b{font:800 25px/1 var(--fc);letter-spacing:-.02em}
 .brand b i{font-style:normal;color:var(--yel)}
-.brand small{display:block;font:600 11px/1.3 var(--fc);letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}
+.brand small{display:flex;align-items:center;gap:6px;margin-top:4px;font:600 12px/1.3 var(--fc);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--sec);color:var(--mut)}
 .pill.ok{background:#064e3b;color:#6ee7b7}
 .pill.bad{background:#3b2a05;color:var(--yel)}
@@ -47,7 +59,7 @@ h1{font-size:clamp(28px,6.5vw,40px);text-wrap:balance}h2{font-size:22px}h3{font-
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#062b16}
 .btn.ghost{background:transparent}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
-.btn.wide{width:100%}
+.btn.wide{width:100%;white-space:normal;text-align:center;padding-block:8px;line-height:1.25}
 input,select,textarea{font:16px var(--fc);color:var(--ink);background:var(--in);border:1px solid var(--edge);border-radius:8px;padding:9px 10px;min-height:44px;width:100%;color-scheme:dark}
 textarea{min-height:90px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -109,7 +121,7 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
 @media(max-width:420px){.add{grid-template-columns:minmax(0,1fr) 60px auto}.add .btn{padding:0 12px}}
 /* pestañas, hojas y avisos */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid var(--secb);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 6px 4px}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:var(--ink);text-decoration:none;font:700 14px var(--fc)}
 .tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current=page]{background:var(--yel);color:var(--navy)}
@@ -118,7 +130,7 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
 .sheet{width:min(100%,560px);max-height:92svh;overflow:auto;background:var(--pan);border:1px solid var(--edge);border-top:3px solid var(--yel);border-radius:16px 16px 0 0;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
 .sheet header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 @media(min-width:700px){.scrim{align-items:center}.sheet{border-radius:16px}}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--yel);color:var(--navy);padding:8px 8px 8px 16px;border-radius:12px;font-weight:700;max-width:calc(100vw - 32px);display:none;align-items:center;gap:12px}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--yel);color:var(--navy);padding:8px 8px 8px 16px;border-radius:12px;font-weight:700;max-width:calc(100vw - 32px);display:none;align-items:center;gap:12px}
 #toast.on{display:flex}
 #toast button{background:var(--navy);border:0;border-radius:8px;color:var(--yel);font:800 14px var(--fc);min-height:36px;padding:0 12px;cursor:pointer}
 </style>
@@ -129,10 +141,12 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
  <a class="brand" href="#cestas" aria-label="ShopList360, ir a cestas">
   <svg viewBox="0 0 192 192" aria-hidden="true"><g transform="translate(-53 -43) scale(1.55)"><path d="M78 60V52a18 18 0 0 1 36 0v8" stroke="#ffcc00" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M48 58H144L136 142H56Z" fill="#ffcc00" stroke="#ffcc00" stroke-width="6" stroke-linejoin="round"/><circle cx="72" cy="80" r="8" fill="#ef4444"/><path d="M67.5 80.2l3.2 3.2 6-6.4" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 80h36" stroke="#002b66" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="102" r="7" fill="none" stroke="#002b66" stroke-width="4"/><path d="M88 102h36" stroke="#002b66" stroke-width="7" stroke-linecap="round"/><circle cx="72" cy="124" r="7" fill="none" stroke="#002b66" stroke-width="4"/><path d="M88 124h26" stroke="#002b66" stroke-width="7" stroke-linecap="round"/></g></svg>
 
-  <span><b>ShopList<i>360</i></b><small>by GpM1978<span id="grpName"></span></small></span>
+  <span><b>ShopList<i>360</i></b><small><span class="pill" id="status" role="status"></span><span id="grpName"></span></small></span>
  </a>
- <span class="pill" id="status" role="status"></span>
- <button class="btn sm pri" id="installBtn" hidden>Descarga App</button>
+ <div class="hr">
+ <button class="ib" id="bellBtn" data-act="bell" aria-label="Novedades" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellN" hidden></span></button>
+ <button class="ib" data-act="shareApp" aria-label="Compartir la app"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/></svg></button>
+ <button class="btn sm pri" id="installBtn" hidden>Descarga App</button></div>
 </div></header>
 
 <div class="demo" id="demoBar" hidden><div class="wrap"><span>Estás viendo datos de ejemplo.</span><button class="btn sm" data-act="endDemo">Empezar de verdad</button></div></div>
@@ -144,12 +158,14 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
  <a href="#cestas" data-tab="cestas"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>Cestas</a>
  <a href="#actividad" data-tab="actividad"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</a>
  <a href="#familia" data-tab="familia"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></svg>Familia</a>
-</div></nav>
+</div><div class="ver" id="ver"></div></nav>
 <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Deshacer</button></div>
 
+<script src="lib/jspdf.umd.min.js" defer></script>
 <script>
 {
+const APP_VERSION='v4',APP_DATE='10/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -222,18 +238,18 @@ async function rpc(fn,body){const r=await fetch(cfg.sync.url.replace(/\/+$/,'')+
  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error((r.status===404?'Falta instalar supabase.sql':'Error '+r.status)+(m?': '+m:''))}return r.json()}
 async function sync(force){
  if(!cfg||cfg.demo||!cfg.sync||syncing)return;if(!navigator.onLine){status();return}
- syncing=true;status();let changed=false;
+ syncing=true;status();let changed=false;const fresh=[],first=!cfg.cursor;
  try{const g=cfg.grupo.id;
   while(pend.length){const chunk=pend.slice(0,200),ids=new Set(chunk);const filas=EV.filter(e=>ids.has(e.id)&&!e.priv).map(e=>({id:e.id,datos:e}));
    if(filas.length)await rpc('sl360_push',{g,filas});pend=pend.filter(id=>!ids.has(id));save()}
   const have=new Set(EV.map(e=>e.id));
   for(let i=0;i<40;i++){const rows=await rpc('sl360_pull',{g,desde:cfg.cursor||0});
-   for(const x of rows){if(x.datos&&!have.has(x.datos.id)){EV.push(x.datos);have.add(x.datos.id);changed=true}cfg.cursor=Math.max(cfg.cursor||0,+x.n)}
+   for(const x of rows){if(x.datos&&!have.has(x.datos.id)){if(!first)x.datos.r=Date.now();EV.push(x.datos);have.add(x.datos.id);changed=true;if(!first&&x.datos.a!==cfg.yo.id)fresh.push(x.datos)}cfg.cursor=Math.max(cfg.cursor||0,+x.n)}
    if(rows.length<500)break}
   lastSync=Date.now();syncErr=''}
  catch(err){syncErr=navigator.onLine?(err.message||'No se pudo sincronizar'):''}
- finally{syncing=false;save();if(changed){build();render()}else status()}}
-setInterval(()=>{if(document.visibilityState==='visible')sync()},15000);
+ finally{syncing=false;save();if(changed){build();render();if(cfg.yo&&!$('scrim').classList.contains('on'))avisar(fresh.filter(e=>e.k!=='miembro.editar'))}else status()}}
+setInterval(()=>{if(document.visibilityState==='visible'||Date.now()-(sync.bg||0)>60000){sync.bg=Date.now();sync()}},15000);
 addEventListener('online',()=>{status();sync()});addEventListener('offline',status);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
 
@@ -259,15 +275,16 @@ const shHead=t=>`<header><h2>${esc(t)}</h2><button class="btn sm ghost" data-act
 const seg=(name,opts,val)=>`<div class="seg" role="group" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${esc(l)}</button>`).join('')}</div>`;
 const segVal=n=>$('sheet').querySelector(`[data-seg="${n}"] [aria-pressed=true]`)?.dataset.v;
 const memberOpts=sel=>`<option value="">Cualquiera</option>`+Object.values(M.miembros).map(m=>`<option value="${esc(m.id)}"${m.id===sel?' selected':''}>${esc(m.nombre)}${m.id===cfg.yo.id?' (yo)':''}</option>`).join('');
-const tipoTxt=c=>c.tipo==='puntual'?'Un solo uso'+(c.fecha?' · '+fecha(c.fecha):''):'Siempre abierta';
+const tipoTxt=c=>c.tipo==='puntual'?'Cesta especial'+(c.fecha?' · '+fecha(c.fecha):''):'Compra semanal';
+const tipoTag=c=>c.tipo==='puntual'?`<span class="tag r">${esc(tipoTxt(c))}</span>`:`<span class="tag g">Compra semanal</span>`;
 
 /* ---------- routing ---------- */
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('cesta-'))return{v:'cesta',id:h.slice(6)};return{v:['actividad','familia'].includes(h)?h:'cestas'}};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
-function render(){status();
+function render(){status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';
  if(!cfg){$('tabs').hidden=true;$('grpName').textContent='';$('view').innerHTML=vWelcome();return}
- $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=M.grupo?' · '+M.grupo:'';
+ $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=M.grupo||'';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
  $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vFamilia():vCestas();
  $('installBtn').hidden=!(deferredInstall||isIOS())||isStandalone()}
@@ -286,16 +303,16 @@ function vWelcome(){const inv=pendingInvite();return `<div class="stack" style="
 
 function cCard(c){const its=items(c.id),done=its.filter(i=>i.hecho).length,tot=its.length;const ppl=[...new Set(its.map(i=>i.addPor).concat(its.filter(i=>i.por).map(i=>i.por)))].slice(0,5);
  return `<button class="ccard" data-open="${esc(c.id)}"><div class="t"><h3>${esc(c.nombre)}</h3><div class="avs">${ppl.map(av).join('')}</div></div>
- <div class="row" style="gap:6px">${c.tipo==='puntual'?`<span class="tag r">${esc(tipoTxt(c))}</span>`:`<span class="tag g">Siempre abierta</span>`}${c.privada?'<span class="tag">Privada</span>':''}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}</div>
+ <div class="row" style="gap:6px">${tipoTag(c)}${c.privada?'<span class="tag">Privada</span>':''}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}</div>
  <span class="note">${tot?`${tot-done} por comprar · ${done} en el carro`:'Vacía'}</span>${tot?`<div class="bar"><i style="width:${Math.round(done/tot*100)}%"></i></div>`:''}</button>`}
 function vCestas(){const cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c));
  const ab=cs.filter(c=>c.estado==='activa'&&c.tipo!=='puntual').sort((a,b)=>b.toca-a.toca);
  const pu=cs.filter(c=>c.estado==='activa'&&c.tipo==='puntual').sort((a,b)=>(a.fecha||'9')<(b.fecha||'9')?-1:1);
  const ce=cs.filter(c=>c.estado==='cerrada').sort((a,b)=>b.cerradaEn-a.cerradaEn);
  return `<div class="sec"><button class="btn pri wide" data-act="nueva">+ Nueva cesta</button></div>
- ${!cs.length?`<div class="empty"><h2>Aún no hay cestas</h2><p>Empieza por la compra de cada semana o por algo puntual.</p><div class="row" style="justify-content:center"><button class="btn" data-act="quick" data-n="Compra semanal" data-t="abierta">Compra semanal</button><button class="btn" data-act="quick" data-n="Regalos de Navidad" data-t="puntual">Regalos de Navidad</button></div></div>`:''}
- ${ab.length?`<section class="sec"><header><h2>Siempre abiertas <span class="n">${ab.length}</span></h2></header><div class="list">${ab.map(cCard).join('')}</div></section>`:''}
- ${pu.length?`<section class="sec"><header><h2>De un solo uso <span class="n">${pu.length}</span></h2></header><div class="list">${pu.map(cCard).join('')}</div></section>`:''}
+ ${!cs.length?`<div class="empty"><h2>Aún no hay cestas</h2><p>Crea la compra de cada semana o una cesta especial para algo concreto: regalos, una fiesta, un viaje…</p><div class="row" style="justify-content:center"><button class="btn" data-act="nueva" data-t="abierta">Compra semanal</button><button class="btn" data-act="nueva" data-t="puntual">Cesta especial</button></div></div>`:''}
+ ${ab.length?`<section class="sec"><header><h2>Compra semanal <span class="n">${ab.length}</span></h2></header><div class="list">${ab.map(cCard).join('')}</div></section>`:''}
+ ${pu.length?`<section class="sec"><header><h2>Cestas especiales <span class="n">${pu.length}</span></h2></header><div class="list">${pu.map(cCard).join('')}</div></section>`:''}
  ${ce.length?`<section class="sec"><details><summary><h2>Cerradas <span class="n">${ce.length}</span></h2></summary><p class="note" style="margin:4px 0 10px">Ábrelas para repasar quién compró qué o para hacer una copia.</p><div class="list">${ce.map(cCard).join('')}</div></details></section>`:''}`}
 
 function itemRow(i,c){const enc=i.enc&&who(i.enc);
@@ -310,8 +327,8 @@ function vCesta(id){const c=M.cestas[id];if(!c||c.borrada||!isMine(c))return `<d
  const cerrada=c.estado==='cerrada';
  return `<div class="sec"><a class="btn sm ghost" href="#cestas">← Cestas</a></div>
  <div class="stack" style="gap:8px"><h1>${esc(c.nombre)}</h1>
- <div class="row" style="gap:6px">${c.tipo==='puntual'?`<span class="tag r">${esc(tipoTxt(c))}</span>`:`<span class="tag g">Siempre abierta</span>`}${c.privada?'<span class="tag">Privada · solo tú</span>':'<span class="tag">Compartida con la familia</span>'}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}${cerrada?'<span class="tag r">Cerrada</span>':''}</div>
- <div class="row"><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar por WhatsApp</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button></div></div>
+ <div class="row" style="gap:6px">${tipoTag(c)}${c.privada?'<span class="tag">Privada · solo tú</span>':'<span class="tag">Compartida con la familia</span>'}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}${cerrada?'<span class="tag r">Cerrada</span>':''}</div>
+ <div class="row"><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button><button class="btn sm red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar</button></div></div>
  ${cerrada?`<div class="zone" style="margin-top:16px"><p style="margin:0">Cerrada por ${esc(who(c.cerradaPor).nombre)} el ${esc(when(c.cerradaEn))}. Puedes reabrirla o hacer una copia para repetirla.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="reabrir" data-id="${esc(id)}">Reabrir</button></div></div>`:`
  <form class="sec" id="addF" data-id="${esc(id)}"><div class="add"><input id="addN" list="catList" placeholder="Añadir producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text"><button class="btn pri">Añadir</button></div>
  <datalist id="catList">${catalogo().slice(0,300).map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></form>
@@ -323,7 +340,7 @@ function vCesta(id){const c=M.cestas[id];if(!c||c.borrada||!isMine(c))return `<d
  <div class="list">${hec.map(i=>itemRow(i,c)).join('')}</div></section>`:''}
  <section class="sec"><details><summary><h2>Qué ha pasado aquí <span class="n">${acts.length}</span></h2></summary><div class="feed">${acts.map(evLine).join('')||'<p class="note">Sin movimientos.</p>'}</div></details></section>`}
 
-const VERB={'cesta.crear':'creó la cesta','cesta.editar':'cambió los datos de','cesta.cerrar':'cerró','cesta.reabrir':'reabrió','cesta.borrar':'borró','item.add':'añadió','item.edit':'editó','item.check':'compró','item.uncheck':'desmarcó','item.del':'quitó','item.restore':'recuperó','item.arch':'retiró de la lista','miembro.unir':'se unió a la familia','grupo.nombre':'renombró la familia como'};
+const VERB={'cesta.crear':'creó la cesta','cesta.editar':'cambió los datos de','cesta.cerrar':'cerró','cesta.reabrir':'reabrió','cesta.borrar':'eliminó','item.add':'añadió','item.edit':'editó','item.check':'compró','item.uncheck':'desmarcó','item.del':'quitó','item.restore':'recuperó','item.arch':'retiró de la lista','miembro.unir':'se unió a la familia','grupo.nombre':'renombró la familia como'};
 function evLine(e){const it=e.p&&M.items[e.p],c=e.c&&M.cestas[e.c];if(c&&!isMine(c))return '';let obj='';
  if(e.k.startsWith('item.'))obj=`<b>${esc(it?.nombre||e.d?.nombre||'un producto')}</b>${e.k==='item.add'&&e.d?.cant?' × '+esc(e.d.cant):''}${c?` en <a href="#cesta-${esc(c.id)}">${esc(c.nombre)}</a>`:''}`;
  else if(e.k.startsWith('cesta.'))obj=c?`<a href="#cesta-${esc(c.id)}"><b>${esc(e.k==='cesta.crear'?e.d.nombre:c.nombre)}</b></a>${e.k==='cesta.crear'&&e.d.origen&&M.cestas[e.d.origen]?' como copia de '+esc(M.cestas[e.d.origen].nombre):''}`:'';
@@ -351,22 +368,25 @@ function vFamilia(){const ms=Object.values(M.miembros).sort((a,b)=>b.ult-a.ult);
  <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Únete a nuestra cesta de la compra en ShopList360: '+inviteLink())}">Enviar por WhatsApp</a><button class="btn" data-act="copyInv">Copiar enlace</button></div>`:'<p class="note">Para compartir cestas con otras personas, primero conecta la sincronización (abajo). Hasta entonces todo se guarda solo en este móvil.</p>'}</div>
  <div class="card stack"><h2>Sincronización</h2><p class="note">${cfg.sync?`Conectada. Última sincronización: ${lastSync?esc(when(lastSync)):'nunca'}.${syncErr?' Último error: '+esc(syncErr):''} Sin cobertura, los cambios se guardan aquí y se envían solos al volver la conexión.`:'Se configura una sola vez, en el móvil de quien crea la familia, con los datos de un proyecto gratuito de Supabase (mira LEEME.md). Los demás entran con el enlace de invitación.'}</p>
  <details${cfg.sync?'':' open'}><summary>${cfg.sync?'Cambiar conexión':'Conectar'}</summary><div class="stack" style="margin-top:8px"><label class="f">URL del proyecto<input id="sUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.sync?.url||'')}" inputmode="url"></label><label class="f">Clave pública (anon)<input id="sKey" value="${esc(cfg.sync?.key||'')}" autocomplete="off"></label><div class="row"><button class="btn pri" data-act="saveSync">Guardar y probar</button>${cfg.sync?'<button class="btn" data-act="syncNow">Sincronizar ahora</button>':''}</div></div></details></div>
+ <div class="card stack"><h2>Avisos en el móvil</h2><p class="note">${!('Notification' in window)?(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio para poder recibir avisos.':'Este navegador no permite avisos.'):Notification.permission==='granted'?'Activados: te avisará cuando alguien cambie una lista. La campana de arriba muestra todas las novedades.':Notification.permission==='denied'?'Bloqueados. Puedes activarlos en los ajustes del navegador o del móvil.':'Recibe un aviso cuando alguien añada, tache o cambie algo.'}</p>${'Notification' in window&&Notification.permission==='default'?'<button class="btn pri" data-act="notifOn">Activar avisos</button>':''}</div>
+ <div class="card stack"><h2>Compartir la app</h2><p class="note">Envía ShopList360 a quien quieras. Solo recibe la app, no tus cestas.</p><button class="btn" data-act="shareApp">Compartir la app</button></div>
  <div class="card stack"><h2>Copias de seguridad</h2><p class="note">Guarda todas las cestas e historial en un archivo, o recupéralo en otro móvil.</p><div class="row"><button class="btn" data-act="export">Guardar copia</button><label class="btn">Recuperar copia<input type="file" id="impF" accept="application/json,.json" hidden></label></div></div>
  <div class="card stack"><h2>Instalar en el móvil</h2><p class="note">${isStandalone()?'Ya la estás usando instalada.':'Instálala para abrirla desde un icono y usarla sin cobertura.'}</p>${isStandalone()?'':'<button class="btn pri" data-act="install">Descarga App</button>'}</div>
  <details class="zone"><summary>Borrar datos de este móvil</summary><p class="note">Quita todas las cestas e historial de este móvil. Lo compartido sigue en la nube para el resto de la familia; tus cestas privadas se pierden.</p><button class="btn red" data-act="wipe" style="margin-top:8px">Borrar datos de este móvil</button></details>
- <p class="note" style="padding:12px 0">ShopList360 · versión 1</p></div>`}
+ <p class="note" style="padding:12px 0">ShopList360 ${APP_VERSION} · ${APP_DATE} · by GpM1978</p></div>`}
 
 /* ---------- sheets ---------- */
-function shNueva(base){const cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c));
+const tipoOpts=t=>`<div class="opts" data-seg="tipo"><button type="button" class="opt" data-v="abierta" aria-pressed="${t!=='puntual'}"><b>Compra semanal</b><span>La lista de siempre: se añade y se tacha sin cerrarla nunca.</span></button><button type="button" class="opt" data-v="puntual" aria-pressed="${t==='puntual'}"><b>Cesta especial</b><span>Para algo concreto: regalos, una fiesta, un viaje. Se cierra al acabar.</span></button></div>`;
+function shNueva(base,tipo){const cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c));
  sheet(`${shHead(base?'Copiar cesta':'Nueva cesta')}
- <label class="f">Nombre<input id="nN" value="${esc(base?base.nombre+' (copia)':'')}" placeholder="Ej. Cena de Nochebuena"></label>
- <div class="f"><span>Tipo</span>${seg('tipo',[['abierta','Siempre abierta'],['puntual','Un solo uso']],base?.tipo||'abierta')}</div>
- <p class="note" id="tipoHelp"></p>
+ ${tipoOpts(base?.tipo||tipo||'abierta')}
+ <label class="f">Nombre de la cesta<input id="nN" value="${esc(base?base.nombre+' (copia)':'')}"></label>
+ <p class="note" id="tipoHelp" hidden></p>
  <div class="row" id="puntualF"><label class="f" style="flex:1 1 140px">Fecha<input id="nF" type="date" value="${esc(base?.fecha||'')}"></label><label class="f" style="flex:2 1 180px">Ocasión<input id="nO" list="ocas" value="${esc(base?.ocasion||'')}" placeholder="Ej. Navidad"></label><datalist id="ocas"><option>Navidad</option><option>Reyes</option><option>Cumpleaños</option><option>Barbacoa</option><option>Vacaciones</option><option>Vuelta al cole</option></datalist></div>
  <div class="f"><span>Quién la ve</span>${seg('vis',[['comp','Toda la familia'],['priv','Solo yo']],base?.privada?'priv':'comp')}</div>
  ${base?`<input type="hidden" id="nBase" value="${esc(base.id)}"><label class="ck"><input type="checkbox" id="nInc" checked> Copiar también lo que ya se compró (como pendiente)</label>`:cs.length?`<label class="f">Empezar con los productos de…<select id="nFrom"><option value="">Vacía</option>${cs.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('')}</select></label>`:''}
  <button class="btn pri wide" data-act="crear">${base?'Crear copia':'Crear cesta'}</button>`);tipoUI()}
-function tipoUI(){const t=segVal('tipo');const f=$('puntualF');if(f)f.hidden=t!=='puntual';const h=$('tipoHelp');if(h)h.textContent=t==='puntual'?'Para algo concreto (regalos, una fiesta). Se cierra cuando está todo comprado y queda guardada para consultarla o copiarla.':'La lista de siempre: se van añadiendo cosas y tachando lo comprado, sin cerrarla nunca.'}
+function tipoUI(){const t=segVal('tipo');const f=$('puntualF');if(f)f.hidden=t!=='puntual';const n=$('nN')||$('ecN');if(n)n.placeholder=t==='puntual'?'Ej. Regalos de Navidad, Cumple de Iris':'Ej. Compra semanal, Súper del sábado'}
 function shItem(id){const i=M.items[id];if(!i)return;const c=M.cestas[i.c];
  sheet(`${shHead('Producto')}<input type="hidden" id="eId" value="${esc(id)}">
  <div class="row"><label class="f" style="flex:3 1 180px">Nombre<input id="eN" value="${esc(i.nombre)}"></label><label class="f" style="flex:1 1 80px">Cantidad<input id="eQ" value="${esc(i.cant)}"></label></div>
@@ -378,9 +398,9 @@ function shMas(id){const c=M.cestas[id];sheet(`${shHead(c.nombre)}
  <button class="btn wide" data-act="editCesta" data-id="${esc(id)}">Cambiar nombre, tipo o fecha</button>
  ${c.estado==='cerrada'?`<button class="btn wide" data-act="reabrir" data-id="${esc(id)}">Reabrir</button>`:`<button class="btn wide" data-act="cerrar" data-id="${esc(id)}">Cerrar cesta</button>`}
  ${c.privada?`<button class="btn wide" data-act="compartir" data-id="${esc(id)}">Compartir con la familia</button><p class="note">Ahora solo la ves tú. Si la compartes, el resto verá también su historial. No se puede volver a hacer privada.</p>`:''}
- <button class="btn wide ghost" data-act="borrarCesta" data-id="${esc(id)}" style="color:var(--red)">Borrar cesta</button>`)}
+ <button class="btn wide red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar cesta</button>`)}
 function shEditCesta(id){const c=M.cestas[id];sheet(`${shHead('Datos de la cesta')}<input type="hidden" id="ecId" value="${esc(id)}">
- <label class="f">Nombre<input id="ecN" value="${esc(c.nombre)}"></label><div class="f"><span>Tipo</span>${seg('tipo',[['abierta','Siempre abierta'],['puntual','Un solo uso']],c.tipo)}</div><p class="note" id="tipoHelp"></p>
+ ${tipoOpts(c.tipo)}<label class="f">Nombre de la cesta<input id="ecN" value="${esc(c.nombre)}"></label>
  <div class="row" id="puntualF"><label class="f" style="flex:1 1 140px">Fecha<input id="ecF" type="date" value="${esc(c.fecha)}"></label><label class="f" style="flex:2 1 180px">Ocasión<input id="ecO" value="${esc(c.ocasion)}"></label></div>
  <button class="btn pri wide" data-act="saveCesta">Guardar</button>`);tipoUI()}
 function shHistorial(id){const inList=new Set(items(id).filter(i=>!i.hecho).map(i=>norm(i.nombre)));const all=catalogo();
@@ -396,6 +416,49 @@ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;render()});
 $('installBtn').addEventListener('click',shInstall);
+
+/* ---------- novedades y avisos ---------- */
+const evT=e=>e.r||e.t;
+function nuevos(){if(!cfg)return[];const v=cfg.visto||0;return M.act.filter(e=>e.a!==cfg.yo.id&&evT(e)>v&&(!e.c||isMine(M.cestas[e.c]||{})))}
+function evText(e){const d=document.createElement('div');d.innerHTML=evLine(e);return d.querySelector('p')?.textContent||''}
+function bellUI(){const b=$('bellBtn');if(!b)return;b.hidden=!cfg;const n=cfg?nuevos().length:0;$('bellN').hidden=!n;$('bellN').textContent=n>99?'99+':n}
+function shBell(){const nv=nuevos().slice().reverse();const prev=M.act.filter(e=>e.a!==cfg.yo.id).slice(-15).reverse().filter(e=>!nv.includes(e));
+ const perm='Notification' in window?Notification.permission:'no';
+ let last='',out='';for(const e of nv.slice(0,80)){const l=evLine(e);if(!l)continue;const d=dayLbl(evT(e));if(d!==last){out+=`<div class="day">${esc(d)}</div>`;last=d}out+=l}
+ sheet(`${shHead('Novedades')}
+ ${nv.length?`<p class="note">${nv.length} cambios de otras personas desde tu última visita.</p><div class="feed">${out}</div>`:`<p class="note">No hay nada nuevo desde tu última visita.</p>${prev.length?`<details><summary>Últimos cambios de los demás</summary><div class="feed">${prev.map(evLine).join('')}</div></details>`:''}`}
+ ${perm==='granted'?'<p class="note">Los avisos están activados en este móvil.</p>':perm==='denied'?'<p class="note">Los avisos están bloqueados para esta app. Puedes activarlos en los ajustes del navegador o del móvil.</p>':`<button class="btn wide" data-act="notifOn">Avisarme en el móvil cuando alguien cambie una lista</button>${isIOS()&&!isStandalone()?'<p class="note">En iPhone los avisos solo funcionan con la app instalada en la pantalla de inicio.</p>':''}`}`);
+ cfg.visto=Date.now();save();bellUI()}
+async function avisar(evs){if(!evs.length)return;const txt=evs.length===1?evText(evs[0]):evText(evs[evs.length-1])+(evs.length>1?' (y '+(evs.length-1)+(evs.length===2?' cambio más)':' cambios más)'):'');
+ if(document.visibilityState==='visible'){toast(txt);return}
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{const reg=await navigator.serviceWorker?.getRegistration();const opt={body:txt,tag:'sl360-cambios',renotify:true,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{url:location.pathname+'#cestas'}};
+  if(reg)reg.showNotification('ShopList360 · '+(M.grupo||'Familia'),opt);else new Notification('ShopList360',opt)}catch(e){}}
+
+/* ---------- PDF ---------- */
+function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('El generador de PDF aún se está cargando. Prueba en un momento.');return null}
+ const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
+ const d=new J({unit:'mm',format:'a4'}),W=210,NV=[0,43,102],YE=[255,204,0],GR=[90,105,130],OK=[16,185,129];let y=0,page=1;
+ const head=()=>{d.setFillColor(...NV);d.rect(0,0,W,30,'F');d.setFillColor(...YE);d.rect(0,30,W,1.2,'F');
+  d.setFillColor(...YE);d.lines([[16,0],[-1.2,13],[-13.6,0]],14,11,[1,1],'F',true);d.setDrawColor(...YE);d.setLineWidth(1.4);d.ellipse(22,11,3.2,3.4,'S');d.setFillColor(...YE);d.rect(14,11,16,4,'F');
+  d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(18);d.text(c.nombre,36,15,{maxWidth:150});
+  d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(200,212,235);d.text([tipoTxt(c),c.ocasion,M.grupo,'Lista del '+new Date().toLocaleDateString('es-ES')].filter(Boolean).join('  ·  '),36,22);
+  d.setTextColor(...YE);d.setFont('helvetica','bold');d.setFontSize(9);d.text('ShopList360',W-14,10,{align:'right'});y=42};
+ const foot=()=>{d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GR);d.text('Hecho con ShopList360 '+APP_VERSION+' · by GpM1978',14,290);d.text('Página '+page,W-14,290,{align:'right'})};
+ const need=h=>{if(y+h>280){foot();d.addPage();page++;head()}};
+ const sec=(t)=>{need(14);d.setFont('helvetica','bold');d.setFontSize(13);d.setTextColor(...NV);d.text(t,14,y);d.setDrawColor(...YE);d.setLineWidth(.8);d.line(14,y+2,W-14,y+2);y+=9};
+ const row=(i,done)=>{const sub=done?['Comprado por '+who(i.por).nombre+' · '+when(i.en),i.precio!==''?money(i.precio):'',i.nota].filter(Boolean).join('  ·  '):[i.enc?'Lo compra '+who(i.enc).nombre:'',i.nota].filter(Boolean).join('  ·  ');
+  need(sub?13:9);d.setLineWidth(.5);
+  if(done){d.setFillColor(...OK);d.setDrawColor(...OK);d.roundedRect(14,y-4,5,5,1,1,'F');d.setDrawColor(255,255,255);d.setLineWidth(.7);d.lines([[1.2,1.3],[2.2,-2.6]],15.2,y-1.6,[1,1],'S')}
+  else{d.setDrawColor(...NV);d.roundedRect(14,y-4,5,5,1,1,'S')}
+  d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(done?120:20,done?130:30,done?150:50);const nm=i.nombre+(i.cant?'  × '+i.cant:'');d.text(nm,23,y);
+  if(done){const w=d.getTextWidth(i.nombre);d.setDrawColor(150,160,175);d.setLineWidth(.3);d.line(23,y-1.3,23+w,y-1.3)}
+  if(sub){d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...GR);d.text(sub,23,y+4.5,{maxWidth:170});y+=11}else y+=8};
+ head();sec('Por comprar ('+pen.length+')');if(!pen.length){d.setFont('helvetica','italic');d.setFontSize(10);d.setTextColor(...GR);d.text('Nada pendiente.',14,y);y+=8}pen.forEach(i=>row(i,false));
+ if(hec.length){y+=4;sec('Ya comprado ('+hec.length+')');hec.forEach(i=>row(i,true));const tot=hec.reduce((s,i)=>s+(+i.precio||0),0);if(tot){need(8);d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(...NV);d.text('Total anotado: '+money(tot),W-14,y+2,{align:'right'});y+=8}}
+ foot();const name=(c.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 _-]+/g,'').trim()||'lista')+'.pdf';
+ return new File([d.output('blob')],name,{type:'application/pdf'})}
+function dlFile(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 /* ---------- invitations ---------- */
 function parseInvite(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return o?.g?.id&&o?.s?.url?o:null}catch(e){return null}}
@@ -434,11 +497,14 @@ const A={
  doEndDemo(){['cfg','ev','pend','last'].forEach(store.del);cfg=null;EV=[];pend=[];closeSheet();render()},
  readInvite(){const o=parseInvite($('w_inv').value);if(!o){toast('No reconozco esa invitación');return}invite=o;render()},
  joinInvite(){const n=$('w_nombre').value.trim();if(!n){toast('Escribe tu nombre');return}
-  cfg={yo:{id:uid(8),nombre:n},grupo:invite.g,sync:invite.s,cursor:0};EV=[];pend=[];invite=null;
-  emit('miembro.unir',null,null,{color:COLS[Math.floor(Math.random()*COLS.length)]});save();build();location.hash='cestas';render();sync()},
- nueva(){shNueva(null)},
- quick(b){commit(()=>{const id=uid();emit('cesta.crear',id,null,{nombre:b.dataset.n,tipo:b.dataset.t,privada:false});location.hash='cesta-'+id})},
- crear(){const n=$('nN').value.trim();if(!n){toast('Ponle un nombre');$('nN').focus();return}const tipo=segVal('tipo'),priv=segVal('vis')==='priv';
+  cfg={yo:{id:uid(8),nombre:n},grupo:invite.g,sync:invite.s,cursor:0,visto:Date.now()};EV=[];pend=[];invite=null;save();build();location.hash='cestas';render();
+  sync().then(()=>{build();const ms=Object.values(M.miembros);
+   if(!ms.length){A.soyNuevo();return}
+   sheet(`<header><h2>¿Ya usas ShopList360 en otro móvil?</h2></header><p class="note">Si eres una de estas personas, elige tu nombre para que todo lo que hagas quede con el mismo nombre. Si no, entra como nuevo miembro.</p>
+   <div class="stack" style="gap:8px">${ms.map(m=>`<button class="btn wide" data-act="soy" data-id="${esc(m.id)}" style="justify-content:flex-start;gap:10px">${av(m.id)} Soy ${esc(m.nombre)}</button>`).join('')}</div>
+   <button class="btn pri wide" data-act="soyNuevo">No, soy ${esc(n)} y es mi primera vez</button>`)})},
+ nueva(b){shNueva(null,b?.dataset?.t)},
+ crear(){const n=$('nN').value.trim();if(!n){toast('Escribe un nombre para la cesta');$('nN').focus();return}const tipo=segVal('tipo'),priv=segVal('vis')==='priv';
   const from=$('nBase')?.value||$('nFrom')?.value||'',inc=$('nInc')?$('nInc').checked:true;const id=uid();
   commit(()=>{emit('cesta.crear',id,null,{nombre:n,tipo,privada:priv,fecha:tipo==='puntual'?$('nF').value:'',ocasion:tipo==='puntual'?$('nO').value.trim():'',origen:from||null});
    if(from){const seen=new Set();for(const i of items(from).sort((a,b)=>a.addEn-b.addEn)){if(!inc&&i.hecho)continue;const k=norm(i.nombre);if(seen.has(k))continue;seen.add(k);emit('item.add',id,uid(),{nombre:i.nombre,cant:i.cant,nota:i.nota})}}
@@ -464,12 +530,29 @@ const A={
  cerrar(b){closeSheet();const id=b.dataset.id;commit(()=>emit('cesta.cerrar',id,null,{}));toast('Cesta cerrada',()=>commit(()=>emit('cesta.reabrir',id,null,{})))},
  reabrir(b){closeSheet();commit(()=>emit('cesta.reabrir',b.dataset.id,null,{}))},
  compartir(b){const id=b.dataset.id;closeSheet();commit(()=>{EV.forEach(e=>{if(e.c===id&&e.priv){delete e.priv;if(!cfg.demo)pend.push(e.id)}});M.cestas[id].privada=false;emit('cesta.editar',id,null,{privada:false})});toast('Ahora la ve toda la familia')},
- borrarCesta(b){const c=M.cestas[b.dataset.id];sheet(`${shHead('Borrar cesta')}<p>¿Borrar <b>${esc(c.nombre)}</b>${c.privada?'':' para toda la familia'}? Sus productos seguirán apareciendo en «Comprados otras veces».</p><button class="btn red wide" data-act="doBorrar" data-id="${esc(c.id)}">Borrar</button>`)},
- doBorrar(b){const id=b.dataset.id;closeSheet();commit(()=>emit('cesta.borrar',id,null,{}));location.hash='cestas';toast('Cesta borrada',()=>{commit(()=>emit('cesta.editar',id,null,{borrada:false}));location.hash='cesta-'+id})},
+ borrarCesta(b){const c=M.cestas[b.dataset.id];const n=items(c.id).length;sheet(`${shHead('Eliminar cesta')}<p style="margin:0">¿Seguro que quieres eliminar <b>${esc(c.nombre)}</b>${n?' y sus '+n+' productos':''}?${c.privada?'':' Desaparecerá para toda la familia.'}</p><p class="note">Quedará anotado en la Actividad. Sus productos seguirán en «Comprados otras veces».</p><div class="row"><button class="btn red" data-act="doBorrar" data-id="${esc(c.id)}" style="flex:1">Sí, eliminar</button><button class="btn" data-act="close" style="flex:1">Cancelar</button></div>`)},
+ doBorrar(b){const id=b.dataset.id;closeSheet();commit(()=>emit('cesta.borrar',id,null,{}));location.hash='cestas';toast('Cesta eliminada',()=>{commit(()=>emit('cesta.editar',id,null,{borrada:false}));location.hash='cesta-'+id})},
  enviar(b){const c=M.cestas[b.dataset.id],its=items(c.id);const pen=its.filter(i=>!i.hecho),hec=its.filter(i=>i.hecho);
   const L=i=>'▢ '+i.nombre+(i.cant?' × '+i.cant:'')+(i.nota?' ('+i.nota+')':'')+(i.enc?' → '+who(i.enc).nombre:'');
   const txt=['*'+c.nombre.toUpperCase()+'*',c.tipo==='puntual'&&c.fecha?fecha(c.fecha):'','',...pen.map(L),...(hec.length?['','Ya comprado:',...hec.map(i=>'✓ '+i.nombre+' ('+who(i.por).nombre+')')]:[])].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
-  sheet(`${shHead('Enviar lista')}<pre class="code">${esc(txt)}</pre><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Abrir WhatsApp</a><button class="btn" data-act="copyTxt">Copiar texto</button></div>`);A._txt=txt},
+  sheet(`${shHead('Enviar «'+c.nombre+'»')}
+  <button class="btn wa wide" data-act="sendPdf" data-id="${esc(c.id)}">Enviar en PDF (WhatsApp u otra app)</button>
+  <p class="note">El PDF se abre en cualquier móvil, aunque no tenga ShopList360. Al pulsar, elige WhatsApp y la persona o el grupo.</p>
+  <button class="btn wide" data-act="dlPdf" data-id="${esc(c.id)}">Descargar el PDF</button>
+  <details><summary>Enviar como texto</summary><div class="stack" style="margin-top:8px"><pre class="code">${esc(txt)}</pre><div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Abrir WhatsApp</a><button class="btn" data-act="copyTxt">Copiar texto</button></div></div></details>`);A._txt=txt},
+ sendPdf(b){const f=pdfFile(b.dataset.id);if(!f)return;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:f.name}).then(()=>closeSheet()).catch(e=>{if(e&&e.name!=='AbortError')dlFile(f)})}
+  else{dlFile(f);toast('PDF descargado: adjúntalo en WhatsApp con el clip')}},
+ dlPdf(b){const f=pdfFile(b.dataset.id);if(f){dlFile(f);toast('PDF descargado')}},
+ shareApp(){const url=location.origin+location.pathname,txt='ShopList360: la lista de la compra compartida de la familia. Funciona sin cobertura y se instala en el móvil.';
+  if(navigator.share){navigator.share({title:'ShopList360',text:txt,url}).catch(()=>{});return}
+  sheet(`${shHead('Compartir la app')}<p class="note">Envía la app a quien quieras. Solo recibe la app, sin acceso a tus cestas. Para que entre en tu familia usa «Invitar» en Familia.</p><a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}">Enviar por WhatsApp</a><pre class="code">${esc(url)}</pre><button class="btn wide" data-act="copyApp">Copiar enlace</button>`);A._app=url},
+ async copyApp(){try{await navigator.clipboard.writeText(A._app);toast('Enlace copiado')}catch(e){toast('Selecciona el enlace y cópialo')}},
+ bell(){shBell()},
+ async notifOn(){if(!('Notification' in window)){toast(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio':'Este navegador no permite avisos');return}
+  const r=await Notification.requestPermission();toast(r==='granted'?'Avisos activados en este móvil':'No se han activado los avisos');render();if($('scrim').classList.contains('on'))shBell()},
+ soy(b){const m=who(b.dataset.id);cfg.yo={id:b.dataset.id,nombre:m.nombre};closeSheet();save();build();render();toast('Hola de nuevo, '+m.nombre)},
+ soyNuevo(){closeSheet();commit(()=>emit('miembro.unir',null,null,{color:COLS[Object.keys(M.miembros).length%COLS.length]}))},
  async copyTxt(){try{await navigator.clipboard.writeText(A._txt);toast('Copiado')}catch(e){toast('Selecciona el texto y cópialo')}},
  async copyInv(){try{await navigator.clipboard.writeText(inviteLink());toast('Enlace copiado')}catch(e){sheet(`${shHead('Enlace de invitación')}<pre class="code">${esc(inviteLink())}</pre>`)}},
  color(b){commit(()=>emit('miembro.editar',null,null,{color:b.dataset.c}))},
@@ -497,6 +580,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
   o.ev.forEach(x=>{if(!have.has(x.id)){EV.push(x);if(!x.priv&&cfg.sync)pend.push(x.id);n++}});if(!cfg.sync&&o.cfg?.sync&&o.cfg.grupo?.id===cfg.grupo.id)cfg.sync=o.cfg.sync;save();build();render();syncSoon();toast(n+' movimientos recuperados')}).catch(()=>toast('Ese archivo no es una copia de ShopList360'))}});
 
 /* ---------- start ---------- */
+{const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px');const ro=new ResizeObserver(hh);ro.observe(document.querySelector('.top'));hh()}
 if(cfg){build();if(cfg.demo)$('demoBar').hidden=false}else M={miembros:{},cestas:{},items:{},act:[],grupo:''};
 render();sync();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
