@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v14'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v16'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar

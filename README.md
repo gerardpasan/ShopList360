@@ -9,11 +9,28 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v14 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v16 (10/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v16 · 10/12/2026
+- **Personas sin app** en las cestas con gastos y reparto: en «Gastos y reparto», **+ Persona sin app** (la abuela, un amigo…). Solo cuenta en esa cesta; no recibe nada ni entra en el grupo.
+  - Se le pueden **asignar productos** («Lo compra»), indicar que **lo pagó** ella y **incluirla en el reparto** («Quién participa»).
+  - Al tachar un producto en una cesta con personas sin app, la app pregunta **quién lo pagó** (por defecto tú, o la persona sin app si el producto era suyo). Se puede cambiar después tocando el producto («Lo pagó»).
+  - Se distingue con un círculo discontinuo y «(sin app)». Al añadirla se sugieren los nombres usados en otras cestas del mismo grupo.
+  - Para quitarla: ✕ junto a su nombre (si tiene productos asignados o pagados, antes hay que cambiarlos).
+  - Queda todo en la Actividad («Marta marcó Tarta como comprado · pagó Abuela Rosa»).
+
+### v15 · 10/12/2026
+- **Precio al añadir** en las cestas con gastos y reparto: junto a la nota sale la casilla «Precio €». No es obligatorio; si el producto ya tiene precio, al tacharlo no vuelve a preguntar.
+- **Reparto final solo con todo con precio**: si algún producto que cuenta no tiene precio, se ve «Total provisional», el aviso «Faltan precios» y no se muestra «quién paga a quién» ni el botón «Enviar reparto».
+  - Botón **Poner precios**: lista lo que falta para rellenarlo de una vez, con **«Los vacíos a 0»**.
+  - Los productos comprados sin precio llevan la etiqueta roja «Sin precio».
+  - Al **cerrar** una cesta con precios pendientes avisa (se puede cerrar igualmente).
+  - El PDF marca el reparto como provisional y dice qué falta.
+- En Actividad: «puso precio a …». Ayuda y recorrido actualizados.
 
 ### v14 · 10/12/2026
 - **Añadir productos por voz**: botón de **micrófono** junto a «Añadir» dentro de cada cesta.
@@ -253,13 +270,15 @@ Necesita internet. Si el móvil no permite dictar dentro de la app (algunos iPho
 ## 5. Gastos y reparto
 
 1. Al crear la cesta marca **«Apuntar precios y repartir gastos»** (o en una cesta existente: **Más… → Apuntar precios y repartir gastos**).
-2. Al tachar cada producto, escribe lo que ha costado (o «Sin precio»). También se puede poner o cambiar el precio tocando el producto.
+2. Pon el precio **al añadir** el producto (casilla «Precio €», opcional) o **al tacharlo** (si aún no lo tiene te lo pregunta; puedes elegir «Sin precio» y ponerlo después). También se puede poner o cambiar tocando el producto.
 3. Abajo de la cesta, en **Gastos y reparto**:
    - **Quién lo compró**: suma lo que ha pagado cada persona (lo comprado).
    - **A quién está asignado**: suma por la persona asignada a cada producto, aunque aún no se haya comprado.
    - Muestra el total, cuánto toca a cada uno y **quién paga cuánto a quién**.
 4. **Quién participa**: elige entre quiénes se divide (por defecto, todo el grupo).
-5. **Enviar reparto** por WhatsApp, o envía el PDF de la cesta, que incluye el reparto.
+5. **Para el reparto final todo debe tener precio** (o 0). Cuentan los productos comprados (con «Quién lo compró») o todos (con «A quién está asignado»). Mientras falte alguno sale «Total provisional» y el botón **Poner precios**, donde puedes rellenarlos o pulsar **«Los vacíos a 0»**.
+6. **Personas sin app**: con **+ Persona sin app** añades a alguien que no usa ShopList360 solo para esta cesta. Puedes asignarle productos, marcar que **lo pagó** (al tachar o tocando el producto comprado) e incluirla en el reparto. El reparto se lo puedes mandar tú por WhatsApp.
+7. **Enviar reparto** por WhatsApp (solo cuando está completo), o envía el PDF de la cesta, que incluye el reparto (o lo marca como provisional).
 
 ## 5a. Quitar a alguien de un grupo
 
@@ -325,7 +344,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 11. Publicar una versión nueva
 
 1. Sube los archivos nuevos a GitHub (a la raíz).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v15`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v17`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
