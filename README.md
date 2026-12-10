@@ -1,0 +1,272 @@
+# ShopList360 by GpM1978
+
+La lista de la compra compartida de la familia. Hermana de StatBench360 y Time360.
+
+- **Compra semanal**: la lista de siempre. Se añaden productos, se tachan al comprarlos y lo comprado se puede retirar de la lista sin perderlo.
+- **Cesta especial**: para algo concreto (regalos de Navidad, una fiesta, un viaje). Cada producto puede tener asignado quién lo compra; se cierra al acabar y queda guardada.
+- **Grupos**: familia, piso, amigos, hermanos… Cada cesta se comparte con **un solo grupo** (o es privada) y solo las personas de ese grupo la ven.
+- **Gastos y reparto** opcional en cada cesta: precios, totales por persona y quién paga a quién.
+- Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
+- Funciona **sin cobertura** y se instala en el móvil como una app.
+
+**Versión actual: v10 (10/12/2026).** Aparece en el pie de la app.
+
+---
+
+## Historial de versiones
+
+### v10 · 10/12/2026
+- Arreglado: en Android solo salía «Añadir a pantalla de inicio» y sin logo. Causa: la carpeta `icons/` no estaba en GitHub (desde el móvil no se pueden subir carpetas) y, al faltar los iconos, el service worker fallaba entero.
+- Ahora **no hay carpetas**: todos los archivos van en la raíz del repositorio, así que se pueden subir desde el móvil.
+- El service worker se instala aunque falte algún archivo.
+- **Descarga App → Paso 1** comprueba los archivos de GitHub y dice exactamente cuál falta.
+
+### v9 · 10/12/2026
+- La conexión al servidor viene **incluida en la app** (proyecto de Supabase **GpMTracker**). Cualquiera que la instale, con o sin invitación, puede crear grupos y compartir cestas desde el primer momento, sin configurar nada.
+- Quien ya usaba la app sin servidor se conecta solo al abrir la v9 y sube lo que tenía.
+- En Grupos → Sincronización, «Avanzado: usar otro servidor» permite cambiarlo, y «Volver al servidor de ShopList360» lo restaura.
+
+### v8 · 10/12/2026
+- **Grupos**: puedes estar en varios grupos a la vez. Al crear una cesta eliges quién la ve: uno de tus grupos, «Solo yo» o **«+ Nuevo grupo…»** marcando exactamente a quién invitar.
+  - La privacidad es real: cada grupo tiene su propio código secreto y un móvil solo descarga los grupos en los que está. Alguien que no está en el grupo no recibe nada de sus cestas, ni oculto.
+  - **Invitaciones privadas dentro de la app**: a alguien que conoces de otro grupo le llega una invitación cifrada que solo su móvil puede abrir (aviso amarillo con «Aceptar» / «Rechazar»). El resto de personas de ese otro grupo no la ven.
+  - Pestaña **Grupos** (antes Familia): miembros de cada grupo, invitar por WhatsApp, añadir a alguien que conoces, renombrar y salir del grupo.
+  - Filtro por grupo en la lista de cestas. Cada cesta muestra quién la ve.
+  - Las cestas privadas se pueden compartir con un grupo (o con un grupo nuevo). Una cesta compartida no puede quitarse de su grupo; se puede copiar a otro.
+- **Gastos y reparto** (opcional en cada cesta compartida): se activa al crearla o en Más…
+  - Al tachar un producto pregunta cuánto ha costado (se puede dejar sin precio). El precio se ve en la lista.
+  - Totales por **quién lo compró** o por **a quién está asignado**, total de la cesta, cuánto toca a cada uno y **quién paga cuánto a quién** para quedar en paz (con el mínimo de pagos).
+  - Se elige quién participa en el reparto. Se puede **enviar por WhatsApp** y sale en el **PDF**.
+- Los datos de v7 se convierten solos: tu familia pasa a ser tu primer grupo, sin perder nada.
+
+### v7 · 10/12/2026
+- Botón **Descarga App** (amarillo, con flecha hacia abajo) siempre visible en la cabecera hasta que la app está instalada. Abre los pasos: 1) comprobar que está guardada para usarla sin cobertura, 2) poner el icono en la pantalla de inicio (Android e iPhone), 3) abrirla siempre desde el icono. Antes solo salía si el navegador lo ofrecía.
+- **Invitar a una cesta**: botón «Invitar» en cada cesta compartida.
+  - A alguien de la familia: le aparece un aviso amarillo dentro de la app («Marta te ha invitado a la cesta…») con «Abrir la cesta», sube la campana y, si tiene los avisos activados, le llega un aviso al móvil que abre directamente la cesta.
+  - A alguien que aún no está en la familia: enlace por WhatsApp que lo une a la familia y le abre esa cesta.
+- Cada cesta compartida muestra sus **participantes** (quién la creó, quién está invitado y quién ha añadido o comprado algo).
+- La invitación queda en la Actividad («Marta invitó a Pau a Cena de Nochebuena»).
+
+### v6 · 10/12/2026
+- Arreglado: «Enviar en PDF» decía que el generador se estaba cargando y no hacía nada. Pasaba cuando la carpeta `lib/` no estaba subida a GitHub. Ahora el generador de PDF va dentro de `index.html` y la carpeta `lib/` ya no hace falta.
+
+### v5 · 10/12/2026
+- Al añadir un producto se puede escribir una **nota corta** (hasta 80 caracteres): marca, talla, para quién… Se ve debajo del producto, en el PDF y en el texto de WhatsApp. Se puede cambiar después tocando el producto.
+- Compatible con las **claves nuevas de Supabase** (`sb_publishable_…`), que sustituyen a la clave anon. La clave anon antigua sigue funcionando.
+- **Cambio de servidor sin perder datos**: si un miembro que ya usa la app abre un enlace de invitación nuevo de su misma familia, la app se pasa al servidor nuevo y sube sus datos, sin borrar nada (cestas privadas incluidas).
+
+### v4 · 10/12/2026
+- Cabecera y pie fijos. El pie muestra la versión.
+- Al crear una cesta se elige **Compra semanal** o **Cesta especial** y se le pone nombre (antes, con la lista vacía, solo se ofrecía «Regalos de Navidad»).
+- Botón **Eliminar** visible en cada cesta, siempre con confirmación (y opción de deshacer justo después).
+- **Enviar cesta en PDF** por WhatsApp u otra app: se lee sin tener la app. También se puede descargar o enviar como texto.
+- **Compartir la app** desde la cabecera y desde Familia (solo la app, sin acceso a las cestas).
+- **Campana de novedades** en la cabecera, con el número de cambios de otras personas desde tu última visita.
+- **Avisos en el móvil** cuando alguien cambia una lista (ver límites más abajo).
+- Al entrar con una invitación, si ya usas la app en otro móvil, puedes elegir **«Soy …»** para seguir con el mismo nombre.
+- El PDF funciona sin conexión.
+
+### v3 · 10/12/2026
+- Logo nuevo: la bolsa amarilla con el listado, sin escudo.
+
+### v2 · 10/12/2026
+- Colores, botones y letra de StatBench360 (azul marino y amarillo).
+- Nombre definitivo: ShopList360 by GpM1978.
+
+### v1 · 10/12/2026
+- Primera versión: cestas, tachar, historial, actividad, copias de cestas, recuperar productos, sincronización con Supabase, modo sin conexión e instalación.
+
+---
+
+## Qué hay en la carpeta
+
+Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | La app entera (incluye el generador de PDF). |
+| `sw.js` | Hace que funcione sin cobertura y que Android permita instalarla. |
+| `manifest.webmanifest` | Nombre, colores e iconos al instalarla. |
+| `icon-192.png`, `icon-512.png` | Logo de la app. **Imprescindibles para que Android deje instalarla con logo.** |
+| `maskable-192.png`, `maskable-512.png` | Logo adaptado a la forma de los iconos de Android. |
+| `apple-touch-icon.png` | Logo en iPhone. |
+| `logo-shoplist360.png` | Logo con el nombre debajo (para usarlo donde quieras; la app no lo necesita). |
+| `supabase.sql` | Tabla y funciones del servidor (ya instaladas en GpMTracker). |
+| `README.md` | Este documento. |
+
+## 1. Publicar la app en GitHub Pages
+
+1. En github.com crea un repositorio **público** llamado `shoplist360` (si no existe ya).
+2. **Add file → Upload files** y sube **todos los archivos** de la carpeta a la vez (se puede hacer desde el móvil, porque ya no hay carpetas). **Commit changes**.
+3. Solo la primera vez: **Settings → Pages → Deploy from a branch → main / (root) → Save**.
+4. En 1–2 minutos estará en `https://TU_USUARIO.github.io/shoplist360/`.
+5. Si venías de una versión anterior, puedes borrar del repositorio las carpetas antiguas `icons/` y `lib/` (ya no se usan).
+
+El repositorio solo contiene la app, ningún dato.
+
+## 2. Supabase
+
+**Situación actual (10/12/2026):** ShopList360 está en el proyecto de Supabase **GpMTracker** (`https://tvfcohlmputcscmqyllw.supabase.co`, región eu-west-2), junto a Time360. No en el de StatBench360. La dirección y la clave pública vienen incluidas en la app desde la v9.
+
+Revisión hecha el 10/12/2026 con el conector de Supabase:
+- Tabla `sl360_eventos` creada, con RLS activado y **sin acceso directo** para la clave pública (correcto: solo se entra por las funciones).
+- Funciones `sl360_push` y `sl360_pull` creadas y ejecutables con la clave pública.
+- Prueba real de enviar y leer (deshecha después): un grupo lee sus datos y otro grupo no ve nada.
+- Los avisos del asesor de seguridad de Supabase sobre `sl360_*` («RLS sin políticas», «función SECURITY DEFINER pública») son **intencionados**: es justo el diseño (nadie lee la tabla directamente; solo las funciones, con el código del grupo).
+
+Cuando se abra a gente de fuera o se quiera cobrar, conviene pasarlo a un proyecto propio (pasos más abajo).
+
+### 2.0 Activarlo en un proyecto (ya hecho en GpMTracker)
+1. En supabase.com abre el proyecto.
+2. **SQL Editor → New query**, pega todo el contenido de `supabase.sql` y pulsa **Run**. Debe decir «Success. No rows returned». Se puede ejecutar más de una vez sin problema.
+3. Comprueba que se ha creado: en **Table Editor** debe aparecer la tabla `sl360_eventos` (vacía) y en **Database → Functions**, `sl360_push` y `sl360_pull`.
+4. **Project Settings → Data API**: copia la **Project URL**. **Project Settings → API Keys**: copia la **Publishable key** (`sb_publishable_…`); si el proyecto solo tiene la clave **anon** antigua (empieza por `eyJ`), sirve igual. 
+5. En la app (v6 o posterior), en el móvil de quien creó la familia: **Grupos → Sincronización → Conectar**, pega la URL y la clave y pulsa **Guardar y probar**. Debe salir «Al día» en la cabecera.
+6. **Grupos → Invitar por WhatsApp** (en la tarjeta del grupo). Cada persona abre el enlace, escribe su nombre y entra.
+
+Si algo falla, el mensaje de la app indica la causa:
+| Mensaje | Qué pasa | Solución |
+|---|---|---|
+| «No conecta: Falta instalar supabase.sql» | No se ejecutó el SQL en este proyecto | Repite el paso 2 en el proyecto correcto |
+| «No conecta: Error 401» | La clave no es de este proyecto o está mal copiada | Vuelve a copiar la clave publishable o anon |
+| «No conecta: Failed to fetch» (o «Load failed» en iPhone) | URL mal escrita o sin internet | Revisa que sea `https://xxxx.supabase.co`, sin nada detrás |
+| «Solo este móvil» | Aún no se ha conectado | Haz el paso 5 |
+
+## Separar ShopList360 en un proyecto propio (para más adelante)
+
+Cuando se abra a personas de fuera o se monetice, conviene moverlo a su propio proyecto: así sus datos, sus límites y sus costes no se mezclan con los de Time360 (GpMTracker) y se puede vender o traspasar por separado. La app permite cambiar de proyecto sin perder datos.
+
+### 2.1 Antes de empezar: el límite de proyectos gratuitos
+El plan gratuito permite **2 proyectos activos** en total, contando todas las organizaciones donde seas propietario o administrador (crear otra organización no da más huecos). Los proyectos gratuitos **se pausan tras una semana sin actividad**. Si ya tienes 2 proyectos activos, elige una opción:
+- **Plan Pro (recomendado si vas a monetizar):** 25 $/mes por organización. Sus proyectos no se pausan nunca. Crea una organización nueva solo para las apps comerciales y pásala a Pro.
+- **Pausar** un proyecto que no uses (Project Settings → General → Pause project).
+
+### 2.2 Crear el proyecto
+1. En supabase.com/dashboard: **New organization** → nombre `GpM1978 Apps` (o usa una que ya tengas para apps comerciales) → plan Free o Pro.
+2. **New project**: nombre `shoplist360`, región **Europe (Frankfurt o Paris)** para que los datos de usuarios europeos queden en la UE, y una contraseña de base de datos fuerte (guárdala en tu gestor de contraseñas; la app no la usa).
+3. Espera 1–2 minutos a que se cree.
+
+### 2.3 Crear la tabla y las funciones
+1. **SQL Editor → New query**.
+2. Pega el contenido de `supabase.sql` y pulsa **Run**. Debe decir «Success. No rows returned».
+
+### 2.4 Copiar la dirección y la clave
+1. **Project Settings → Data API** (o **API**): copia la **Project URL** (`https://xxxx.supabase.co`).
+2. **Project Settings → API Keys**: copia la **Publishable key** (`sb_publishable_…`). No uses nunca la **Secret key** en la app.
+
+### 2.5 Conectar la app
+1. En tu móvil: **Grupos → Sincronización → Cambiar conexión** (o **Conectar** si es la primera vez).
+2. Pega la URL y la clave publishable y pulsa **Guardar y probar**. Debe salir «Al día». La app sube automáticamente todo tu historial al proyecto nuevo.
+
+### 2.6 Pasar al resto de la familia (si ya usaban el proyecto antiguo)
+1. En **Grupos**, en la tarjeta de cada grupo, envía otra vez el enlace con **Invitar por WhatsApp** (ya lleva el servidor nuevo).
+2. Cada persona lo abre en su móvil. La app detecta que es su misma familia, cambia de servidor y sube sus datos sin borrar nada.
+3. Cuando todos muestren «Al día», comprueba en la Actividad que aparecen los cambios de todos.
+
+### 2.7 Limpiar el proyecto antiguo
+Cuando todos estén en el proyecto nuevo, en el proyecto antiguo (GpMTracker) abre **SQL Editor** y ejecuta:
+```sql
+drop function if exists public.sl360_push(text, jsonb);
+drop function if exists public.sl360_pull(text, bigint);
+drop table if exists public.sl360_eventos;
+```
+
+### 2.8 Antes de abrirla a gente de fuera
+- **Cuentas de usuario:** hoy cada familia entra con un enlace secreto, sin contraseña. Para usuarios externos y para cobrar hace falta que cada persona tenga su cuenta (Supabase Auth con email o Google) y que el servidor compruebe quién es. Es el siguiente gran paso previsto.
+- **Textos legales:** política de privacidad y condiciones de uso (puedes partir del borrador de StatBench360), y aviso de cookies si se añade analítica.
+- **Cobro:** con cuentas de usuario se puede añadir un plan de pago (por ejemplo con Stripe) y limitar funciones del plan gratuito.
+
+## 3. Instalar la app en el móvil
+
+1. Abre en el móvil la dirección de GitHub Pages (`https://TU_USUARIO.github.io/shoplist360/`). En Android con **Chrome**; en iPhone con **Safari**. Si la abriste desde WhatsApp, pásala antes al navegador (⋮ → «Abrir en Chrome», o Compartir → «Abrir en Safari»).
+2. Pulsa el botón amarillo con la **flecha hacia abajo** de la cabecera (Descarga App).
+3. **Paso 1:** debe decir «Hecho». Si no, espera unos segundos con internet y vuelve a abrirlo.
+4. **Paso 2:** Android: «Instalar app» o menú ⋮ → «Instalar aplicación». iPhone: Compartir → «Añadir a pantalla de inicio» → Añadir.
+5. **Paso 3:** abre siempre ShopList360 desde el icono nuevo. El botón de descarga desaparece.
+
+La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pages.
+
+**Si en Android solo aparece «Añadir a pantalla de inicio» (y sale sin logo):**
+1. Pulsa **Descarga App** y mira el **Paso 1**: si algún archivo sale con ✗, súbelo a GitHub (a la raíz, junto a `index.html`).
+2. Borra el acceso directo sin logo que se creó antes (mantén pulsado → Quitar).
+3. Abre la dirección en **Chrome** (no dentro de WhatsApp), recarga la página dos veces con internet y vuelve a pulsar **Descarga App** → **Instalar app** (o menú ⋮ → **Instalar aplicación**).
+
+## 4. Grupos: quién ve cada cesta
+
+- Cada cesta pertenece a **un grupo** (o es privada, «Solo yo»). Solo los miembros de ese grupo la ven.
+- Para que una cesta la vean solo algunas personas, créala con **«+ Nuevo grupo…»** y marca a quién invitar. Ejemplo: «Regalo de Iris» en un grupo «Sorpresa Iris» con Pau, sin Iris.
+- Cómo se protege: cada grupo tiene un código secreto. Las invitaciones dentro de la app viajan cifradas para el móvil de la persona invitada (cada móvil tiene su propia llave). Quien no está en un grupo no descarga sus cestas.
+- Limitación: alguien con una versión anterior a la v8 no tiene llave y no puede recibir invitaciones dentro de la app; en ese caso, invítalo por WhatsApp o pídele que actualice.
+
+## 5. Gastos y reparto
+
+1. Al crear la cesta marca **«Apuntar precios y repartir gastos»** (o en una cesta existente: **Más… → Apuntar precios y repartir gastos**).
+2. Al tachar cada producto, escribe lo que ha costado (o «Sin precio»). También se puede poner o cambiar el precio tocando el producto.
+3. Abajo de la cesta, en **Gastos y reparto**:
+   - **Quién lo compró**: suma lo que ha pagado cada persona (lo comprado).
+   - **A quién está asignado**: suma por la persona asignada a cada producto, aunque aún no se haya comprado.
+   - Muestra el total, cuánto toca a cada uno y **quién paga cuánto a quién**.
+4. **Quién participa**: elige entre quiénes se divide (por defecto, todo el grupo).
+5. **Enviar reparto** por WhatsApp, o envía el PDF de la cesta, que incluye el reparto.
+
+## 6. Invitar a una cesta
+
+Dentro de una cesta compartida, pulsa **Invitar**:
+- **Avisar a alguien del grupo:** le sale un aviso dentro de la app para abrir la cesta, sube su campana y, si tiene los avisos activados, le llega un aviso al móvil.
+- **Añadir al grupo a alguien que conoces** (de otro de tus grupos): le llega una invitación privada; al aceptarla entra en el grupo y ve esta cesta y las demás cestas de ese grupo.
+- **Alguien que aún no usa ShopList360:** «Invitar por WhatsApp». Al abrir el enlace entra en el grupo y va directo a la cesta.
+
+Si quieres que la cesta la vean solo algunas personas del grupo, usa **Más… → Copiar a otro grupo** y crea un grupo nuevo con ellas.
+Las cestas privadas tienen el botón **Compartir**, para elegir con qué grupo compartirlas.
+
+## 7. Invitar a un grupo y cómo se identifica cada persona
+
+En **Grupos**, cada grupo tiene **Invitar por WhatsApp** (enlace con el código secreto de ese grupo y la conexión a Supabase) y **Añadir a alguien que conozco** (invitación privada dentro de la app). Un mismo móvil puede estar en varios grupos; abrir el enlace de otro grupo pregunta si quieres unirte.
+
+Cómo se distingue a cada persona:
+- No hay usuario ni contraseña. Al abrir el enlace, cada persona **escribe su nombre** y su móvil recibe un identificador interno único.
+- Todo lo que hace (añadir, tachar, editar, eliminar) se guarda con ese identificador y ese nombre, y así aparece en la Actividad y en cada producto («Comprado por Ana · 18:42»).
+- Cada persona puede elegir su **color** en Grupos → Tú; el nombre también se puede cambiar.
+- Si alguien usa la app en **dos móviles**, al entrar con la invitación en el segundo puede elegir «Soy Ana» y queda como la misma persona.
+
+Lo que hay que saber:
+- Quien tenga el enlace de invitación de un grupo puede ver y cambiar las cestas de ese grupo (no las de tus otros grupos), y podría elegir el nombre de otra persona. Compártelo solo con quien corresponda.
+- Las cestas **privadas** nunca se envían a Supabase: solo existen en el móvil de quien las creó.
+- Si en el futuro se quiere más control (cada persona con su contraseña, o expulsar a alguien), habría que añadir cuentas de usuario con Supabase Auth.
+
+## 8. Avisos y campana
+
+- **Campana** (cabecera): muestra el número de cambios hechos por otras personas desde tu última visita. Al abrirla ves la lista y el contador se pone a cero.
+- **Avisos en el móvil**: se activan en la campana o en Grupos → Avisos en el móvil. El móvil pide permiso una vez.
+  - Llegan cuando la app está abierta o en segundo plano (la has usado hace poco y no la has cerrado del todo). Con la app abierta y en pantalla, el aviso sale como mensaje dentro de la app.
+  - Con la app **cerrada del todo** no llegan todavía: eso necesita un servidor de avisos (Web Push con una Edge Function de Supabase). Es el siguiente paso previsto.
+  - En **iPhone** solo funcionan con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).
+
+## 9. Enviar una cesta en PDF
+
+Dentro de la cesta: **Enviar → Enviar en PDF**. En el móvil se abre el menú de compartir: elige WhatsApp y la persona o el grupo. El PDF lleva lo pendiente (con casillas para marcar a mano), lo ya comprado con quién y cuándo, y el total si se anotaron precios.
+
+Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se descarga y se adjunta en WhatsApp con el clip.
+
+## 10. Cómo funciona por dentro
+
+- Cada acción se guarda como un **evento** (quién, cuándo, qué). Ese registro es a la vez el historial de la Actividad y lo que se sincroniza.
+- Sin cobertura, los eventos se guardan en el móvil y la cabecera muestra «SIN CONEXIÓN · N por enviar». Al volver la conexión se envían solos y se descargan los de los demás (cada 15 s con la app abierta).
+- Si dos personas cambian lo mismo a la vez, se queda el último cambio; el historial conserva los dos.
+- Supabase: tabla `sl360_eventos` sin acceso directo y dos funciones, `sl360_push` (enviar) y `sl360_pull` (recibir), que solo responden con el código secreto de la familia.
+
+## 11. Publicar una versión nueva
+
+1. Sube los archivos nuevos a GitHub (a la raíz).
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v11`). Así todos los móviles se actualizan.
+3. Añade la versión al **Historial de versiones** de este README.
+4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
+
+## Límites conocidos
+
+- Cestas privadas: solo en un móvil. Haz copias en Grupos → Copias de seguridad.
+- En iPhone, si la app no está instalada en la pantalla de inicio, Safari puede borrar los datos tras 7 días sin uso.
+- Avisos con la app cerrada: pendiente (ver punto 8).
+- No probado todavía en móviles físicos ni con un Supabase real; sí con varios navegadores simulados y servidores de prueba (incluido el cambio de servidor).
+- Acceso por enlace secreto de cada grupo, sin cuentas de usuario: suficiente para familias y amigos, no para un servicio abierto al público (ver 2.8).
+- Los datos de las cestas se guardan sin cifrar en Supabase: el administrador del proyecto de Supabase podría verlos.
