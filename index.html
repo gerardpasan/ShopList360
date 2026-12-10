@@ -108,7 +108,7 @@ details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;alig
 .item.done .nm{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
 .item .q{font:800 16px var(--fc);color:var(--yel);margin-left:6px}
 .item .sub{font-size:13px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.add{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:8px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 76px auto auto;gap:8px}
 .add .addNo{grid-column:1/-1;min-height:40px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{min-height:38px;padding:0 12px;border-radius:99px;border:1px dashed var(--secb);background:var(--in);color:var(--ink);font:600 14px var(--fc);cursor:pointer}
@@ -123,7 +123,7 @@ details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;alig
 .mem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge)}
 .mem div{flex:1}
 pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radius:8px;padding:10px;font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
-@media(max-width:420px){.add{grid-template-columns:minmax(0,1fr) 60px auto}.add .btn{padding:0 12px}}
+@media(max-width:420px){.add{grid-template-columns:minmax(0,1fr) 56px auto auto}.add .btn{padding:0 12px}}
 /* pestañas, hojas y avisos */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid var(--secb);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px 4px}
@@ -143,6 +143,14 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
 .tag.gr{background:#12305e;color:#cfe0ff}
 .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vis{display:grid;gap:8px}
+.micb{flex:none;width:44px;min-height:44px;border-radius:12px;border:1px solid var(--yel);background:var(--sec);color:var(--yel);display:grid;place-items:center;cursor:pointer;padding:0}
+.micb svg,.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.vz{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center}.mic svg{width:40px;height:40px;stroke-width:2.4}
+.mic.on{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(255,204,0,.5)}50%{box-shadow:0 0 0 16px rgba(255,204,0,0)}}
+.vzt{margin:0;font-size:18px;font-weight:700;min-height:1.5em}
+.vzrow{display:grid;grid-template-columns:28px minmax(0,1fr) 104px auto;gap:6px;align-items:center}.vzrow input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--yel)}
+.vzrow .vzn,.vzrow .vzq{min-height:40px;padding:6px 8px}
 .pasos{margin:0;padding-left:20px;display:grid;gap:4px}
 .hrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--edge)}
 .xb{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--secb);background:var(--sec);color:#fca5a5;font:800 16px var(--fc);cursor:pointer}
@@ -600,7 +608,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v12',APP_DATE='10/12/2026';
+const APP_VERSION='v14',APP_DATE='10/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -637,12 +645,14 @@ const inG=g=>myG().includes(g);
 
 /* ---------- model: replay events in order ---------- */
 function build(){
- const m={miembros:{},gm:{},gname:{},claves:{},cestas:{},items:{},act:[],ocultos:{}};
+ const m={miembros:{},gm:{},gname:{},claves:{},cestas:{},items:{},act:[],ocultos:{},fuera:{},quit:{}};
  const evs=EV.filter(e=>e.g==='priv'||inG(e.g)).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
  for(const e of evs){
   const mb=m.miembros[e.a]||(m.miembros[e.a]={id:e.a,nombre:e.an,color:COLS[Object.keys(m.miembros).length%COLS.length],n:0,ult:0});
   mb.nombre=e.an||mb.nombre;mb.n++;mb.ult=e.t;
-  if(e.g!=='priv'){const s=m.gm[e.g]||(m.gm[e.g]=new Set());if(e.k==='miembro.salir')s.delete(e.a);else s.add(e.a)}
+  if(e.g!=='priv'){const s=m.gm[e.g]||(m.gm[e.g]=new Set()),qs=m.quit[e.g]||(m.quit[e.g]=new Set());if(e.k==='miembro.unir')qs.delete(e.a);if(e.k==='miembro.salir')s.delete(e.a);else if(!qs.has(e.a))s.add(e.a);
+   if(e.k==='miembro.quitar'&&e.d?.quien){s.delete(e.d.quien);qs.add(e.d.quien);if(cfg&&e.d.quien===cfg.yo.id)m.fuera[e.g]={por:e.an,t:e.t}}
+   if(cfg&&e.a===cfg.yo.id&&e.k==='miembro.unir')delete m.fuera[e.g]}
   const d=e.d||{},c=m.cestas[e.c],it=m.items[e.p];
   if(d.pub&&d.pub.x){const ks=m.claves[e.a]||(m.claves[e.a]=[]);if(!ks.some(k=>k.x===d.pub.x))ks.push(d.pub)}
   switch(e.k){
@@ -736,7 +746,7 @@ async function sync(){
     if(rows.length<500)break}}
   lastSync=Date.now();syncErr=''}
  catch(err){syncErr=navigator.onLine?(err.message||'No se pudo sincronizar'):''}
- finally{syncing=false;save();if(changed){build();if(publishKey()){save();build();syncSoon()}render();await decryptInv();if(cfg.yo&&!$('scrim').classList.contains('on'))avisar(fresh.filter(e=>!['miembro.editar','miembro.clave'].includes(e.k)))}else status()}}
+ finally{syncing=false;save();if(changed){build();revisarFuera();if(publishKey()){save();build();syncSoon()}render();await decryptInv();if(cfg.yo&&!$('scrim').classList.contains('on'))avisar(fresh.filter(e=>!['miembro.editar','miembro.clave'].includes(e.k)&&inG(e.g)&&!(e.k==='miembro.quitar'&&e.d?.quien===cfg.yo.id)))}else status()}}
 setInterval(()=>{if(document.visibilityState==='visible'||Date.now()-(sync.bg||0)>60000){sync.bg=Date.now();sync()}},15000);
 addEventListener('online',()=>{status();sync()});addEventListener('offline',status);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
@@ -775,7 +785,7 @@ addEventListener('hashchange',()=>{if(location.hash.startsWith('#unir=')){invite
 
 function render(){status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';
  if(!cfg){$('tabs').hidden=true;$('grpName').textContent='';$('view').innerHTML=vWelcome();return}
- $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
+ $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
  $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vGrupos():r.v==='ayuda'?vAyuda():vCestas();
  $('installBtn').hidden=isStandalone()}
@@ -828,7 +838,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  <div class="who">${c.privada?'<span class="note"><b>Solo la ves tú.</b> No sale de este móvil.</span>':`<div class="avs">${ms.slice(0,8).map(av).join('')}</div><span class="note">La ven <b>${esc(lista(ms.map(x=>x===cfg.yo.id?'tú':who(x).nombre)))}</b> · grupo <b>${esc(GN(c.g))}</b></span>`}</div>
  <div class="row"><button class="btn sm pri" data-act="invitar" data-id="${esc(id)}">${c.privada?'Compartir':'Invitar'}</button><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button><button class="btn sm red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar</button></div></div>
  ${cerrada?`<div class="zone" style="margin-top:16px"><p style="margin:0">Cerrada por ${esc(who(c.cerradaPor).nombre)} el ${esc(when(c.cerradaEn))}. Puedes reabrirla o hacer una copia para repetirla.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="reabrir" data-id="${esc(id)}">Reabrir</button></div></div>`:`
- <form class="sec" id="addF" data-id="${esc(id)}"><div class="add"><input id="addN" list="catList" placeholder="Añadir producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text"><button class="btn pri">Añadir</button><input id="addNo" class="addNo" maxlength="80" placeholder="Nota (opcional): marca, talla, para quién…" aria-label="Nota" autocomplete="off"></div>
+ <form class="sec" id="addF" data-id="${esc(id)}"><div class="add"><input id="addN" list="catList" placeholder="Añadir producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text"><button class="btn pri">Añadir</button>${SR?`<button type="button" class="micb" data-act="voz" data-id="${esc(id)}" aria-label="Añadir por voz" title="Añadir por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}<input id="addNo" class="addNo" maxlength="80" placeholder="Nota (opcional): marca, talla, para quién…" aria-label="Nota" autocomplete="off"></div>
  <datalist id="catList">${catalogo().slice(0,300).map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></form>
  ${prev.length||Object.keys(M.ocultos).length||catalogo().length?(()=>{const ch=`<div class="chips">${prev.map(x=>`<button class="chip" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b>${esc(x.nombre)}</button>`).join('')}<button class="chip" data-act="historial" data-id="${esc(id)}">${prev.length?'Ver todos ('+prevAll.length+')…':'Gestionar productos de otras veces…'}</button></div>`;
   return c.tipo==='puntual'?`<details><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div><p class="note" style="margin-bottom:6px">Comprados otras veces: toca para añadir</p>${ch}</div>`})():''}`}
@@ -846,6 +856,7 @@ function evLine(e){const it=e.p&&M.items[e.p],c=e.c&&M.cestas[e.c];if(c&&!isMine
  else if(e.k==='grupo.nombre')obj=`<b>${esc(e.d.nombre)}</b>`;
  if(e.k==='miembro.unir')return L(`se unió al grupo <b>${esc(GN(e.g))}</b>`);
  if(e.k==='miembro.salir')return L(`salió del grupo <b>${esc(GN(e.g))}</b>`);
+ if(e.k==='miembro.quitar')return L(e.d.quien===cfg.yo.id?`te quitó del grupo <b>${esc(GN(e.g))}</b>`:`quitó a ${esc(who(e.d.quien).nombre)} del grupo <b>${esc(GN(e.g))}</b>`);
  if(e.k==='grupo.invitar'){if(e.d.para===cfg.yo.id){const x=DEC[e.id];return L(x?`te invitó al grupo <b>${esc(x.g.nombre)}</b>`:'te envió una invitación privada')}return e.a===cfg.yo.id?L(`envió una invitación privada a ${esc(who(e.d.para).nombre)}`):''}
  if(e.k==='cesta.editar'&&e.d&&'gastos' in e.d&&Object.keys(e.d).length===1)return L((e.d.gastos?'activó el reparto de gastos en ':'desactivó el reparto de gastos en ')+obj);
  if(e.k==='cesta.editar'&&e.d?.reparto)return L('cambió quién participa en el reparto de '+obj);
@@ -870,7 +881,7 @@ const inviteLink=(g,cid)=>location.origin+location.pathname+'#unir='+inviteCode(
 function vGrupos(){const me=who(cfg.yo.id);
  const gCard=gr=>{const ms=gMembers(gr.id).sort((a,b)=>who(b).ult-who(a).ult),nc=Object.values(M.cestas).filter(c=>c.g===gr.id&&!c.borrada).length;
   return `<div class="card stack"><div class="row" style="justify-content:space-between;align-items:center"><h2>${esc(GN(gr.id))}</h2><span class="n">${ms.length} personas · ${nc} cestas</span></div>
-  <div>${ms.map(id=>`<div class="mem">${av(id)}<div><b>${esc(who(id).nombre)}</b>${id===cfg.yo.id?' (tú)':''}</div></div>`).join('')}</div>
+  <div>${ms.map(id=>`<div class="mem">${av(id)}<div><b>${esc(who(id).nombre)}</b>${id===cfg.yo.id?' (tú)':''}</div>${id===cfg.yo.id?'':`<button class="btn sm ghost" data-act="mQuitar" data-g="${esc(gr.id)}" data-id="${esc(id)}" style="color:#fca5a5">Quitar</button>`}</div>`).join('')}</div>
   <div class="row">${cfg.demo?'':cfg.sync?`<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(invTxt('Únete al grupo «'+GN(gr.id)+'» en ShopList360:',inviteLink(gr.id)))}">Invitar por WhatsApp</a><button class="btn sm" data-act="copyInv" data-g="${esc(gr.id)}">Copiar enlace</button>`:''}<button class="btn sm" data-act="gAdd" data-g="${esc(gr.id)}">Añadir a alguien que conozco</button><button class="btn sm" data-act="gRen" data-g="${esc(gr.id)}">Renombrar</button><button class="btn sm red" data-act="gSalir" data-g="${esc(gr.id)}">Salir</button></div>
   ${cfg.sync||cfg.demo?'':'<p class="note">Para invitar a gente, primero conecta la sincronización (abajo).</p>'}</div>`};
  return `<div class="sec stack">${invBanners()}<h1>Grupos</h1>
@@ -1001,7 +1012,7 @@ function gastos(c){const base=c.base==='asignado'?'asignado':'compro',its=items(
  for(const i of its){const pr=i.precio===''||i.precio==null||isNaN(+i.precio)?null:cents(i.precio);
   if(base==='compro'){if(!i.hecho)continue;if(pr==null){sinPrecio++;continue}pag[i.por]=(pag[i.por]||0)+pr;total+=pr}
   else{if(pr==null){sinPrecio++;continue}if(!i.enc){sinAsig+=pr;continue}pag[i.enc]=(pag[i.enc]||0)+pr;total+=pr}}
- const parts=(c.reparto&&c.reparto.length?c.reparto:gMembers(c.g)).filter(Boolean);const n=parts.length||1;
+ const gmNow=gMembers(c.g);const parts=(c.reparto&&c.reparto.length?c.reparto.filter(x=>gmNow.includes(x)):gmNow).filter(Boolean);const n=parts.length||1;
  const ids=[...new Set([...parts,...Object.keys(pag)])];const share={};parts.forEach((id,k)=>share[id]=Math.floor(total/n)+(k<total%n?1:0));
  const bal=ids.map(id=>({id,v:(pag[id]||0)-(share[id]||0)}));const deu=bal.filter(x=>x.v<0).map(x=>({...x,v:-x.v})).sort((a,b)=>b.v-a.v),acr=bal.filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const tr=[];
  let i=0,j=0;while(i<deu.length&&j<acr.length){const m=Math.min(deu[i].v,acr[j].v);if(m>0)tr.push({de:deu[i].id,a:acr[j].id,v:m});deu[i].v-=m;acr[j].v-=m;if(!deu[i].v)i++;if(!acr[j].v)j++}
@@ -1021,12 +1032,77 @@ function vGastos(c){const g=gastos(c),nm=id=>id===cfg.yo.id?'Tú':who(id).nombre
  ${g.tr.length?g.tr.map(t=>`<p class="trf" style="margin:0"><b>${esc(nm(t.de))}</b> ${t.de===cfg.yo.id?'pagas':'paga'} <b class="am">${esc(eur(t.v))}</b> a <b>${esc(nm(t.a))}</b></p>`).join(''):'<p style="margin:0;color:var(--okl)"><b>Todo cuadrado.</b></p>'}</div>`:''}
  <div class="row"><button class="btn sm" data-act="partes" data-id="${esc(c.id)}">Quién participa (${g.parts.length})</button>${g.total?`<button class="btn sm wa" data-act="sendReparto" data-id="${esc(c.id)}">Enviar reparto</button>`:''}<button class="btn sm ghost" data-act="gastosOff" data-id="${esc(c.id)}">Desactivar</button></div></div></section>`}
 
+/* ---------- si te quitan de un grupo ---------- */
+function revisarFuera(){if(!cfg||!M?.fuera)return false;const gs=Object.keys(M.fuera).filter(inG);if(!gs.length)return false;
+ for(const g of gs){const x=M.fuera[g],nom=GN(g);cfg.grupos=cfg.grupos.filter(r=>r.id!==g);const keep=new Set(EV.filter(e=>e.g!==g).map(e=>e.id));EV=EV.filter(e=>keep.has(e.id));pend=pend.filter(id=>keep.has(id));
+  setTimeout(()=>sheet(`${shHead('Ya no estás en '+nom)}<p style="margin:0"><b>${esc(x.por)}</b> te ha quitado del grupo <b>${esc(nom)}</b>.</p><p class="note">Sus cestas ya no aparecen en este móvil. Si crees que es un error, pide que te vuelvan a invitar.</p><button class="btn pri wide" data-act="close">Entendido</button>`),300)}
+ save();build();if(route().v==='cesta'&&!M.cestas[route().id])location.hash='cestas';render();return true}
+
+/* ---------- añadir por voz: de una frase a productos ---------- */
+const NUMS={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,cien:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,setecientos:700,mil:1000};
+const UNI={kilo:'kg',kilos:'kg',kg:'kg',kilogramo:'kg',kilogramos:'kg',gramo:'g',gramos:'g',g:'g',litro:'l',litros:'l',l:'l',docena:'docena',docenas:'docenas',paquete:'paquete',paquetes:'paquetes',botella:'botella',botellas:'botellas',lata:'lata',latas:'latas',bolsa:'bolsa',bolsas:'bolsas',caja:'caja',cajas:'cajas',bote:'bote',botes:'botes',barra:'barra',barras:'barras',pack:'pack',packs:'packs',sobre:'sobre',sobres:'sobres',tarrina:'tarrina',tarrinas:'tarrinas',rollo:'rollo',rollos:'rollos',brik:'brik',briks:'briks',bandeja:'bandeja',bandejas:'bandejas',unidad:'',unidades:''};
+const RELL=/^(y |e |tambien |ademas |luego |despues |pues |vale |venga |bueno |oye |ah |eh |entonces )+/;
+const VVERB=/^((anade|anadir|apunta|apuntar|pon|poner|mete|meter|compra|comprar|necesito|necesitamos|hace falta|hacen falta|falta|faltan|hay que comprar|tenemos que comprar|quiero|queremos|y)\s+)+/;
+function parseVoz(txt){
+ let raw=String(txt||'').replace(/\s+/g,' ').trim();if(!raw)return[];
+ raw=raw.replace(/(\d),(\d)/g,'$1§$2'); // coma decimal
+ raw=raw.replace(/\b(veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\s+y\s+(uno|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/gi,(m,a,b)=>String({veinte:20,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90}[norm(a)]+NUMS[norm(b)]));
+ // trocear por comas, puntos y conectores
+ const partes=raw.replace(/[.;]+/g,',').split(/,|\s+(?:y|e|tambi[eé]n|adem[aá]s|luego|despu[eé]s|m[aá]s)\s+/i).map(x=>x.replace(/§/g,',').trim()).filter(Boolean);
+ const out=[];
+ for(let p of partes){
+  let n=norm(p).replace(RELL,'').replace(VVERB,'').trim();let orig=p.trim();
+  if(!n)continue;
+  const w=n.split(' ');let i=0,cant='';
+  // cantidad
+  let q=null;
+  if(w[i]==='un'&&w[i+1]==='par'&&w[i+2]==='de'){q=2;i+=3}
+  else if(w[i]==='media'&&w[i+1]==='docena'){q=6;i+=2;if(w[i]==='de')i++}
+  else if((w[i]==='medio'||w[i]==='media')&&UNI[w[i+1]]!==undefined){cant='½ '+UNI[w[i+1]];i+=2;if(w[i]==='de')i++}
+  else if(/^\d+([.,]\d+)?$/.test(w[i]||'')){q=w[i].replace('.',',');i++}
+  else if(NUMS[w[i]]!==undefined){q=NUMS[w[i]];i++;if(w[i]==='y'&&NUMS[w[i+1]]){q+=NUMS[w[i+1]];i+=2}}
+  if(q!==null&&!cant){const u=UNI[w[i]];
+   if(u!==undefined){i++;if(w[i]==='de')i++;
+    if(u==='docena'||u==='docenas')cant=+q===1?'1 docena':q+' docenas';
+    else if(['kg','g','l'].includes(u))cant=q+' '+u;
+    else cant=u?q+' '+(+q===1?u.replace(/s$/,''):(u.endsWith('s')?u:u+'s')):String(q)}
+   else{if(w[i]==='de')i++;cant=(w[i-1]&&(w[i-1]==='un'||w[i-1]==='una'||w[i-1]==='uno'))&&+q===1?'':String(q)}}
+  // nombre: mismas palabras del original (con tildes) a partir de la posición i
+  const ow=orig.replace(/^[\s¿¡]+/,'').split(' ');const skip=n.split(' ').length;const offset=ow.length-skip;
+  let nombre=ow.slice(Math.max(0,offset)+i).join(' ').replace(/[¿?¡!]/g,'').trim();
+  if(!nombre)continue;
+  nombre=nombre.charAt(0).toUpperCase()+nombre.slice(1);
+  out.push({nombre,cant})}
+ return out}
+// usar el nombre de un producto conocido si coincide (también singular/plural)
+function nombreConocido(n){const k=norm(n),c=catalogo();const pl=(a,b)=>a===b||a+'s'===b||a+'es'===b||b+'s'===a||b+'es'===a;
+ const hit=c.find(x=>norm(x.nombre)===k)||c.find(x=>pl(norm(x.nombre),k));return hit?hit.nombre:n}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,vozTxt='',vozCid='';
+function vozStart(cid){if(!SR){toast('Este navegador no permite dictar. Usa el micrófono del teclado.');return}
+ if(!navigator.onLine){toast('El dictado por voz necesita internet. Sin conexión, usa el micrófono del teclado.');return}
+ vozCid=cid;vozTxt='';
+ sheet(`${shHead('Dime qué añadir')}<div class="vz"><div class="mic on" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+ <p class="note" id="vzSt">Escuchando… di la lista seguida, por ejemplo: «leche, dos docenas de huevos y un kilo de tomates».</p><p class="vzt" id="vzT"></p></div>
+ <button class="btn pri wide" data-act="vozStop">He terminado</button>`);
+ try{rec=new SR();rec.lang='es-ES';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript+' ';else tmp+=r[0].transcript}vozTxt=(fin+tmp).trim();const t=$('vzT');if(t)t.textContent=vozTxt};
+  rec.onerror=e=>{const m={'not-allowed':'Permite el uso del micrófono para ShopList360 en los ajustes del navegador o del móvil.','service-not-allowed':'Este móvil no permite dictar dentro de la app. Usa el micrófono del teclado.','no-speech':'No te he oído. Pulsa el micrófono y vuelve a probar.','network':'Sin conexión: el dictado necesita internet.','audio-capture':'No encuentro el micrófono.'}[e.error];if(m){rec=null;closeSheet();toast(m)}};
+  rec.onend=()=>{if(rec){rec=null;vozFin()}};
+  rec.start()}catch(err){rec=null;closeSheet();toast('No se ha podido usar el micrófono. Usa el del teclado.')}}
+function vozFin(){const its=parseVoz(vozTxt).map(x=>({...x,nombre:nombreConocido(x.nombre)}));
+ if(!its.length){closeSheet();if(vozTxt)toast('No he entendido ningún producto. Prueba otra vez.');return}
+ const ya=new Set(items(vozCid).filter(i=>!i.hecho).map(i=>norm(i.nombre)));
+ sheet(`${shHead('¿Añado esto?')}<p class="note" style="margin:0">He entendido: «${esc(vozTxt)}». Quita lo que no esté bien y corrige si hace falta.</p>
+ <div class="stack" id="vzL" style="gap:6px">${its.map((x,k)=>`<div class="vzrow"><input type="checkbox" id="vz${k}"${ya.has(norm(x.nombre))?'':' checked'} aria-label="Añadir ${esc(x.nombre)}"><input class="vzn" value="${esc(x.nombre)}" aria-label="Producto"><input class="vzq" value="${esc(x.cant)}" placeholder="Cant." aria-label="Cantidad">${ya.has(norm(x.nombre))?'<span class="tag">ya está</span>':''}</div>`).join('')}</div>
+ <div class="row"><button class="btn pri" data-act="vozAdd" style="flex:1">Añadir</button><button class="btn" data-act="vozOtra" style="flex:1">Volver a hablar</button></div>`)}
+
 /* ---------- recorrido inicial ---------- */
 const ic=p=>`<svg viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`;
 const TOUR=[
  {t:'Bienvenido a ShopList360',x:'La lista de la compra que compartes con quien tú elijas. Todos ven lo que falta, quién lo ha comprado y cuándo. Funciona también sin cobertura.',i:ic('<path d="M22 22v-4a10 10 0 0 1 20 0v4" stroke="#ffcc00" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10 22h44l-4 34H14z" fill="#ffcc00"/><circle cx="24" cy="34" r="4" fill="#ef4444"/><path d="M32 34h12M32 44h12M20 44h4" stroke="#002b66" stroke-width="4" stroke-linecap="round"/>')},
  {t:'Dos tipos de cesta',x:'<b>Compra semanal</b>: la lista de siempre, nunca se cierra. <b>Cesta especial</b>: para algo concreto (regalos, una fiesta, un viaje), con fecha; se cierra al acabar. Créalas con el botón amarillo <b>+ Nueva cesta</b>.',i:ic('<rect x="6" y="12" width="24" height="40" rx="6" fill="#ffcc00"/><rect x="34" y="12" width="24" height="40" rx="6" fill="none" stroke="#ffcc00" stroke-width="4"/><path d="M12 24h12M12 32h12M12 40h8" stroke="#002b66" stroke-width="4" stroke-linecap="round"/><path d="M46 22v20M38 32h16" stroke="#ffcc00" stroke-width="4" stroke-linecap="round"/>')},
- {t:'Añade y tacha',x:'Escribe el producto (con cantidad y una nota si quieres) y pulsa <b>Añadir</b>. Al comprarlo, toca el <b>círculo amarillo</b>: se pone verde y queda anotado quién lo compró y cuándo. Lo de otras veces se añade con un toque.',i:ic('<circle cx="18" cy="22" r="9" fill="#10b981"/><path d="M13.5 22l3 3 6-6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 22h24" stroke="#9fb3d6" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="44" r="9" fill="none" stroke="#ffcc00" stroke-width="4"/><path d="M32 44h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')},
+ {t:'Añade y tacha',x:'Escribe el producto (o díctalo con el <b>micrófono</b>) y pulsa <b>Añadir</b>. Al comprarlo, toca el <b>círculo amarillo</b>: se pone verde y queda anotado quién lo compró y cuándo. Lo de otras veces se añade con un toque.',i:ic('<circle cx="18" cy="22" r="9" fill="#10b981"/><path d="M13.5 22l3 3 6-6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 22h24" stroke="#9fb3d6" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="44" r="9" fill="none" stroke="#ffcc00" stroke-width="4"/><path d="M32 44h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')},
  {t:'Grupos: tú decides quién ve qué',x:'Cada cesta se comparte con <b>un grupo</b> (familia, piso, amigos…) o es solo tuya. Para que una cesta la vean solo algunas personas, créala con <b>+ Nuevo grupo…</b>. Invita desde la pestaña <b>Grupos</b> o con el botón <b>Invitar</b> de la cesta.',i:ic('<circle cx="22" cy="24" r="8" fill="#ffcc00"/><path d="M8 50a14 14 0 0 1 28 0" fill="#ffcc00"/><circle cx="44" cy="26" r="6" fill="#3b82f6"/><path d="M34 50a10 10 0 0 1 20 0" fill="#3b82f6"/>')},
  {t:'Gastos y reparto',x:'Si quieres, una cesta puede apuntar precios. La app suma lo que ha pagado cada uno y te dice <b>quién paga cuánto a quién</b> para quedar en paz. Se activa al crear la cesta o en <b>Más…</b>.',i:ic('<rect x="8" y="16" width="48" height="32" rx="6" fill="#ffcc00"/><circle cx="32" cy="32" r="8" fill="#002b66"/><path d="M32 27v10M29 30h5a2 2 0 0 1 0 4h-4" stroke="#ffcc00" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
  {t:'Avisos, PDF e instalación',x:'La <b>campana</b> te cuenta qué han cambiado los demás. Con <b>Enviar</b> mandas la cesta en PDF por WhatsApp. Y con el botón amarillo de la <b>flecha</b> la instalas en el móvil. Todo está explicado en <b>Ayuda</b>.',i:ic('<path d="M18 40V28a14 14 0 0 1 28 0v12l4 4H14z" fill="#ffcc00"/><path d="M27 48a5 5 0 0 0 10 0" stroke="#ffcc00" stroke-width="4" fill="none"/><circle cx="48" cy="16" r="8" fill="#ef4444"/>')}];
@@ -1042,12 +1118,14 @@ const MANUAL=[
  ['Instalar en el móvil','Pulsa el botón amarillo con la <b>flecha hacia abajo</b> de la cabecera. <b>Paso 1</b> comprueba que la app está guardada y que no falta ningún archivo. <b>Paso 2</b>: en Android (Chrome) pulsa «Instalar app» o menú ⋮ → «Instalar aplicación»; en iPhone (Safari) Compartir → «Añadir a pantalla de inicio». Ábrela siempre desde el icono de la bolsa amarilla.'],
  ['Crear una cesta','Pulsa <b>+ Nueva cesta</b>. Elige <b>Compra semanal</b> (la lista de siempre) o <b>Cesta especial</b> (con fecha y ocasión; se cierra al acabar). Ponle nombre y elige <b>quién la ve</b>. Puedes empezar con los productos de otra cesta.'],
  ['Añadir productos','Dentro de la cesta escribe el producto, la cantidad y, si quieres, una nota corta (marca, talla, para quién…) y pulsa <b>Añadir</b>. Debajo salen los <b>comprados otras veces</b>: tócalos para añadirlos al momento, o pulsa «Ver todos» para elegir varios.'],
+ ['Añadir por voz','Dentro de una cesta pulsa el <b>micrófono</b> (junto a Añadir) y di la lista seguida: «leche, dos docenas de huevos y un kilo de tomates». Pulsa <b>He terminado</b>: la app separa los productos y las cantidades y te los enseña para que quites o corrijas lo que no esté bien antes de añadir. Necesita internet. Si tu móvil no permite dictar dentro de la app, toca el cuadro «Añadir producto…» y usa el micrófono del teclado.'],
  ['Tachar y saber quién lo compró','Toca el <b>círculo amarillo</b> de un producto al comprarlo. Se pone verde, pasa a «En el carro» y queda anotado quién y cuándo. Si te equivocas, pulsa «Deshacer» o vuelve a tocar el círculo. En la Compra semanal, «Quitar lo comprado» limpia la lista sin perder el historial.'],
  ['Editar o asignar un producto','Toca el nombre del producto para cambiar nombre, cantidad, nota, precio o <b>quién lo compra</b> (encargo). En las cestas con encargos, el filtro «Lo mío» muestra solo lo que te toca.'],
  ['Eliminar productos','Toca el producto y pulsa <b>Eliminar</b>: desaparece de la lista, pero queda anotado en la Actividad y puedes deshacerlo. Si marcas «no volver a sugerirlo», tampoco saldrá en «Comprados otras veces».<br>Para limpiar las sugerencias: en la cesta, «Ver todos» → la <b>✕</b> de cada producto. Los eliminados quedan en «Eliminados de las sugerencias», desde donde se pueden <b>recuperar</b>.'],
  ['Copiar, cerrar y eliminar cestas','Con <b>Hacer copia</b> repites una cesta (también en otro grupo). En <b>Más…</b> puedes cambiar nombre o fecha, cerrar o reabrir. <b>Eliminar</b> siempre pide confirmación y se puede deshacer justo después.'],
  ['Grupos y quién ve cada cesta','Cada cesta pertenece a <b>un grupo</b> o es <b>Solo yo</b>. Solo las personas de ese grupo la ven: los demás no reciben nada en su móvil. Para compartir una cesta con algunas personas concretas, créala con <b>+ Nuevo grupo…</b> y márcalas. En la pestaña <b>Grupos</b> ves los miembros, renombras o sales de un grupo.'],
  ['Me han invitado y se abrió en el navegador','En WhatsApp los enlaces suelen abrirse en el navegador y no en la app instalada (en iPhone, siempre). Si ya tienes la app: en esa página pulsa <b>Copiar invitación</b> (o copia el mensaje entero de WhatsApp), abre ShopList360 desde su icono y ve a <b>Grupos → Tengo una invitación → Pegar invitación</b>. Te saldrá el aviso para unirte.'],
+ ['Quitar a alguien de un grupo','En <b>Grupos</b>, pulsa <b>Quitar</b> junto al nombre (pide confirmación). Sirve, por ejemplo, si alguien entró dos veces o por error. Deja de aparecer en el grupo, en los encargos y en el reparto; su móvil sale del grupo al sincronizar y le avisa. Lo que añadió se queda y queda anotado en la Actividad. Si conserva el enlace de invitación podría volver a entrar: para impedirlo del todo, crea un grupo nuevo.'],
  ['Invitar','<b>A un grupo</b>: en Grupos, «Invitar por WhatsApp» (enlace) o «Añadir a alguien que conozco» (invitación privada dentro de la app). <b>A una cesta</b>: botón <b>Invitar</b> de la cesta para avisar a alguien del grupo, añadir a alguien que conoces o invitar por WhatsApp. El invitado ve un aviso amarillo para aceptar o abrir la cesta.'],
  ['Gastos y reparto','Actívalo al crear la cesta («Apuntar precios y repartir gastos») o en <b>Más…</b>. Al tachar te pregunta el precio. Abajo verás el total, lo que ha pagado cada uno (o lo asignado a cada uno) y <b>quién paga cuánto a quién</b>. En «Quién participa» eliges entre quiénes se divide. «Enviar reparto» lo manda por WhatsApp; también sale en el PDF.'],
  ['Enviar una cesta','Botón <b>Enviar</b>: «Enviar en PDF» abre el menú de compartir del móvil (elige WhatsApp); el PDF se lee sin tener la app. También puedes descargarlo o enviarlo como texto.'],
@@ -1240,9 +1318,19 @@ const A={
  doGRen(b){const g=b.dataset.g,v=$('grN').value.trim();if(!v)return;closeSheet();const gr=cfg.grupos.find(x=>x.id===g);if(gr)gr.nombre=v;commit(()=>emit('grupo.nombre',null,null,{nombre:v},g))},
  gSalir(b){const g=b.dataset.g;const nc=Object.values(M.cestas).filter(c=>c.g===g&&!c.borrada).length;
   sheet(`${shHead('Salir de '+GN(g))}<p style="margin:0">¿Seguro que quieres salir del grupo <b>${esc(GN(g))}</b>?</p><p class="note">Dejarás de ver sus ${nc} cestas en este móvil. Los demás miembros las seguirán teniendo. Para volver necesitarás una invitación nueva.</p><div class="row"><button class="btn red" data-act="doGSalir" data-g="${esc(g)}" style="flex:1">Sí, salir</button><button class="btn" data-act="close" style="flex:1">Cancelar</button></div>`)},
+ mQuitar(b){const g=b.dataset.g,id=b.dataset.id,n=who(id).nombre;
+  sheet(`${shHead('Quitar a '+n)}<p style="margin:0">¿Quitar a <b>${esc(n)}</b> del grupo <b>${esc(GN(g))}</b>?</p>
+  <ul class="pasos"><li>Dejará de aparecer como miembro, en los encargos y en el reparto de gastos.</li><li>Su móvil saldrá del grupo la próxima vez que se sincronice y le saldrá un aviso.</li><li>Lo que añadió o compró se queda en las cestas.</li><li>Queda anotado en la Actividad.</li></ul>
+  <p class="note" style="margin:0">Si esa persona conserva el enlace de invitación, podría volver a entrar. Para impedirlo del todo, crea un grupo nuevo y copia allí las cestas.</p>
+  <div class="row"><button class="btn red" data-act="doMQuitar" data-g="${esc(g)}" data-id="${esc(id)}" style="flex:1">Sí, quitar</button><button class="btn" data-act="close" style="flex:1">Cancelar</button></div>`)},
+ doMQuitar(b){const g=b.dataset.g,id=b.dataset.id,n=who(id).nombre;closeSheet();commit(()=>emit('miembro.quitar',null,null,{quien:id},g));toast(n+' ya no está en '+GN(g))},
  async doGSalir(b){const g=b.dataset.g;closeSheet();emit('miembro.salir',null,null,{},g);save();await sync();
   cfg.grupos=cfg.grupos.filter(x=>x.id!==g);const keep=new Set(EV.filter(e=>e.g!==g).map(e=>e.id));EV=EV.filter(e=>keep.has(e.id));pend=pend.filter(id=>keep.has(id));
   if(!cfg.grupos.length){toast('Ya no estás en ningún grupo. Crea uno o usa una invitación.')}save();build();render();toast('Has salido del grupo')},
+ voz(b){vozStart(b.dataset.id)},
+ vozStop(){if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}setTimeout(vozFin,350)}else vozFin()},
+ vozOtra(){vozStart(vozCid)},
+ vozAdd(){const rows=[...$('vzL').querySelectorAll('.vzrow')];let n=0;commit(()=>rows.forEach(r=>{if(r.querySelector('input[type=checkbox]').checked&&addItem(vozCid,r.querySelector('.vzn').value,r.querySelector('.vzq').value))n++}));closeSheet();toast(n?n+' producto'+(n>1?'s':'')+' añadido'+(n>1?'s':''):'No se ha añadido nada')},
  tourGo(b){shTour(+b.dataset.i)},
  tourEnd(){cfg.tour=1;save();closeSheet()},
  async copyTxt(){try{await navigator.clipboard.writeText(A._txt);toast('Copiado')}catch(e){toast('Selecciona el texto y cópialo')}},
@@ -1278,7 +1366,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
 function goPending(){const c=A._goC;A._goC=null;if(c)setTimeout(()=>{build();if(M.cestas[c])location.hash='cesta-'+c;else{A._goC=c;sync().then(()=>{build();if(M.cestas[c]){A._goC=null;location.hash='cesta-'+c}})}},50)}
 {const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px');const ro=new ResizeObserver(hh);ro.observe(document.querySelector('.top'));hh()}
 if(cfg){build();if(cfg.demo)$('demoBar').hidden=false}else M={miembros:{},gm:{},gname:{},claves:{},cestas:{},items:{},act:[],ocultos:{}};
-handleInvite();render();maybeTour();
+revisarFuera();handleInvite();render();maybeTour();
 if(cfg&&!cfg.demo)ensureKeys().then(()=>{if(publishKey()){save();build()}sync();decryptInv()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }

@@ -9,11 +9,26 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v12 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v14 (10/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v14 · 10/12/2026
+- **Añadir productos por voz**: botón de **micrófono** junto a «Añadir» dentro de cada cesta.
+  - Se dice la lista seguida («leche, dos docenas de huevos y un kilo de tomates») y la app separa productos y cantidades (números, docenas, kilos, litros, latas, paquetes…).
+  - Antes de añadir enseña lo que ha entendido para quitar o corregir. Usa el nombre de los productos que ya compraste otras veces.
+  - Necesita internet (el reconocimiento lo hace Google en Android o Apple en iPhone). En iPhone puede no funcionar dentro de la app instalada; si no, el micrófono del teclado sigue sirviendo.
+- Ayuda y recorrido inicial actualizados.
+
+### v13 · 10/12/2026
+- **Quitar a una persona de un grupo** (por ejemplo, si entró dos veces o por error): en Grupos, botón **Quitar** junto a cada miembro, siempre con confirmación.
+  - Deja de aparecer como miembro, en los encargos y en el reparto de gastos.
+  - Su móvil sale del grupo al sincronizar y le aparece el aviso «Ya no estás en …».
+  - Lo que añadió o compró se queda; queda anotado en la Actividad.
+  - Solo vuelve a aparecer si se une de nuevo con una invitación.
+- Nuevo apartado en Ayuda: «Quitar a alguien de un grupo».
 
 ### v12 · 10/12/2026
 - Arreglado: quien ya tenía la app instalada no podía unirse a un grupo, porque el enlace de WhatsApp se abría en el navegador y no en la app (en iPhone, siempre; en Android, cuando WhatsApp usa su navegador interno).
@@ -212,6 +227,16 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
 - La pestaña **Ayuda** tiene el **manual** completo con buscador y el botón **Ver el recorrido inicial**.
 - Si añades funciones nuevas, actualiza también los textos del manual (en `index.html`, lista `MANUAL`) y, si hace falta, del recorrido (`TOUR`).
 
+## 4a. Añadir por voz
+
+1. Dentro de una cesta, pulsa el **micrófono** (a la derecha de «Añadir»). La primera vez el móvil pide permiso para usarlo.
+2. Di la lista seguida: «leche, dos docenas de huevos, un kilo de tomates y papel de cocina».
+3. Pulsa **He terminado**. Sale la lista entendida: desmarca lo que sobre, corrige nombres o cantidades y pulsa **Añadir**.
+
+Separa por comas o por «y», «también», «además»… Entiende cantidades en número o en palabras, «media docena», «un par de», «medio kilo», y unidades como kilos, gramos, litros, latas, paquetes, botellas o bolsas.
+
+Necesita internet. Si el móvil no permite dictar dentro de la app (algunos iPhone), toca «Añadir producto…» y usa el micrófono del teclado.
+
 ## 4b. Eliminar productos
 
 - **De una lista**: toca el producto → **Eliminar**. Queda anotado en la Actividad y se puede deshacer. Si marcas «no volver a sugerirlo», tampoco saldrá en las sugerencias.
@@ -235,6 +260,12 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
    - Muestra el total, cuánto toca a cada uno y **quién paga cuánto a quién**.
 4. **Quién participa**: elige entre quiénes se divide (por defecto, todo el grupo).
 5. **Enviar reparto** por WhatsApp, o envía el PDF de la cesta, que incluye el reparto.
+
+## 5a. Quitar a alguien de un grupo
+
+En **Grupos**, pulsa **Quitar** junto a su nombre y confirma. Desaparece del grupo, de los encargos y del reparto; su móvil sale del grupo al sincronizar. Lo que añadió se queda y queda anotado en la Actividad.
+
+Limitación: si esa persona conserva el enlace de invitación, podría volver a unirse. Para impedirlo del todo, crea un grupo nuevo con las personas correctas y copia allí las cestas (Más… → Copiar a otro grupo).
 
 ## 5b. Si la invitación se abre en el navegador y no en la app
 
@@ -294,7 +325,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 11. Publicar una versión nueva
 
 1. Sube los archivos nuevos a GitHub (a la raíz).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v13`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v15`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
