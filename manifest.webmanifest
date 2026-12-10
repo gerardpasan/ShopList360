@@ -1,0 +1,17 @@
+{
+  "name": "ShopList360 · La compra en familia",
+  "short_name": "ShopList360",
+  "description": "Cestas de la compra compartidas para la familia, con historial de quién compra qué. Funciona sin conexión.",
+  "lang": "es",
+  "start_url": "./#cestas",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04112b",
+  "theme_color": "#002b66",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
