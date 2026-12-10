@@ -8,11 +8,16 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v4 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v5 (10/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v5 · 10/12/2026
+- Al añadir un producto se puede escribir una **nota corta** (hasta 80 caracteres): marca, talla, para quién… Se ve debajo del producto, en el PDF y en el texto de WhatsApp. Se puede cambiar después tocando el producto.
+- Compatible con las **claves nuevas de Supabase** (`sb_publishable_…`), que sustituyen a la clave anon. La clave anon antigua sigue funcionando.
+- **Cambio de servidor sin perder datos**: si un miembro que ya usa la app abre un enlace de invitación nuevo de su misma familia, la app se pasa al servidor nuevo y sube sus datos, sin borrar nada (cestas privadas incluidas).
 
 ### v4 · 10/12/2026
 - Cabecera y pie fijos. El pie muestra la versión.
@@ -58,23 +63,49 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 El repositorio solo contiene la app, ningún dato.
 
-## 2. Supabase: ¿el mismo proyecto que StatBench360 o uno nuevo?
+## 2. Supabase: proyecto propio para ShopList360
 
-**Puedes usar el mismo proyecto.** Todo lo de ShopList360 empieza por `sl360_` y no toca las tablas de StatBench360 ni de Time360.
+ShopList360 usa **su propio proyecto de Supabase**, separado de StatBench360 y Time360, porque se va a abrir a personas de fuera y quizá a monetizar: así sus datos, sus límites y sus costes no se mezclan con los de las otras apps, y se puede vender o traspasar por separado.
 
-Por qué es buena idea compartirlo:
-- El plan gratuito de Supabase permite **2 proyectos activos**; si haces uno por app te quedas sin hueco enseguida.
-- Los proyectos gratuitos **se pausan tras una semana sin actividad**. Con varias apps en el mismo proyecto es más difícil que se quede parado.
+### 2.1 Antes de empezar: el límite de proyectos gratuitos
+El plan gratuito permite **2 proyectos activos** en total, contando todas las organizaciones donde seas propietario o administrador (crear otra organización no da más huecos). Los proyectos gratuitos **se pausan tras una semana sin actividad**. Si ya tienes 2 proyectos activos, elige una opción:
+- **Plan Pro (recomendado si vas a monetizar):** 25 $/mes por organización. Sus proyectos no se pausan nunca. Crea una organización nueva solo para las apps comerciales y pásala a Pro.
+- **Pausar** un proyecto que no uses (Project Settings → General → Pause project).
 
-Cuándo conviene separarlo:
-- Si algún día vendes o abres la app a gente de fuera de tu entorno, para que sus datos no estén junto a los de StatBench.
-- Si el proyecto se acerca al límite de 500 MB de base de datos del plan gratuito (una familia gasta muy poco: kilobytes al mes).
+### 2.2 Crear el proyecto
+1. En supabase.com/dashboard: **New organization** → nombre `GpM1978 Apps` (o usa una que ya tengas para apps comerciales) → plan Free o Pro.
+2. **New project**: nombre `shoplist360`, región **Europe (Frankfurt o Paris)** para que los datos de usuarios europeos queden en la UE, y una contraseña de base de datos fuerte (guárdala en tu gestor de contraseñas; la app no la usa).
+3. Espera 1–2 minutos a que se cree.
 
-Pasos (una sola vez):
-1. Abre tu proyecto en supabase.com.
-2. **SQL Editor → New query**, pega el contenido de `supabase.sql` y pulsa **Run**.
-3. En **Project Settings → API** copia la **Project URL** y la clave **anon public**.
-4. En la app: **Familia → Sincronización → Conectar**, pega las dos y pulsa **Guardar y probar**. Debe salir «Al día».
+### 2.3 Crear la tabla y las funciones
+1. **SQL Editor → New query**.
+2. Pega el contenido de `supabase.sql` y pulsa **Run**. Debe decir «Success. No rows returned».
+
+### 2.4 Copiar la dirección y la clave
+1. **Project Settings → Data API** (o **API**): copia la **Project URL** (`https://xxxx.supabase.co`).
+2. **Project Settings → API Keys**: copia la **Publishable key** (`sb_publishable_…`). No uses nunca la **Secret key** en la app.
+
+### 2.5 Conectar la app
+1. En tu móvil: **Familia → Sincronización → Cambiar conexión** (o **Conectar** si es la primera vez).
+2. Pega la URL y la clave publishable y pulsa **Guardar y probar**. Debe salir «Al día». La app sube automáticamente todo tu historial al proyecto nuevo.
+
+### 2.6 Pasar al resto de la familia (si ya usaban el proyecto antiguo)
+1. En **Familia → Invitar a la familia**, envía otra vez el enlace por WhatsApp (ya lleva el servidor nuevo).
+2. Cada persona lo abre en su móvil. La app detecta que es su misma familia, cambia de servidor y sube sus datos sin borrar nada.
+3. Cuando todos muestren «Al día», comprueba en la Actividad que aparecen los cambios de todos.
+
+### 2.7 Limpiar el proyecto antiguo
+Cuando todos estén en el proyecto nuevo, en el proyecto de StatBench360 abre **SQL Editor** y ejecuta:
+```sql
+drop function if exists public.sl360_push(text, jsonb);
+drop function if exists public.sl360_pull(text, bigint);
+drop table if exists public.sl360_eventos;
+```
+
+### 2.8 Antes de abrirla a gente de fuera
+- **Cuentas de usuario:** hoy cada familia entra con un enlace secreto, sin contraseña. Para usuarios externos y para cobrar hace falta que cada persona tenga su cuenta (Supabase Auth con email o Google) y que el servidor compruebe quién es. Es el siguiente gran paso previsto.
+- **Textos legales:** política de privacidad y condiciones de uso (puedes partir del borrador de StatBench360), y aviso de cookies si se añade analítica.
+- **Cobro:** con cuentas de usuario se puede añadir un plan de pago (por ejemplo con Stripe) y limitar funciones del plan gratuito.
 
 ## 3. Invitar a la familia y cómo se identifica cada persona
 
@@ -115,7 +146,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 7. Publicar una versión nueva
 
 1. Sube el `index.html` nuevo (y lo que haya cambiado) a GitHub.
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v5`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v6`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
@@ -124,4 +155,5 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 - Cestas privadas: solo en un móvil. Haz copias en Familia → Copias de seguridad.
 - En iPhone, si la app no está instalada en la pantalla de inicio, Safari puede borrar los datos tras 7 días sin uso.
 - Avisos con la app cerrada: pendiente (ver punto 4).
-- No probado todavía en móviles físicos ni con un Supabase real; sí con dos navegadores simulados y un servidor de prueba.
+- No probado todavía en móviles físicos ni con un Supabase real; sí con varios navegadores simulados y servidores de prueba (incluido el cambio de servidor).
+- Acceso por enlace secreto, sin cuentas de usuario: suficiente para familias, no para un servicio abierto al público (ver 2.8).
