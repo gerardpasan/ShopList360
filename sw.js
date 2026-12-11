@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v16'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v18'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar
@@ -20,3 +20,13 @@ self.addEventListener('fetch',e=>{
 // Al tocar un aviso: abre la app (o la trae al frente si ya está abierta)
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./';
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate&&c.navigate(url).catch(()=>{});return c.focus()}}return self.clients.openWindow(url)}))});
+
+// Avisos que llegan del servidor (v18): recordatorios y cambios, aunque la app esté cerrada
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data&&e.data.text()}}
+  const title=d.title||'ShopList360',url=location.pathname.replace(/sw\.js$/,'')+(d.url||'');
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+    const vis=cs.find(c=>c.visibilityState==='visible'&&c.focused);
+    // Con la app delante, los cambios ya se ven dentro: solo se avisa a la app. Los recordatorios suenan siempre.
+    if(vis&&d.tipo==='cambios'){vis.postMessage({t:'push',d});return}
+    return self.registration.showNotification(title,{body:d.body||'',tag:d.tag||'sl360',renotify:true,requireInteraction:d.tipo==='aviso',icon:'icon-192.png',badge:'icon-192.png',vibrate:d.tipo==='aviso'?[200,100,200]:undefined,data:{url}})}))});
+self.addEventListener('pushsubscriptionchange',e=>{e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>cs.forEach(c=>c.postMessage({t:'resub'}))))});

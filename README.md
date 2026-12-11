@@ -9,11 +9,30 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v16 (10/12/2026).** Aparece en el pie de la app.
+**Versión actual: v18 (11/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v18 · 11/12/2026
+- **Avisos con la app cerrada** (Web Push): los recordatorios y los cambios de otras personas en tus listas llegan al móvil aunque la app esté cerrada, siempre que tenga conexión.
+  - Se activan con **Activar avisos** (campana o Grupos → Avisos en el móvil). Si ya los tenías activados, la app se apunta sola al abrirla con internet (o pulsa «Activar avisos con la app cerrada»).
+  - Recordatorios «a todo el grupo»: llegan a todos los móviles del grupo con avisos. «Solo a mí»: llegan a tus móviles (los que usan tu mismo nombre con «Soy …»).
+  - Cambios: un solo aviso por grupo que se va actualizando («Ana ha hecho 3 cambios en «Compra semanal»»). No avisa de lo que haces tú; con la app delante no molesta.
+  - En iPhone: solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).
+- Servidor instalado en **GpMTracker** (Supabase): tablas y funciones `sl360_push_*`, función `sl360-push` y una tarea que la lanza cada minuto. Copia de reinstalación en `supabase-avisos.sql`, `sl360-push-index.ts` y `sl360-push-webpush.ts`.
+
+### v17 · 11/12/2026
+- **Gastos de viaje**: al crear una Cesta especial se elige **Compra** o **Gastos de viaje** (y la moneda habitual del viaje). En un viaje se apuntan gastos, no productos: **concepto, importe, moneda, fecha y quién lo pagó**, sin cantidad. La lista se ordena por días.
+- **Monedas y cambio a €**: si el gasto no es en euros, se pasa a € con el **tipo de cambio oficial del BCE** de la fecha del gasto (fin de semana o festivo: último día hábil anterior). Para monedas que el BCE no publica (peso argentino, dírham marroquí…) usa el cambio de su banco central. Se guarda el cambio usado, su fecha y la fuente.
+  - Sin conexión el gasto se apunta igual con «Cambio pendiente» y se calcula solo al volver la conexión (o con «Calcular cambio»). El reparto final espera a que todo esté en €.
+  - Tocando un gasto se ve el cambio aplicado y se puede poner el importe en € a mano (por ejemplo, lo que cobró el banco).
+  - El reparto, el PDF y el texto de WhatsApp muestran el importe original y en €.
+- **Recordatorios** con día y hora en cestas, productos y gastos (botón **⏰ Recordar**, ⏰ en el producto o en Más…). **Solo a mí** o **a todo el grupo**. Aparecen arriba en la cesta.
+  - La app avisa (pantalla y aviso del móvil) si está abierta o en segundo plano.
+  - Para que suene seguro con la app cerrada: **Calendario del móvil** (archivo de evento con alarma) o **Google Calendar**.
+- Ayuda actualizada (apartados «Gastos de viaje y otras monedas» y «Recordatorios»).
 
 ### v16 · 10/12/2026
 - **Personas sin app** en las cestas con gastos y reparto: en «Gastos y reparto», **+ Persona sin app** (la abuela, un amigo…). Solo cuenta en esa cesta; no recibe nada ni entra en el grupo.
@@ -139,6 +158,8 @@ Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
 | `apple-touch-icon.png` | Logo en iPhone. |
 | `logo-shoplist360.png` | Logo con el nombre debajo (para usarlo donde quieras; la app no lo necesita). |
 | `supabase.sql` | Tabla y funciones del servidor (ya instaladas en GpMTracker). |
+| `supabase-avisos.sql` | Avisos con la app cerrada: tablas, funciones y tarea cada minuto (ya instalado en GpMTracker; solo para reinstalar). |
+| `sl360-push-index.ts`, `sl360-push-webpush.ts` | Código de la función de Supabase que envía los avisos (ya desplegada; solo como copia). La app no los necesita. |
 | `README.md` | Este documento. |
 
 ## 1. Publicar la app en GitHub Pages
@@ -280,6 +301,22 @@ Necesita internet. Si el móvil no permite dictar dentro de la app (algunos iPho
 6. **Personas sin app**: con **+ Persona sin app** añades a alguien que no usa ShopList360 solo para esta cesta. Puedes asignarle productos, marcar que **lo pagó** (al tachar o tocando el producto comprado) e incluirla en el reparto. El reparto se lo puedes mandar tú por WhatsApp.
 7. **Enviar reparto** por WhatsApp (solo cuando está completo), o envía el PDF de la cesta, que incluye el reparto (o lo marca como provisional).
 
+## 5c. Gastos de viaje y monedas
+
+1. **+ Nueva cesta → Cesta especial → Gastos de viaje**. Elige la moneda habitual (por ejemplo USD) y el grupo.
+2. Apunta cada gasto: concepto, importe, moneda, fecha y quién lo pagó (también personas sin app).
+3. Si no es en euros, la app consulta el cambio oficial del **Banco Central Europeo** de esa fecha (servicio gratuito Frankfurter, frankfurter.dev). Si la moneda no está en el BCE, usa la de su banco central.
+4. Sin cobertura: queda como «Cambio pendiente» y se calcula al volver la conexión.
+5. Para usar el cargo real de tu banco en lugar del cambio oficial: toca el gasto → «Equivale a (€)».
+6. El reparto funciona igual que en las demás cestas, siempre en €.
+
+## 5d. Recordatorios
+
+- **⏰ Recordar** en la cesta (o ⏰ en un producto o gasto): día y hora, texto, y si es **solo para ti** o para **todo el grupo**.
+- **Cuándo suena:** con los avisos activados llega al móvil **aunque la app esté cerrada** (v18). Si además lo quieres en tu calendario: **Calendario del móvil** (iPhone, Samsung, Outlook) o **Google Calendar** (Android).
+- Los recordatorios «solo a mí» no salen de tu móvil.
+- Desde la v18, con los avisos activados, los recordatorios llegan también con la app cerrada (ver punto 8).
+
 ## 5a. Quitar a alguien de un grupo
 
 En **Grupos**, pulsa **Quitar** junto a su nombre y confirma. Desaparece del grupo, de los encargos y del reparto; su móvil sale del grupo al sincronizar. Lo que añadió se queda y queda anotado en la Actividad.
@@ -325,7 +362,10 @@ Lo que hay que saber:
 - **Campana** (cabecera): muestra el número de cambios hechos por otras personas desde tu última visita. Al abrirla ves la lista y el contador se pone a cero.
 - **Avisos en el móvil**: se activan en la campana o en Grupos → Avisos en el móvil. El móvil pide permiso una vez.
   - Llegan cuando la app está abierta o en segundo plano (la has usado hace poco y no la has cerrado del todo). Con la app abierta y en pantalla, el aviso sale como mensaje dentro de la app.
-  - Con la app **cerrada del todo** no llegan todavía: eso necesita un servidor de avisos (Web Push con una Edge Function de Supabase). Es el siguiente paso previsto.
+  - Desde la v18 llegan **también con la app cerrada** (recordatorios y cambios de los demás), si el móvil tiene conexión. Un aviso por grupo que se va actualizando, no uno por producto.
+  - Cómo funciona: cada minuto Supabase (tarea `sl360-push-cada-minuto`) llama a la función `sl360-push`, que mira qué recordatorios han vencido y qué ha cambiado y envía los avisos cifrados a los móviles apuntados. Las claves de firma (VAPID) se generaron dentro de Supabase y la privada no sale de allí.
+  - Comprobar que funciona: en Supabase, **Edge Functions → sl360-push → Logs** (una llamada por minuto) o **Integrations → Cron → Jobs**.
+  - Para pararlo: **Integrations → Cron** y desactivar `sl360-push-cada-minuto`. La app sigue avisando con la app abierta.
   - En **iPhone** solo funcionan con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).
 
 ## 9. Enviar una cesta en PDF
@@ -344,7 +384,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 ## 11. Publicar una versión nueva
 
 1. Sube los archivos nuevos a GitHub (a la raíz).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v17`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v19`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
@@ -352,7 +392,7 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 
 - Cestas privadas: solo en un móvil. Haz copias en Grupos → Copias de seguridad.
 - En iPhone, si la app no está instalada en la pantalla de inicio, Safari puede borrar los datos tras 7 días sin uso.
-- Avisos con la app cerrada: pendiente (ver punto 8).
+- Avisos con la app cerrada: necesitan conexión a la hora del aviso; en iPhone solo con la app instalada (iOS 16.4+). Recordatorios que vencen sin conexión se envían hasta 6 horas después; pasado ese tiempo se descartan.
 - No probado todavía en móviles físicos ni con un Supabase real; sí con varios navegadores simulados y servidores de prueba (incluido el cambio de servidor).
 - Acceso por enlace secreto de cada grupo, sin cuentas de usuario: suficiente para familias y amigos, no para un servicio abierto al público (ver 2.8).
 - Los datos de las cestas se guardan sin cifrar en Supabase: el administrador del proyecto de Supabase podría verlos.
