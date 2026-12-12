@@ -281,3 +281,21 @@ begin
   end if;
   return out;
 end $$;
+
+-- ===== v22 (12/12/2026) · Aviso «👋 Nuevo en el grupo» =====
+create or replace function public.sl360_push_grupo(g text) returns text
+language sql stable security definer set search_path=public as $$
+  select left(e.datos->'d'->>'nombre',60) from sl360_eventos e
+  where e.grupo=g and e.datos->>'k'='grupo.nombre' and e.datos->'d' ? 'nombre'
+  order by e.n desc limit 1 $$;
+revoke execute on function public.sl360_push_grupo(text) from public, anon, authenticated;
+-- sl360_push_trabajo v22: igual que la v20, añadiendo antes del bloque de «cambios» este bucle,
+-- y sacando 'miembro.unir' de los cambios agregados:
+--   for r in select e.n, e.grupo g, left(coalesce(e.datos->>'an','Alguien'),40) an, e.datos->>'a' a,
+--          case when e.datos->'d'->>'via' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->'d'->>'via' end via
+--     from sl360_eventos e where e.n > cur and e.n <= maxn and e.datos->>'k'='miembro.unir'
+--       and not exists (miembro.unir anterior de la misma persona en el grupo, posterior a su última salida o expulsión)
+--   loop  -> aviso 'tipo':'nuevo', título '👋 Nuevo en el grupo',
+--            cuerpo '<nombre> se ha unido a «<grupo>» [desde la cesta «<cesta>»]', url '#cesta-<via>' o '#familia'
+--   end loop;
+-- (La definición completa instalada se puede ver en Supabase: Database → Functions → sl360_push_trabajo.)

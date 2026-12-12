@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-O9JhQgkw0xO94lRpdtwKNUNT0/qK1E6pOk82+BjrLM0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-WseHWiKp+y+GA9L9E4zyAaf7d+FHPbK8JL4CKEWMTjw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -263,6 +263,13 @@ details.carro>summary h2{margin:0}
 .btn.sm.ib{width:40px;min-width:40px;height:40px}
 .btn.sm.ib svg{width:18px;height:18px}
 .i18{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+
+/* v22: avisos de miembros nuevos */
+.nuevos{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.nuevo{display:flex;align-items:center;gap:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.5);border-radius:12px;padding:8px 8px 8px 10px}
+.nuevo p{margin:0;flex:1;min-width:0;font-size:14px;line-height:1.3}
+.nuevo .nav .av{width:28px;height:28px}
+.nuevo .btn.sm{min-height:36px}
 </style>
 </head>
 <body>
@@ -696,7 +703,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v21',APP_DATE='12/12/2026';
+const APP_VERSION='v22',APP_DATE='12/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -911,7 +918,7 @@ function vCestas(){let cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c
  const pu=cs.filter(c=>c.estado==='activa'&&c.tipo==='puntual').sort((a,b)=>(a.fecha||'9')<(b.fecha||'9')?-1:1);
  const ce=cs.filter(c=>c.estado==='cerrada').sort((a,b)=>b.cerradaEn-a.cerradaEn);
  const chips=gs.length>1?`<div class="gchips">${[['','Todas'],...gs.sort((a,b)=>a==='priv'?1:b==='priv'?-1:0).map(g=>[g,GN(g)])].map(([g,n])=>`<button class="gchip" data-act="fG" data-g="${esc(g)}" aria-pressed="${fGrupo===g}">${esc(n)}</button>`).join('')}</div>`:'';
- return `${invBanners()}<div class="sec"><button class="btn pri wide" data-act="nueva">+ Nueva cesta</button></div>${chips}
+ return `${invBanners()}${nuevosBanner()}<div class="sec"><button class="btn pri wide" data-act="nueva">+ Nueva cesta</button></div>${chips}
  ${!cs.length?`<div class="empty"><h2>Aún no hay cestas</h2><p>Crea la compra de cada semana o una cesta especial para algo concreto: regalos, una fiesta, un viaje…</p><div class="row" style="justify-content:center"><button class="btn" data-act="nueva" data-t="abierta">Compra semanal</button><button class="btn" data-act="nueva" data-t="puntual">Cesta especial</button></div></div>`:''}
  ${ab.length?`<section class="sec"><header><h2>Compra semanal <span class="n">${ab.length}</span></h2></header><div class="list">${ab.map(cCard).join('')}</div></section>`:''}
  ${pu.length?`<section class="sec"><header><h2>Cestas especiales <span class="n">${pu.length}</span></h2></header><div class="list">${pu.map(cCard).join('')}</div></section>`:''}
@@ -966,7 +973,7 @@ function evLine(e){const it=e.p&&M.items[e.p],c=e.c&&M.cestas[e.c];if(c&&!isMine
  if(e.k.startsWith('item.'))obj=`<b>${esc(it?.nombre||e.d?.nombre||'un producto')}</b>${e.k==='item.add'&&e.d?.cant?' × '+esc(e.d.cant):''}${c?` en <a href="#cesta-${esc(c.id)}">${esc(c.nombre)}</a>`:''}`;
  else if(e.k.startsWith('cesta.')||e.k.startsWith('aviso.'))obj=c?`<a href="#cesta-${esc(c.id)}"><b>${esc(e.k==='cesta.crear'?e.d.nombre:c.nombre)}</b></a>${e.k==='cesta.crear'&&e.d.origen&&M.cestas[e.d.origen]?' como copia de '+esc(M.cestas[e.d.origen].nombre):''}`:'';
  else if(e.k==='grupo.nombre')obj=`<b>${esc(e.d.nombre)}</b>`;
- if(e.k==='miembro.unir')return L(`se unió al grupo <b>${esc(GN(e.g))}</b>`);
+ if(e.k==='miembro.unir')return L(`se unió al grupo <b>${esc(GN(e.g))}</b>`+(e.d?.via&&M.cestas[e.d.via]?` desde la cesta <b>${esc(M.cestas[e.d.via].nombre)}</b>`:''));
  if(e.k==='miembro.salir')return L(`salió del grupo <b>${esc(GN(e.g))}</b>`);
  if(e.k==='miembro.quitar')return L(e.d.quien===cfg.yo.id?`te quitó del grupo <b>${esc(GN(e.g))}</b>`:`quitó a ${esc(who(e.d.quien).nombre)} del grupo <b>${esc(GN(e.g))}</b>`);
  if(e.k==='grupo.invitar'){if(e.d.para===cfg.yo.id){const x=DEC[e.id];return L(x?`te invitó al grupo <b>${esc(x.g.nombre)}</b>`:'te envió una invitación privada')}return e.a===cfg.yo.id?L(`envió una invitación privada a ${esc(who(e.d.para).nombre)}`):''}
@@ -1005,7 +1012,7 @@ function vGrupos(){const me=who(cfg.yo.id);
   <div>${ms.map(id=>`<div class="mem">${av(id)}<div><b>${esc(who(id).nombre)}</b>${id===cfg.yo.id?' (tú)':''}</div>${id===cfg.yo.id?'':`<button class="btn sm ghost" data-act="mQuitar" data-g="${esc(gr.id)}" data-id="${esc(id)}" style="color:#fca5a5">Quitar</button>`}</div>`).join('')}</div>
   <div class="row">${cfg.demo?'':cfg.sync?`<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(invTxt('Únete al grupo «'+GN(gr.id)+'» en ShopList360:',inviteLink(gr.id)))}">Invitar por WhatsApp</a><button class="btn sm" data-act="copyInv" data-g="${esc(gr.id)}">Copiar enlace</button>`:''}<button class="btn sm" data-act="gAdd" data-g="${esc(gr.id)}">Añadir a alguien que conozco</button><button class="btn sm" data-act="gRen" data-g="${esc(gr.id)}">Renombrar</button><button class="btn sm red" data-act="gSalir" data-g="${esc(gr.id)}">Salir</button></div>
   ${cfg.sync||cfg.demo?'':'<p class="note">Para invitar a gente, primero conecta la sincronización (abajo).</p>'}</div>`};
- return `<div class="sec stack">${invBanners()}<h1>Grupos</h1>
+ return `<div class="sec stack">${invBanners()}${nuevosBanner()}<h1>Grupos</h1>
  <div class="card stack" id="tengoInv"><h2>Tengo una invitación</h2><p class="note" style="margin:0">Si te han enviado una invitación por WhatsApp y se te abrió en el navegador, cópiala (el mensaje entero vale) y pulsa:</p><button class="btn pri wide" data-act="pasteInv">Pegar invitación</button><details><summary>Pegarla a mano</summary><div class="stack" style="margin-top:8px"><textarea id="g_inv" placeholder="Pega aquí el mensaje o el enlace"></textarea><button class="btn" data-act="useInv">Usar invitación</button></div></details></div>
  <p class="note">Cada cesta se comparte con un solo grupo, y solo las personas de ese grupo la ven. Crea tantos grupos como necesites: familia, piso, amigos, hermanos…</p>
  ${cfg.grupos.map(gCard).join('')}
@@ -1102,6 +1109,10 @@ function shBell(){const nv=nuevos().slice().reverse();const prev=M.act.filter(e=
  ${perm==='granted'?'<p class="note">Los avisos están activados en este móvil.</p>':perm==='denied'?'<p class="note">Los avisos están bloqueados para esta app. Puedes activarlos en los ajustes del navegador o del móvil.</p>':`<button class="btn wide" data-act="notifOn">Avisarme en el móvil cuando alguien cambie una lista</button>${isIOS()&&!isStandalone()?'<p class="note">En iPhone los avisos solo funcionan con la app instalada en la pantalla de inicio.</p>':''}`}`);
  cfg.visto=Date.now();save();bellUI()}
 async function avisar(evs){if(!evs.length)return;
+ const ns=anotarNuevos(evs);if(ns.length){const t=ns.length===1?txtNuevo(ns[0]):ns.map(txtNuevo).join(' · ');
+  if(document.visibilityState==='visible'){render();toast('👋 '+t)}
+  else if('Notification' in window&&Notification.permission==='granted'){try{const reg=await navigator.serviceWorker?.getRegistration();const n0=ns[ns.length-1];const opt={body:t.slice(0,300),tag:'sl360-nuevo-'+n0.id,icon:'icon-192.png',badge:'icon-192.png',data:{url:location.pathname+(n0.k==='cesta.ext'?'#cesta-'+n0.c:n0.d?.via?'#cesta-'+n0.d.via:'#familia')}};if(reg)reg.showNotification('👋 Nuevo en el grupo',opt);else new Notification('👋 Nuevo en el grupo',opt)}catch(x){}}
+  evs=evs.filter(e=>!ns.includes(e));if(!evs.length)return}
  const mine=evs.filter(e=>(e.k==='cesta.invitar'&&(e.d.para||[]).includes(cfg.yo.id))||(e.k==='grupo.invitar'&&e.d.para===cfg.yo.id));
  if(mine.length){evs=[mine[mine.length-1]];if(document.visibilityState==='visible'){render();return}}
  const e0=evs[0],txt=evs.length===1&&e0.k==='cesta.invitar'?e0.an+' te ha invitado a la cesta «'+(M.cestas[e0.c]?.nombre||'')+'»':evs.length===1&&e0.k==='grupo.invitar'?e0.an+(DEC[e0.id]?' te ha invitado al grupo «'+DEC[e0.id].g.nombre+'»':' te ha enviado una invitación'):evs.length===1?evText(e0):evText(evs[evs.length-1])+' (y '+(evs.length-1)+(evs.length===2?' cambio más)':' cambios más)');
@@ -1257,7 +1268,7 @@ const MANUAL=[
  ['Gastos de viaje y otras monedas','Al crear una <b>Cesta especial</b> elige <b>Gastos de viaje</b> y la moneda habitual del viaje. En vez de productos se apuntan gastos: <b>concepto, importe, moneda, fecha y quién lo pagó</b> (sin cantidad). Si no es en euros, la app lo pasa a € con el <b>tipo de cambio oficial del BCE</b> de la fecha del gasto (si ese día no hay cambio publicado, usa el último día hábil anterior). Sin conexión se apunta igual y el cambio se calcula solo al volver la conexión («Cambio pendiente»). Tocando un gasto ves el cambio usado y puedes corregirlo o poner el importe en € a mano (por ejemplo, el cargo real del banco). El reparto funciona igual que en las demás cestas, también con personas sin app.'],
  ['Recordatorios','En una cesta pulsa <b>⏰ Recordar</b> (o ⏰ dentro de un producto o gasto), elige día y hora, el texto y si es <b>solo para ti</b> o para <b>todo el grupo</b>. Con los <b>avisos activados</b> (Grupos → Avisos en el móvil) te llega al móvil <b>aunque la app esté cerrada</b>, siempre que el móvil tenga conexión a esa hora (en iPhone, con la app instalada en la pantalla de inicio). Si además quieres tenerlo en tu calendario, pulsa <b>Calendario del móvil</b> o <b>Google Calendar</b>. Los recordatorios aparecen arriba en la cesta; tócalos para verlos o quitarlos.'],
  ['Enviar una cesta','Botón <b>Enviar</b>: «Enviar en PDF» abre el menú de compartir del móvil (elige WhatsApp); el PDF se lee sin tener la app. También puedes descargarlo o enviarlo como texto.'],
- ['Campana, Actividad y avisos','La <b>campana</b> muestra el número de cambios de los demás desde tu última visita. La pestaña <b>Actividad</b> guarda todo lo que ha pasado, con filtros por persona y cesta. Activa los <b>avisos en el móvil</b> desde la campana o en Grupos: te llegan <b>aunque la app esté cerrada</b> cuando otra persona cambia una lista de tus grupos (un aviso que se va actualizando, no uno por cada producto) y cuando vence un recordatorio. Necesitan conexión; en iPhone, solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Con la app abierta, los cambios se ven directamente sin aviso.'],
+ ['Campana, Actividad y avisos','La <b>campana</b> muestra el número de cambios de los demás desde tu última visita. La pestaña <b>Actividad</b> guarda todo lo que ha pasado, con filtros por persona y cesta. Cuando <b>alguien nuevo entra en un grupo</b> (o te añaden a una persona sin app en una cesta) verás un aviso verde arriba en Cestas y en Grupos, con «Ver» para ir a la cesta o al grupo. Activa los <b>avisos en el móvil</b> desde la campana o en Grupos: te llegan <b>aunque la app esté cerrada</b> cuando alguien nuevo se une, cuando otra persona cambia una lista de tus grupos (un aviso que se va actualizando, no uno por cada producto) y cuando vence un recordatorio. Necesitan conexión; en iPhone, solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Con la app abierta, los cambios se ven directamente sin aviso.'],
  ['Seguridad y privacidad','Cada grupo tiene un <b>código secreto</b> y tu móvil solo descarga los grupos en los que estás; tus cestas privadas no salen del móvil. Comparte los enlaces de invitación solo con quien corresponda: quien tenga el enlace puede entrar en ese grupo. Por seguridad, la app <b>nunca cambia de servidor desde un enlace</b> ni acepta invitaciones de servidores desconocidos: si un enlace lo intenta, verás un aviso. Si alguien que no debería está en un grupo, quítalo (Grupos → Quitar) y, para cerrarle la puerta del todo, crea un grupo nuevo y copia allí las cestas. Si pierdes el móvil, desde otro puedes quitarlo del grupo igual.'],
  ['Sin cobertura','Puedes usar la app sin conexión. Arriba verás «SIN CONEXIÓN · N por enviar»; cuando vuelva la cobertura, los cambios se envían solos y recibes los de los demás.'],
  ['Varios móviles y copias','Si usas la app en otro móvil, entra con una invitación y elige «Soy …» para seguir siendo la misma persona. En Grupos → Copias de seguridad puedes guardar todo en un archivo y recuperarlo. Las cestas «Solo yo» solo están en el móvil donde las creaste.'],
@@ -1392,6 +1403,19 @@ const hostDe=u=>{try{return new URL(u).host}catch(e){return String(u).slice(0,60
 const claveOk=k=>typeof k==='string'&&/^[A-Za-z0-9._-]{10,400}$/.test(k);
 function invOk(o){return !!(o&&typeof o==='object'&&o.g&&idOk(o.g.id)&&o.g.id.length>=20&&typeof o.g.nombre==='string'&&o.g.nombre.length<=60&&(o.c==null||idOk(o.c))&&(o.cn==null||typeof o.cn==='string'))}
 
+
+/* ===== v22: aviso cuando alguien nuevo entra en un grupo o en una cesta ===== */
+// ¿Es la primera vez que esta persona entra en el grupo (o vuelve después de salir o de que la quitaran)? Volver a unirse desde otro móvil con «Soy …» no cuenta.
+function esNuevoMiembro(e){if(e.k!=='miembro.unir')return false;const ant=EV.filter(x=>x.g===e.g&&x.t<e.t&&x.id!==e.id);
+ const corte=Math.max(0,...ant.filter(x=>(x.k==='miembro.salir'&&x.a===e.a)||(x.k==='miembro.quitar'&&x.d?.quien===e.a)).map(x=>x.t));
+ return !ant.some(x=>x.k==='miembro.unir'&&x.a===e.a&&x.t>corte)}
+function txtNuevo(e){if(e.k==='cesta.ext')return `${e.an} ha añadido a ${e.d?.nombre||'alguien'} (sin app) a «${M.cestas[e.c]?.nombre||'una cesta'}»`;
+ const via=e.d?.via&&M.cestas[e.d.via];return `${e.an} se ha unido a «${GN(e.g)}»`+(via?` desde la cesta «${via.nombre}»`:'')}
+function anotarNuevos(evs){const ns=evs.filter(e=>(e.k==='miembro.unir'&&esNuevoMiembro(e))||e.k==='cesta.ext');if(!ns.length)return [];
+ cfg.nuevos=[...(cfg.nuevos||[]),...ns.map(e=>({id:e.id,txt:txtNuevo(e),a:e.a,g:e.g,c:e.k==='cesta.ext'?e.c:(e.d?.via||''),t:e.t}))].filter(n=>Date.now()-n.t<7*864e5).slice(-8);save();return ns}
+function nuevosBanner(){const ns=(cfg.nuevos||[]).filter(n=>Date.now()-n.t<7*864e5&&(inG(n.g)));if(!ns.length)return '';
+ return `<div class="nuevos">${ns.slice(-3).reverse().map(n=>`<div class="nuevo"><span class="nav">${av(n.a)}</span><p>${esc(n.txt)}</p><a class="btn sm" href="#${n.c&&M.cestas[n.c]?'cesta-'+esc(n.c):'familia'}" data-act="nuevoVer" data-id="${esc(n.id)}">Ver</a><button class="btn sm ghost ib" data-act="nuevoOk" data-id="${esc(n.id)}" aria-label="Quitar aviso" title="Quitar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}</div>`}
+
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
  const d=new J({unit:'mm',format:'a4'}),W=210,NV=[0,43,102],YE=[255,204,0],GR=[90,105,130],OK=[16,185,129];let y=0,page=1;
@@ -1435,7 +1459,7 @@ function handleInvite(){if(!cfg||!invite)return;const o=invite;
  if(!servidorOk(o.s.url)){invite=null;toast('Invitación no válida: el servidor no es de confianza');return}
  setTimeout(()=>sheet(`${shHead('Invitación')}<p style="margin:0">Te han invitado al grupo <b>${esc(o.g.nombre)}</b>.</p><p class="note">Al unirte verás sus cestas, y sus miembros verán lo que añadas en ellas. Tus otros grupos y tus cestas privadas no se comparten.</p><div class="row"><button class="btn pri" data-act="linkJoin" style="flex:1">Unirme</button><button class="btn" data-act="linkNo" style="flex:1">Ahora no</button></div>${yaApp()}`),200)}
 async function joinGroup(g,cid){await ensureKeys();if(!inG(g.id))cfg.grupos.push({id:g.id,nombre:g.nombre,cur:0});
- emit('miembro.unir',null,null,{color:who(cfg.yo.id).color,pub:cfg.keys?.pub},g.id);save();build();render();
+ emit('miembro.unir',null,null,{color:who(cfg.yo.id).color,pub:cfg.keys?.pub,...(cid&&idOk(cid)?{via:cid}:{})},g.id);save();build();render();
  await sync();build();if(cid&&M.cestas[cid])location.hash='cesta-'+cid;else location.hash='cestas';render();toast('Ya estás en el grupo '+GN(g.id))}
 
 /* ---------- demo data ---------- */
@@ -1529,6 +1553,8 @@ const A={
  addMany(){const cid=$('hId').value,ch=[...$('hList').querySelectorAll('input:checked:not(:disabled)')];if(!ch.length){toast('Marca algún producto');return}
   commit(()=>ch.forEach(x=>addItem(cid,x.value,x.dataset.q)));closeSheet();toast(ch.length+' añadidos')},
  fxNow(){fxPend(true)},
+ nuevoOk(b){cfg.nuevos=(cfg.nuevos||[]).filter(n=>n.id!==b.dataset.id);save();render()},
+ nuevoVer(b){cfg.nuevos=(cfg.nuevos||[]).filter(n=>n.id!==b.dataset.id);save()},
  menuC(b){const m=b.parentElement.querySelector('.menu');const abrir=m.hidden;cerrarMenus();if(abrir){m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus()}},
  verReparto(){const g=document.querySelector('.gst');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},
  async saveGasto(){const i=M.items[$('eId').value];if(!i)return;const n=$('eN').value.trim(),imp=precioOk($('xI').value),mon=$('xM').value,fe=$('xD').value||hoy();

@@ -9,11 +9,20 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v21 (12/12/2026).** Aparece en el pie de la app.
+**Versión actual: v22 (12/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v22 · 12/12/2026
+- **Aviso cuando alguien nuevo se une a un grupo**:
+  - Dentro de la app: mensaje «👋 Pau se ha unido a «Casa Puig» desde la cesta «Cena viernes»» y un **aviso verde** fijo arriba en Cestas y en Grupos, con «Ver» (va a la cesta o al grupo) y ✕ para quitarlo. Se guardan los últimos avisos durante 7 días.
+  - En el móvil, aunque la app esté cerrada: aviso propio «👋 Nuevo en el grupo» (ya no se mezcla con «X ha hecho un cambio»).
+  - Si entró con el enlace de una cesta, se indica la cesta. En la Actividad: «se unió al grupo … desde la cesta …».
+  - No avisa cuando alguien que ya estaba vuelve a entrar desde otro móvil con «Soy …»; sí cuando vuelve después de salir o de que lo quitaran.
+- También se avisa (en la app) cuando alguien añade a una **persona sin app** a una cesta.
+- Servidor (ya aplicado en GpMTracker): `sl360_push_trabajo` envía el aviso de miembro nuevo; nueva función interna `sl360_push_grupo`.
 
 ### v21 · 12/12/2026
 - **Notas visibles en la lista**: la nota de cada producto o gasto sale debajo del nombre, en gris y en una línea, sin tener que abrirlo.
@@ -439,7 +448,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v22`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v23`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

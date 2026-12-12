@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v21'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v22'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar
@@ -29,6 +29,6 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x)
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
     const vis=cs.find(c=>c.visibilityState==='visible'&&c.focused);
     // Con la app delante, los cambios ya se ven dentro: solo se avisa a la app. Los recordatorios suenan siempre.
-    if(vis&&d.tipo==='cambios'){vis.postMessage({t:'push',d});return}
+    if(vis&&d.tipo!=='aviso'){vis.postMessage({t:'push',d});return}
     return self.registration.showNotification(title,{body:d.body||'',tag:d.tag||'sl360',renotify:true,requireInteraction:d.tipo==='aviso',icon:'icon-192.png',badge:'icon-192.png',vibrate:d.tipo==='aviso'?[200,100,200]:undefined,data:{url}})}))});
 self.addEventListener('pushsubscriptionchange',e=>{e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>cs.forEach(c=>c.postMessage({t:'resub'}))))});
