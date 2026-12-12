@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-HvgT/Osbj3lD2HFgpJ77Kmnk48yCUqnrKPBa9pb8XOc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-O9JhQgkw0xO94lRpdtwKNUNT0/qK1E6pOk82+BjrLM0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -231,6 +231,38 @@ details.carro>summary h2{margin:0}
 .item.gasto{padding:0 10px}.item.gasto .body{padding:9px 0}
 .gimp{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;padding:0;font:inherit}
 .gimp b{font:800 14px var(--fc);color:var(--yel)}.gimp small{font-size:10.5px;color:#8494b3}.gimp small.sp{color:#fca5a5}.gimp.pend b{color:var(--txt)}
+
+/* ===== v21: cabecera compacta, menú de cesta, notas en la lista ===== */
+.chead{display:flex;align-items:flex-start;gap:8px;margin-top:6px}
+.chead .ct{flex:1;min-width:0}
+.chead h1{margin:0;font-size:22px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:12px;color:var(--mut)}
+.cmeta .tag{font-size:11px;padding:2px 8px}
+.avs.mini .av{width:18px;height:18px;font-size:9px;margin-left:-5px;border-width:1.5px}.avs.mini .av:first-child{margin-left:0}
+.cmeta .gname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.iconb{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#0f2a5c;border:1px solid #2a4a85;color:var(--yel);cursor:pointer;padding:0}
+.iconb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.iconb circle{fill:currentColor;stroke:none}
+.menuw{position:relative;flex:none}
+.menu{position:absolute;right:0;top:46px;z-index:40;min-width:240px;background:#0a1d44;border:1px solid #2a4a85;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.5);padding:6px;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;background:none;border:0;border-radius:8px;color:var(--txt);font:600 15px var(--fb,system-ui);text-align:left;cursor:pointer}
+.menu button:hover,.menu button:focus-visible{background:#0f2a5c;outline:none}
+.menu button svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--yel);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.menu button.red{color:#fca5a5}.menu button.red svg{stroke:#fca5a5}
+.avchips{margin-top:8px}
+.item .body{flex-direction:column;align-items:stretch;gap:1px}
+.item .body .l1{display:flex;align-items:center;gap:6px;min-width:0}
+.item .body.cn{padding:6px 0}
+.item .nt{font-size:12.5px;line-height:1.3;color:#9fb3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.item.done .nt{color:#6b7c9e}
+.sacts{display:flex;gap:8px;align-items:stretch}
+.btn.ib{width:52px;min-width:52px;padding:0;display:grid;place-items:center}
+.btn.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn.ib.del{color:#fca5a5;border-color:rgba(239,68,68,.5)}
+.btn.sm.ib{width:40px;min-width:40px;height:40px}
+.btn.sm.ib svg{width:18px;height:18px}
+.i18{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 </style>
 </head>
 <body>
@@ -664,7 +696,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v20',APP_DATE='12/12/2026';
+const APP_VERSION='v21',APP_DATE='12/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -752,7 +784,7 @@ const av=id=>{const w=who(id);return `<span class="av${isExt(id)?' x':''}" style
 const isMine=c=>c&&(c.g==='priv'?c.autor===cfg.yo.id:inG(c.g));
 const conocidos=()=>Object.values(M.miembros).filter(m=>m.id!==cfg.yo.id&&myG().some(g=>M.gm[g]?.has(m.id)));
 function catalogo(){const map={};
- for(const i of Object.values(M.items)){if(i.borrado)continue;const c=M.cestas[i.c];if(!c||c.borrada||!isMine(c))continue;const k=norm(i.nombre);if(M.ocultos[k])continue;const x=map[k]||(map[k]={nombre:i.nombre,veces:0,ult:0,cant:i.cant});x.veces++;if(i.addEn>=x.ult){x.ult=i.addEn;x.nombre=i.nombre;x.cant=i.cant||x.cant}}
+ for(const i of Object.values(M.items)){if(i.borrado||i.gasto)continue;const c=M.cestas[i.c];if(!c||c.borrada||!isMine(c)||isViaje(c))continue;const k=norm(i.nombre);if(M.ocultos[k])continue;const x=map[k]||(map[k]={nombre:i.nombre,veces:0,ult:0,cant:i.cant});x.veces++;if(i.addEn>=x.ult){x.ult=i.addEn;x.nombre=i.nombre;x.cant=i.cant||x.cant}}
  return Object.values(map).sort((a,b)=>b.veces-a.veces||b.ult-a.ult)}
 
 /* ---------- writing events ---------- */
@@ -832,7 +864,7 @@ function sheet(html){$('sheet').innerHTML=html;$('scrim').classList.add('on');se
 const closeSheet=()=>$('scrim').classList.remove('on');
 $('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-const shHead=t=>`<header><h2>${esc(t)}</h2><button class="btn sm ghost" data-act="close">Cerrar</button></header>`;
+const shHead=t=>`<header><h2>${esc(t)}</h2><button class="btn sm ghost ib" data-act="close" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>`;
 const seg=(name,opts,val)=>`<div class="seg" role="group" data-seg="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${esc(l)}</button>`).join('')}</div>`;
 const segVal=n=>$('sheet').querySelector(`[data-seg="${n}"] [aria-pressed=true]`)?.dataset.v;
 const memberOpts=(sel,g,c,none='Cualquiera')=>(none?`<option value="">${none}</option>`:'')+(c?cMembers(c):g==='priv'?[cfg.yo.id]:gMembers(g)).map(id=>`<option value="${esc(id)}"${id===sel?' selected':''}>${esc(nmX(id))}${id===cfg.yo.id?' (yo)':''}</option>`).join('');
@@ -888,10 +920,13 @@ function vCestas(){let cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c
 const IC_REL='<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Tiene recordatorio"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>';
 const IC_NOTA='<svg class="ic mu" viewBox="0 0 24 24" role="img" aria-label="Tiene nota"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>';
 const tieneAv=i=>avisosDe(i.c,i.id).some(a=>a.t>Date.now()-36e5);
-const doneOpen={};document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('carro'))doneOpen[d.dataset.id]=d.open},true);
+const doneOpen={};
+function cerrarMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;m.parentElement.querySelector('[aria-expanded]')?.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',e=>{if(!e.target.closest('.menuw')||e.target.closest('.menu button'))setTimeout(cerrarMenus,0)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarMenus()});document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('carro'))doneOpen[d.dataset.id]=d.open},true);
 function itemRow(i,c){const G=c.gastos&&!c.privada;const pc=G?`<span class="pc${i.precio===''?' no'+(i.hecho?' sp':''):''}">${i.precio!==''?esc(money(i.precio)):(i.hecho?'sin precio':'—')}</span>`:'';
  return `<div class="item${i.hecho?' done':''}"><button class="tick" data-act="tick" data-id="${esc(i.id)}" aria-pressed="${i.hecho}" aria-label="${i.hecho?'Desmarcar':'Marcar comprado'} ${esc(i.nombre)}"${c.estado==='cerrada'?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#04112b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- <button class="body" data-act="editItem" data-id="${esc(i.id)}"><span class="nm">${esc(i.nombre)}</span>${i.cant?`<span class="qt">${esc(i.cant)}</span>`:''}${tieneAv(i)?IC_REL:''}${i.nota?IC_NOTA:''}</button>
+ <button class="body${i.nota?' cn':''}" data-act="editItem" data-id="${esc(i.id)}"><span class="l1"><span class="nm">${esc(i.nombre)}</span>${i.cant?`<span class="qt">${esc(i.cant)}</span>`:''}${tieneAv(i)?IC_REL:''}</span>${i.nota?`<span class="nt">${esc(i.nota)}</span>`:''}</button>
  ${i.hecho?`<span class="by">${esc(i.por===cfg.yo.id?'Compré yo':'Compró '+who(i.por).nombre)}</span>`:i.enc?`<span class="asg">${av(i.enc)}<span>${esc(i.enc===cfg.yo.id?'Yo':who(i.enc).nombre)}</span></span>`:''}${pc}</div>`}
 function itemRowOld(i,c){const enc=i.enc&&who(i.enc);
  return `<div class="item${i.hecho?' done':''}"><button class="tick" data-act="tick" data-id="${esc(i.id)}" aria-pressed="${i.hecho}" aria-label="${i.hecho?'Desmarcar':'Marcar comprado'} ${esc(i.nombre)}"${c.estado==='cerrada'?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -903,11 +938,17 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  const inList=new Set(its.filter(i=>!i.hecho).map(i=>norm(i.nombre)));const prevAll=catalogo().filter(x=>!inList.has(norm(x.nombre))),prev=prevAll.slice(0,c.tipo==='puntual'?20:8);
  const total=hec.reduce((s,i)=>s+(+i.precio||0),0);const acts=M.act.filter(e=>e.c===id).slice(-40).reverse();
  const cerrada=c.estado==='cerrada',ms=c.privada?[cfg.yo.id]:gMembers(c.g),V=isViaje(c);
- return `<div class="sec"><a class="btn sm ghost" href="#cestas">← Cestas</a></div>
- <div class="stack" style="gap:8px"><h1>${esc(c.nombre)}</h1>
- <div class="row" style="gap:6px">${tipoTag(c)}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}${cerrada?'<span class="tag r">Cerrada</span>':''}</div>
- <div class="who">${c.privada?'<span class="note"><b>Solo la ves tú.</b> No sale de este móvil.</span>':`<div class="avs">${ms.slice(0,8).map(av).join('')}</div><span class="note">La ven <b>${esc(lista(ms.map(x=>x===cfg.yo.id?'tú':who(x).nombre)))}</b> · grupo <b>${esc(GN(c.g))}</b></span>`}</div>
- <div class="row cbar"><button class="btn sm pri" data-act="invitar" data-id="${esc(id)}">${c.privada?'Compartir':'Invitar'}</button><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar</button><button class="btn sm" data-act="aviso" data-id="${esc(id)}">⏰ Recordar</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button><button class="btn sm red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar</button></div>${avChips(id)}</div>
+ return `<div class="chead"><a class="iconb" href="#cestas" aria-label="Volver a cestas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+ <div class="ct"><h1>${esc(c.nombre)}</h1><div class="cmeta">${tipoTag(c)}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}${cerrada?'<span class="tag r">Cerrada</span>':''}${c.privada?'<span>Solo tú</span>':`<span class="avs mini">${ms.slice(0,5).map(av).join('')}</span><span class="gname">${esc(GN(c.g))}</span>`}</div></div>
+ <div class="menuw"><button class="iconb" data-act="menuC" aria-haspopup="menu" aria-expanded="false" aria-label="Opciones de la cesta" title="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+ <div class="menu" role="menu" hidden>
+  <button role="menuitem" data-act="invitar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>${c.privada?'Compartir con un grupo':'Invitar'}</button>
+  <button role="menuitem" data-act="enviar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Enviar (PDF o WhatsApp)</button>
+  <button role="menuitem" data-act="aviso" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>Recordatorio</button>
+  <button role="menuitem" data-act="copiar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Hacer copia</button>
+  <button role="menuitem" data-act="mas" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Más opciones…</button>
+  <button role="menuitem" class="red" data-act="borrarCesta" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Eliminar cesta</button>
+ </div></div></div>${avChips(id)}
  ${cerrada?`<div class="zone" style="margin-top:16px"><p style="margin:0">Cerrada por ${esc(who(c.cerradaPor).nombre)} el ${esc(when(c.cerradaEn))}. Puedes reabrirla o hacer una copia para repetirla.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="reabrir" data-id="${esc(id)}">Reabrir</button></div></div>`:V?viajeForm(c):`
  <form class="sec" id="addF" data-id="${esc(id)}"><div class="add${c.gastos&&!c.privada?' p':''}"><input id="addN" list="catList" placeholder="Producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}${SR?`<button type="button" class="micb" data-act="voz" data-id="${esc(id)}" aria-label="Añadir por voz" title="Añadir por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}<button class="btn pri" aria-label="Añadir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="addNo" class="addNo" maxlength="80" placeholder="Nota (opcional): marca, talla, para quién…" aria-label="Nota" autocomplete="off"></div>
  <datalist id="catList">${catalogo().slice(0,300).map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></form>
@@ -1007,7 +1048,7 @@ function shItem(id){const i=M.items[id];if(!i)return;const c=M.cestas[i.c];
  <div class="row"><label class="f" style="flex:2 1 160px">Lo compra<select id="eE">${memberOpts(i.enc,c.g,c)}</select></label><label class="f" style="flex:1 1 100px">Precio (€)<input id="eP" inputmode="decimal" value="${esc(i.precio)}"></label></div>
  ${i.hecho&&c.gastos&&!c.privada?`<label class="f">Lo pagó<select id="ePor">${memberOpts(i.por,c.g,c,'')}</select></label>`:''}
  <p class="note">Añadido por ${esc(who(i.addPor).nombre)} · ${esc(when(i.addEn))}${i.hecho?`<br>Comprado por ${esc(nmX(i.por))}${i.marco&&i.marco!==i.por?' (lo marcó '+esc(who(i.marco).nombre)+')':''} · ${esc(when(i.en))}`:''}</p>
- <div class="row"><button class="btn pri" data-act="saveItem" style="flex:1">Guardar</button><button class="btn" data-act="tick" data-id="${esc(id)}" data-close="1">${i.hecho?'Desmarcar':'Marcar comprado'}</button><button class="btn" data-act="aviso" data-id="${esc(c.id)}" data-p="${esc(id)}">⏰</button><button class="btn ghost" data-act="delItem" data-id="${esc(id)}" style="color:var(--red)">Eliminar</button></div>
+ <div class="sacts"><button class="btn pri ib" data-act="saveItem" aria-label="Guardar" title="Guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="btn" data-act="tick" data-id="${esc(id)}" data-close="1" style="flex:1">${i.hecho?'Desmarcar':'Marcar comprado'}</button><button class="btn ib" data-act="aviso" data-id="${esc(c.id)}" data-p="${esc(id)}" aria-label="Recordatorio" title="Recordatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg></button><button class="btn ib del" data-act="delItem" data-id="${esc(id)}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
  <label class="ck" style="font-weight:500"><input type="checkbox" id="eHide"> Al eliminarlo, no volver a sugerirlo en «Comprados otras veces»</label>
  <p class="note" style="margin:0">Eliminar lo quita de la lista, pero queda anotado en la Actividad y se puede deshacer.</p>`)}
 function shMas(id){const c=M.cestas[id];sheet(`${shHead(c.nombre)}
@@ -1266,7 +1307,7 @@ function viajeList(c,hec){const gs=[...hec].sort((a,b)=>(b.fecha||'').localeComp
  return `<section class="sec"><header><h2>Gastos <span class="n">${gs.length}${tot?' · '+esc(money(tot)):''}</span></h2>${pend?`<button class="btn sm" data-act="fxNow">Calcular cambio</button>`:''}${c.estado!=='cerrada'&&gs.length?`<button class="btn sm pri" data-act="cerrar" data-id="${esc(c.id)}">Cerrar viaje</button>`:''}</header>
  <div class="list">${out||'<div class="empty">Aún no hay gastos. Apunta el primero arriba.</div>'}</div></section>`}
 function gastoRow(i,c){const ext=i.mon&&i.mon!=='EUR',pend=i.precio==='';
- return `<div class="item gasto"><span class="gav">${av(i.por)}</span><button class="body" data-act="editItem" data-id="${esc(i.id)}" aria-label="${esc(i.nombre)}, pagó ${esc(i.por===cfg.yo.id?'yo':nmX(i.por))}"><span class="nm">${esc(i.nombre)}</span>${tieneAv(i)?IC_REL:''}${i.nota?IC_NOTA:''}</button><span class="gimp${pend?' pend':''}"><b>${esc(pend?fmtMon(i.imp,i.mon):money(i.precio))}</b>${pend?'<small class="sp">cambio pendiente</small>':ext?`<small>${esc(fmtMon(i.imp,i.mon))}</small>`:''}</span></div>`}
+ return `<div class="item gasto"><span class="gav">${av(i.por)}</span><button class="body" data-act="editItem" data-id="${esc(i.id)}" aria-label="${esc(i.nombre)}, pagó ${esc(i.por===cfg.yo.id?'yo':nmX(i.por))}"><span class="l1"><span class="nm">${esc(i.nombre)}</span>${tieneAv(i)?IC_REL:''}</span>${i.nota?`<span class="nt">${esc(i.nota)}</span>`:''}</button><span class="gimp${pend?' pend':''}"><b>${esc(pend?fmtMon(i.imp,i.mon):money(i.precio))}</b>${pend?'<small class="sp">cambio pendiente</small>':ext?`<small>${esc(fmtMon(i.imp,i.mon))}</small>`:''}</span></div>`}
 function shGasto(id){const i=M.items[id];if(!i)return;const c=M.cestas[i.c];const ext=i.mon&&i.mon!=='EUR';
  sheet(`${shHead('Gasto')}<input type="hidden" id="eId" value="${esc(id)}">
  <label class="f">Concepto<input id="eN" value="${esc(i.nombre)}" maxlength="60"></label>
@@ -1276,7 +1317,7 @@ function shGasto(id){const i=M.items[id];if(!i)return;const c=M.cestas[i.c];cons
  ${ext?`<div class="zone stack" style="gap:6px"><p style="margin:0">${i.precio!==''?`<b>${esc(fmtMon(i.imp,i.mon))} = ${esc(money(i.precio))}</b><br><span class="note">${i.fuente==='manual'?'Importe en € puesto a mano.':`Cambio oficial (${esc(i.fuente||'BCE')}) del ${esc(fecha(i.cfecha))}: 1 ${esc(i.mon)} = ${esc((+i.cambio).toLocaleString('es-ES',{maximumFractionDigits:6}))} €`}</span>`:`<b>Cambio a € pendiente.</b> <span class="note">Se calcula solo al tener conexión.</span>`}</p>
  <label class="f">Equivale a (€), si quieres ponerlo a mano<input id="xE" inputmode="decimal" placeholder="Automático" value=""></label></div>`:''}
  <p class="note">Apuntado por ${esc(who(i.addPor).nombre)} · ${esc(when(i.addEn))}</p>
- <div class="row"><button class="btn pri" data-act="saveGasto" style="flex:1">Guardar</button><button class="btn" data-act="aviso" data-id="${esc(c.id)}" data-p="${esc(id)}">Recordatorio</button><button class="btn ghost" data-act="delItem" data-id="${esc(id)}" style="color:var(--red)">Eliminar</button></div>`)}
+ <div class="sacts"><button class="btn pri" data-act="saveGasto" style="flex:1" aria-label="Guardar"><svg class="i18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Guardar</button><button class="btn ib" data-act="aviso" data-id="${esc(c.id)}" data-p="${esc(id)}" aria-label="Recordatorio" title="Recordatorio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg></button><button class="btn ib del" data-act="delItem" data-id="${esc(id)}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`)}
 /* ===== v17: recordatorios ===== */
 const dtLocal=t=>{const d=new Date(t);return ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
 const cuando=t=>{const d=new Date(t);return d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})+' · '+hhmm(t)};
@@ -1488,6 +1529,7 @@ const A={
  addMany(){const cid=$('hId').value,ch=[...$('hList').querySelectorAll('input:checked:not(:disabled)')];if(!ch.length){toast('Marca algún producto');return}
   commit(()=>ch.forEach(x=>addItem(cid,x.value,x.dataset.q)));closeSheet();toast(ch.length+' añadidos')},
  fxNow(){fxPend(true)},
+ menuC(b){const m=b.parentElement.querySelector('.menu');const abrir=m.hidden;cerrarMenus();if(abrir){m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus()}},
  verReparto(){const g=document.querySelector('.gst');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},
  async saveGasto(){const i=M.items[$('eId').value];if(!i)return;const n=$('eN').value.trim(),imp=precioOk($('xI').value),mon=$('xM').value,fe=$('xD').value||hoy();
   if(!n){toast('Escribe el concepto');return}if(imp===null||imp===''){toast('Importe: escribe solo el número, por ejemplo 12,50');return}

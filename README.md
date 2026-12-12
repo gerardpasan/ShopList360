@@ -9,11 +9,18 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v20 (12/12/2026).** Aparece en el pie de la app.
+**Versión actual: v21 (12/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v21 · 12/12/2026
+- **Notas visibles en la lista**: la nota de cada producto o gasto sale debajo del nombre, en gris y en una línea, sin tener que abrirlo.
+- **Cabecera de la cesta en una sola franja**: botón para volver (←), nombre, y debajo el tipo, las personas y el grupo en pequeño. Los productos empiezan mucho más arriba.
+- **Menú «⋯» en cada cesta**: Invitar, Enviar (PDF o WhatsApp), Recordatorio, Hacer copia, Más opciones y Eliminar cesta. Se cierra al tocar fuera o con Esc.
+- **Ventana del producto**: botones con icono en una sola fila (✓ Guardar · Marcar comprado · recordatorio · papelera); en los gastos de viaje, «✓ Guardar» · recordatorio · papelera. Las ventanas se cierran con una ✕.
+- **Sugerencias sin gastos de viaje**: «Comprados otras veces» y el autocompletado ya no proponen conceptos de los viajes (hotel, taxi…).
 
 ### v20 · 12/12/2026 · Revisión de seguridad
 - **Enlaces trampa bloqueados**: hasta ahora, un enlace de invitación de tu grupo que apuntara a otro servidor hacía que la app se cambiara sola a ese servidor y subiera allí tus datos. Ahora la app **nunca cambia de servidor desde un enlace** (muestra un aviso) y solo acepta servidores `https://….supabase.co`.
@@ -432,7 +439,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v21`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v22`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
