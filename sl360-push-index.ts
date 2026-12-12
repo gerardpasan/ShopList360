@@ -27,10 +27,17 @@ async function claves(token: string) {
   return v as { pub: string; jwk: JsonWebKey };
 }
 
+// Solo se envía a los servicios oficiales de avisos (segunda barrera; la base de datos ya lo comprueba al dar de alta)
+const permitido = (u: string) => { try { const x = new URL(u); const h = x.hostname.toLowerCase();
+  return x.protocol === "https:" && (h === "fcm.googleapis.com" || h === "updates.push.services.mozilla.com" || h.endsWith(".push.services.mozilla.com")
+    || h === "web.push.apple.com" || h.endsWith(".push.apple.com") || h.endsWith(".notify.windows.com")); } catch { return false; } };
+
 type Job = { endpoint: string; p256dh: string; auth: string; title: string; body: string; url: string; tag: string; tipo: string };
 
 Deno.serve(async (req) => {
+  if (req.method !== "POST") return new Response("", { status: 405 });
   const token = req.headers.get("x-sl360") || "";
+  if (!/^[0-9a-f]{64}$/.test(token)) return new Response(JSON.stringify({ error: "no autorizado" }), { status: 401, headers: { "Content-Type": "application/json" } });
   try {
     const v = await claves(token);
     const jobs: Job[] = (await rpc("sl360_push_trabajo", { token })) || [];
@@ -38,6 +45,7 @@ Deno.serve(async (req) => {
     let ok = 0, fallos = 0;
     await Promise.all(jobs.map(async (j) => {
       try {
+        if (!permitido(j.endpoint)) { muertas.push(j.endpoint); return; }
         const aviso = j.tipo === "aviso";
         const { url, init } = await peticion(j, { title: j.title, body: j.body, url: j.url, tag: j.tag, tipo: j.tipo }, v, SUBJECT, aviso ? 6 * 3600 : 3600, aviso ? "high" : "normal");
         const r = await fetch(url, init);
@@ -49,6 +57,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ enviados: ok, fallos, caducadas: muertas.length }), { headers: { "Content-Type": "application/json" } });
   } catch (e) {
     const msg = String(e), no = msg.includes("no autorizado");
-    return new Response(JSON.stringify({ error: no ? "no autorizado" : msg }), { status: no ? 401 : 500, headers: { "Content-Type": "application/json" } });
+    if (!no) console.log("sl360-push error", msg);
+    return new Response(JSON.stringify({ error: no ? "no autorizado" : "error interno" }), { status: no ? 401 : 500, headers: { "Content-Type": "application/json" } });
   }
 });

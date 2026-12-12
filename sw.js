@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v18'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v20'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar
@@ -18,12 +18,14 @@ self.addEventListener('fetch',e=>{
 });
 
 // Al tocar un aviso: abre la app (o la trae al frente si ya está abierta)
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'./';
+// Solo se abren direcciones de la propia app (nunca una web externa que venga en un aviso)
+const urlSegura=u=>{try{const x=new URL(u||'./',self.location.href);return x.origin===self.location.origin?x.href:'./'}catch(err){return './'}};
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=urlSegura(e.notification.data&&e.notification.data.url);
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate&&c.navigate(url).catch(()=>{});return c.focus()}}return self.clients.openWindow(url)}))});
 
 // Avisos que llegan del servidor (v18): recordatorios y cambios, aunque la app esté cerrada
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data&&e.data.text()}}
-  const title=d.title||'ShopList360',url=location.pathname.replace(/sw\.js$/,'')+(d.url||'');
+  const hash=/^#[A-Za-z0-9_=-]{1,80}$/.test(d.url||'')?d.url:'#cestas';const title=String(d.title||'ShopList360').slice(0,60),url=location.pathname.replace(/sw\.js$/,'')+hash;d.body=String(d.body||'').slice(0,300);
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
     const vis=cs.find(c=>c.visibilityState==='visible'&&c.focused);
     // Con la app delante, los cambios ya se ven dentro: solo se avisa a la app. Los recordatorios suenan siempre.

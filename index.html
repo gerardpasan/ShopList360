@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-HvgT/Osbj3lD2HFgpJ77Kmnk48yCUqnrKPBa9pb8XOc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
 <meta name="claude:search" content="Aplicación de cestas de la compra compartidas para familias y grupos. Se crean cestas siempre abiertas o de un solo uso, se añaden productos, se tachan al comprarlos y queda registrado quién compró cada cosa. Funciona sin conexión y se instala en el móvil. Lista de la compra colaborativa en verde y rojo.">
@@ -183,6 +185,52 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
 .inv{margin-top:16px;padding:14px;border-radius:14px;background:#3b2a05;border:2px solid var(--yel);display:flex;flex-direction:column;gap:10px}
 .inv p{margin:0;font-size:16px}
 #toast button{background:var(--navy);border:0;border-radius:8px;color:var(--yel);font:800 14px var(--fc);min-height:36px;padding:0 12px;cursor:pointer}
+
+.chips.one{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.one::-webkit-scrollbar{display:none}.chips.one .chip{flex:none}
+.avchip{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* ===== v19: lista compacta (una línea por producto) ===== */
+.list{gap:6px}
+.item{min-height:0;gap:8px;padding:0 10px 0 0;border-radius:10px}
+.item .tick{width:40px;height:40px;border:0;border-radius:0;background:none;position:relative;margin-right:-4px}
+.item .tick::before{content:'';position:absolute;inset:0;margin:auto;width:20px;height:20px;box-sizing:border-box;border:2px solid var(--yel);border-radius:50%}
+.item .tick svg{width:12px;height:12px;position:relative}
+.item.done .tick{background:none;border:0}.item.done .tick::before{background:var(--ok);border-color:var(--ok)}
+.item .body{flex:1;min-width:0;flex-direction:row;align-items:center;gap:6px;padding:9px 0}
+.item .nm{font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.item.done{background:#071631;border-color:#142c55}
+.item.done .nm{font-size:14px;font-weight:500;text-decoration-thickness:1px;color:#8494b3}
+.qt{flex:none;font:800 12px/1.3 var(--fc);color:var(--yel);background:#0f2a5c;border:1px solid #2a4a85;border-radius:6px;padding:1px 6px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{flex:none;width:15px;height:15px;fill:none;stroke:var(--yel);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ic.mu{stroke:#8494b3}
+.asg{flex:none;display:flex;align-items:center;gap:4px;font-size:12px;color:#c9d5ec;max-width:86px}.asg>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asg .av,.gav .av{width:22px;height:22px;font-size:11px}
+.by{flex:none;font-size:11px;color:#8494b3;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.pc{flex:none;min-width:50px;text-align:right;font-weight:800;font-size:13px;color:var(--yel);white-space:nowrap}.pc.no{color:#7083a8;font-weight:600}.item.done .pc{color:#8494b3}.item.done .pc.sp{color:#fca5a5}
+.add{grid-template-columns:minmax(0,1fr) 62px auto auto;gap:6px}
+.add.p{grid-template-columns:minmax(0,1fr) 54px 60px auto auto}
+.add input{min-height:40px;font-size:15px}.add .btn{min-height:40px;padding:0 14px}.add .micb{width:44px;height:40px}
+.add .addNo{min-height:36px;font-size:14px}
+.add:has(#addN:placeholder-shown) .addNo:placeholder-shown{display:none}
+details.carro>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}
+details.carro>summary::-webkit-details-marker{display:none}
+details.carro>summary .chev{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:2.4;transition:transform .15s;transform:rotate(-90deg)}
+details.carro[open]>summary .chev{transform:none}
+details.carro>summary h2{margin:0}
+.cbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.cbar::-webkit-scrollbar{display:none}.cbar .btn{flex:none}
+/* viaje */
+.vsum{display:flex;align-items:center;gap:10px;background:var(--pan);border:1px solid var(--edge);border-radius:10px;padding:8px 12px}
+.vsum .l{display:flex;flex-direction:column;gap:1px}.vsum .l span,.vsum .r span:first-child{font-size:11px;color:var(--mut)}
+.vsum .l b{font:800 19px/1.1 var(--fc);color:var(--yel)}
+.vsum .r{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}.vsum .r b{font-size:12px}
+.gadd{display:grid;grid-template-columns:minmax(0,1fr) 72px 66px 44px;gap:6px}.gadd #gN,.gadd #gP{grid-column:auto}
+.gadd input,.gadd select{min-height:40px;min-width:0;font-size:15px}.gadd select{font-size:13px;font-weight:700;padding:0 4px}
+.gadd .btn{min-height:40px;padding:0;display:grid;place-items:center}
+.gmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.gmeta label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);background:#0f2a5c;border:1px solid #2a4a85;border-radius:999px;padding:0 4px 0 10px;min-height:32px}
+.gmeta input,.gmeta select{min-height:30px;border:0;background:transparent;color:var(--txt);font-size:13px;padding:0 6px;width:auto}
+.gday{display:flex;align-items:baseline;padding:8px 4px 0;font:800 11px var(--fc);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.gday span:last-child{margin-left:auto;letter-spacing:0}
+.item.gasto{padding:0 10px}.item.gasto .body{padding:9px 0}
+.gimp{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;padding:0;font:inherit}
+.gimp b{font:800 14px var(--fc);color:var(--yel)}.gimp small{font-size:10.5px;color:#8494b3}.gimp small.sp{color:#fca5a5}.gimp.pend b{color:var(--txt)}
 </style>
 </head>
 <body>
@@ -616,7 +664,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v18',APP_DATE='11/12/2026';
+const APP_VERSION='v20',APP_DATE='12/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -664,7 +712,7 @@ function build(){
   const d=e.d||{},c=m.cestas[e.c],it=m.items[e.p];
   if(d.pub&&d.pub.x){const ks=m.claves[e.a]||(m.claves[e.a]=[]);if(!ks.some(k=>k.x===d.pub.x))ks.push(d.pub)}
   switch(e.k){
-   case 'miembro.unir':case 'miembro.editar':if(d.color)mb.color=d.color;break;
+   case 'miembro.unir':case 'miembro.editar':if(colorOk(d.color))mb.color=d.color;break;
    case 'grupo.nombre':m.gname[e.g]=d.nombre;break;
    case 'cesta.crear':m.cestas[e.c]={id:e.c,g:e.g,gastos:!!d.gastos,nombre:d.nombre,tipo:d.tipo,sub:d.sub||'',moneda:d.moneda||'EUR',fecha:d.fecha||'',ocasion:d.ocasion||'',origen:d.origen||null,autor:e.a,creada:e.t,estado:'activa',borrada:false,toca:e.t};break;
    case 'cesta.compartir':if(c)c.g=d.g;break;
@@ -700,7 +748,7 @@ const who=id=>M.miembros[id]||M.ext?.[id]||{nombre:'Alguien',color:'#56665e'};
 const isExt=id=>!!M.ext?.[id];
 const cMembers=c=>c.privada||c.g==='priv'?[cfg.yo.id]:[...gMembers(c.g),...(c.ext||[]).filter(id=>M.ext[id]&&!M.ext[id].quitado)];
 const nmX=id=>who(id).nombre+(isExt(id)?' (sin app)':'');
-const av=id=>{const w=who(id);return `<span class="av${isExt(id)?' x':''}" style="background:${esc(w.color)}" title="${esc(w.nombre)}">${esc((w.nombre||'?').trim()[0]?.toUpperCase()||'?')}</span>`};
+const av=id=>{const w=who(id);return `<span class="av${isExt(id)?' x':''}" style="background:${colorOk(w.color)?w.color:'#56665e'}" title="${esc(w.nombre)}">${esc((w.nombre||'?').trim()[0]?.toUpperCase()||'?')}</span>`};
 const isMine=c=>c&&(c.g==='priv'?c.autor===cfg.yo.id:inG(c.g));
 const conocidos=()=>Object.values(M.miembros).filter(m=>m.id!==cfg.yo.id&&myG().some(g=>M.gm[g]?.has(m.id)));
 function catalogo(){const map={};
@@ -757,7 +805,7 @@ async function sync(){
   const have=new Set(EV.map(e=>e.id));
   for(const gr of cfg.grupos){const first=!gr.cur;
    for(let i=0;i<40;i++){const rows=await rpc('sl360_pull',{g:gr.id,desde:gr.cur||0});
-    for(const x of rows){const e=x.datos;if(e&&!have.has(e.id)){if(!e.g)e.g=gr.id;if(!first)e.r=Date.now();EV.push(e);have.add(e.id);changed=true;if(!first&&e.a!==cfg.yo.id)fresh.push(e)}gr.cur=Math.max(gr.cur||0,+x.n)}
+    for(const x of rows){const e=sano(x.datos,gr.id);if(e&&!have.has(e.id)){if(!first)e.r=Date.now();EV.push(e);have.add(e.id);changed=true;if(!first&&e.a!==cfg.yo.id)fresh.push(e)}gr.cur=Math.max(gr.cur||0,+x.n)}
     if(rows.length<500)break}}
   lastSync=Date.now();syncErr=''}
  catch(err){syncErr=navigator.onLine?(err.message||'No se pudo sincronizar'):''}
@@ -837,7 +885,15 @@ function vCestas(){let cs=Object.values(M.cestas).filter(c=>!c.borrada&&isMine(c
  ${pu.length?`<section class="sec"><header><h2>Cestas especiales <span class="n">${pu.length}</span></h2></header><div class="list">${pu.map(cCard).join('')}</div></section>`:''}
  ${ce.length?`<section class="sec"><details><summary><h2>Cerradas <span class="n">${ce.length}</span></h2></summary><p class="note" style="margin:4px 0 10px">Ábrelas para repasar quién compró qué o para hacer una copia.</p><div class="list">${ce.map(cCard).join('')}</div></details></section>`:''}`}
 
-function itemRow(i,c){const enc=i.enc&&who(i.enc);
+const IC_REL='<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Tiene recordatorio"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>';
+const IC_NOTA='<svg class="ic mu" viewBox="0 0 24 24" role="img" aria-label="Tiene nota"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg>';
+const tieneAv=i=>avisosDe(i.c,i.id).some(a=>a.t>Date.now()-36e5);
+const doneOpen={};document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('carro'))doneOpen[d.dataset.id]=d.open},true);
+function itemRow(i,c){const G=c.gastos&&!c.privada;const pc=G?`<span class="pc${i.precio===''?' no'+(i.hecho?' sp':''):''}">${i.precio!==''?esc(money(i.precio)):(i.hecho?'sin precio':'—')}</span>`:'';
+ return `<div class="item${i.hecho?' done':''}"><button class="tick" data-act="tick" data-id="${esc(i.id)}" aria-pressed="${i.hecho}" aria-label="${i.hecho?'Desmarcar':'Marcar comprado'} ${esc(i.nombre)}"${c.estado==='cerrada'?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#04112b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <button class="body" data-act="editItem" data-id="${esc(i.id)}"><span class="nm">${esc(i.nombre)}</span>${i.cant?`<span class="qt">${esc(i.cant)}</span>`:''}${tieneAv(i)?IC_REL:''}${i.nota?IC_NOTA:''}</button>
+ ${i.hecho?`<span class="by">${esc(i.por===cfg.yo.id?'Compré yo':'Compró '+who(i.por).nombre)}</span>`:i.enc?`<span class="asg">${av(i.enc)}<span>${esc(i.enc===cfg.yo.id?'Yo':who(i.enc).nombre)}</span></span>`:''}${pc}</div>`}
+function itemRowOld(i,c){const enc=i.enc&&who(i.enc);
  return `<div class="item${i.hecho?' done':''}"><button class="tick" data-act="tick" data-id="${esc(i.id)}" aria-pressed="${i.hecho}" aria-label="${i.hecho?'Desmarcar':'Marcar comprado'} ${esc(i.nombre)}"${c.estado==='cerrada'?' disabled':''}><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <button class="body" data-act="editItem" data-id="${esc(i.id)}"><span class="nm">${esc(i.nombre)}${i.cant?`<span class="q">× ${esc(i.cant)}</span>`:''}</span>
  <span class="sub">${i.hecho?`${av(i.por)} <span>${esc(who(i.por).nombre)} · ${esc(when(i.en))}${i.precio!==''?' · '+esc(money(i.precio)):''}</span>${c.gastos&&!c.privada&&i.precio===''?'<span class="tag sp">Sin precio</span>':''}`:`${enc?`<span class="tag ${i.enc===cfg.yo.id?'g':''}">Lo compra ${esc(i.enc===cfg.yo.id?'yo':enc.nombre)}</span>`:''}${c.gastos&&i.precio!==''?`<b class="pr">${esc(money(i.precio))}</b>`:''}<span>Añadido por ${esc(who(i.addPor).nombre)}</span>`}${i.nota?` · <span>${esc(i.nota)}</span>`:''}</span></button></div>`}
@@ -851,16 +907,16 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  <div class="stack" style="gap:8px"><h1>${esc(c.nombre)}</h1>
  <div class="row" style="gap:6px">${tipoTag(c)}${c.ocasion?`<span class="tag">${esc(c.ocasion)}</span>`:''}${cerrada?'<span class="tag r">Cerrada</span>':''}</div>
  <div class="who">${c.privada?'<span class="note"><b>Solo la ves tú.</b> No sale de este móvil.</span>':`<div class="avs">${ms.slice(0,8).map(av).join('')}</div><span class="note">La ven <b>${esc(lista(ms.map(x=>x===cfg.yo.id?'tú':who(x).nombre)))}</b> · grupo <b>${esc(GN(c.g))}</b></span>`}</div>
- <div class="row"><button class="btn sm pri" data-act="invitar" data-id="${esc(id)}">${c.privada?'Compartir':'Invitar'}</button><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar</button><button class="btn sm" data-act="aviso" data-id="${esc(id)}">⏰ Recordar</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button><button class="btn sm red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar</button></div>${avChips(id)}</div>
+ <div class="row cbar"><button class="btn sm pri" data-act="invitar" data-id="${esc(id)}">${c.privada?'Compartir':'Invitar'}</button><button class="btn sm" data-act="copiar" data-id="${esc(id)}">Hacer copia</button><button class="btn sm wa" data-act="enviar" data-id="${esc(id)}">Enviar</button><button class="btn sm" data-act="aviso" data-id="${esc(id)}">⏰ Recordar</button><button class="btn sm" data-act="mas" data-id="${esc(id)}">Más…</button><button class="btn sm red" data-act="borrarCesta" data-id="${esc(id)}">Eliminar</button></div>${avChips(id)}</div>
  ${cerrada?`<div class="zone" style="margin-top:16px"><p style="margin:0">Cerrada por ${esc(who(c.cerradaPor).nombre)} el ${esc(when(c.cerradaEn))}. Puedes reabrirla o hacer una copia para repetirla.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="reabrir" data-id="${esc(id)}">Reabrir</button></div></div>`:V?viajeForm(c):`
- <form class="sec" id="addF" data-id="${esc(id)}"><div class="add"><input id="addN" list="catList" placeholder="Añadir producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text"><button class="btn pri">Añadir</button>${SR?`<button type="button" class="micb" data-act="voz" data-id="${esc(id)}" aria-label="Añadir por voz" title="Añadir por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}${c.gastos&&!c.privada?`<div class="addRow2"><input id="addNo" maxlength="80" placeholder="Nota (opcional)" aria-label="Nota" autocomplete="off"><input id="addP" inputmode="decimal" placeholder="Precio €" aria-label="Precio (opcional)" autocomplete="off"></div>`:`<input id="addNo" class="addNo" maxlength="80" placeholder="Nota (opcional): marca, talla, para quién…" aria-label="Nota" autocomplete="off">`}</div>
+ <form class="sec" id="addF" data-id="${esc(id)}"><div class="add${c.gastos&&!c.privada?' p':''}"><input id="addN" list="catList" placeholder="Producto…" autocomplete="off" aria-label="Producto"><input id="addQ" placeholder="Cant." aria-label="Cantidad" inputmode="text">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}${SR?`<button type="button" class="micb" data-act="voz" data-id="${esc(id)}" aria-label="Añadir por voz" title="Añadir por voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}<button class="btn pri" aria-label="Añadir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="addNo" class="addNo" maxlength="80" placeholder="Nota (opcional): marca, talla, para quién…" aria-label="Nota" autocomplete="off"></div>
  <datalist id="catList">${catalogo().slice(0,300).map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></form>
  ${prev.length||Object.keys(M.ocultos).length||catalogo().length?(()=>{const ch=`<div class="chips">${prev.map(x=>`<button class="chip" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b>${esc(x.nombre)}</button>`).join('')}<button class="chip" data-act="historial" data-id="${esc(id)}">${prev.length?'Ver todos ('+prevAll.length+')…':'Gestionar productos de otras veces…'}</button></div>`;
-  return c.tipo==='puntual'?`<details><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div><p class="note" style="margin-bottom:6px">Comprados otras veces: toca para añadir</p>${ch}</div>`})():''}`}
+  return c.tipo==='puntual'?`<details><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div><p class="note" style="margin:0 0 4px;font-size:12px">Comprados otras veces: toca para añadir</p>${ch.replace('class="chips"','class="chips one"')}</div>`})():''}`}
  ${V&&!pen.length?viajeList(c,hec):`<section class="sec"><header><h2>Por comprar <span class="n">${pen.length}</span></h2>${hasEnc?seg('filtro',[['todos','Todo'],['mios','Lo mío']],filtro).replace('class="seg"','class="seg" style="min-height:36px;width:170px"'):''}</header>
  <div class="list">${pen.map(i=>itemRow(i,c)).join('')||`<div class="empty">${filtro==='mios'?'No tienes nada encargado.':'Nada pendiente.'}</div>`}</div></section>
- ${hec.length?`<section class="sec"><header><h2>En el carro <span class="n">${hec.length}${total?' · '+esc(money(total)):''}</span></h2>${!cerrada&&c.tipo!=='puntual'?`<button class="btn sm" data-act="limpiar" data-id="${esc(id)}">Quitar lo comprado</button>`:''}${!cerrada&&c.tipo==='puntual'&&!pen.length?`<button class="btn sm pri" data-act="cerrar" data-id="${esc(id)}">Cerrar cesta</button>`:''}</header>
- <div class="list">${hec.map(i=>itemRow(i,c)).join('')}</div></section>`:''}`}
+ ${hec.length?`<details class="sec carro" data-id="${esc(id)}"${doneOpen[id]===false?'':' open'}><summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><h2>En el carro <span class="n">${hec.length}${total?' · '+esc(money(total)):''}</span></h2></summary>${!cerrada&&(c.tipo!=='puntual'||!pen.length)?`<div class="row" style="justify-content:flex-end;margin:-4px 0 6px">${c.tipo!=='puntual'?`<button class="btn sm" data-act="limpiar" data-id="${esc(id)}">Quitar lo comprado</button>`:`<button class="btn sm pri" data-act="cerrar" data-id="${esc(id)}">Cerrar cesta</button>`}</div>`:''}
+ <div class="list">${hec.map(i=>itemRow(i,c)).join('')}</div></details>`:''}`}
  ${c.gastos&&!c.privada?vGastos(c):''}
  <section class="sec"><details><summary><h2>Qué ha pasado aquí <span class="n">${acts.length}</span></h2></summary><div class="feed">${acts.map(evLine).join('')||'<p class="note">Sin movimientos.</p>'}</div></details></section>`}
 
@@ -1161,6 +1217,7 @@ const MANUAL=[
  ['Recordatorios','En una cesta pulsa <b>⏰ Recordar</b> (o ⏰ dentro de un producto o gasto), elige día y hora, el texto y si es <b>solo para ti</b> o para <b>todo el grupo</b>. Con los <b>avisos activados</b> (Grupos → Avisos en el móvil) te llega al móvil <b>aunque la app esté cerrada</b>, siempre que el móvil tenga conexión a esa hora (en iPhone, con la app instalada en la pantalla de inicio). Si además quieres tenerlo en tu calendario, pulsa <b>Calendario del móvil</b> o <b>Google Calendar</b>. Los recordatorios aparecen arriba en la cesta; tócalos para verlos o quitarlos.'],
  ['Enviar una cesta','Botón <b>Enviar</b>: «Enviar en PDF» abre el menú de compartir del móvil (elige WhatsApp); el PDF se lee sin tener la app. También puedes descargarlo o enviarlo como texto.'],
  ['Campana, Actividad y avisos','La <b>campana</b> muestra el número de cambios de los demás desde tu última visita. La pestaña <b>Actividad</b> guarda todo lo que ha pasado, con filtros por persona y cesta. Activa los <b>avisos en el móvil</b> desde la campana o en Grupos: te llegan <b>aunque la app esté cerrada</b> cuando otra persona cambia una lista de tus grupos (un aviso que se va actualizando, no uno por cada producto) y cuando vence un recordatorio. Necesitan conexión; en iPhone, solo con la app instalada en la pantalla de inicio (iOS 16.4 o posterior). Con la app abierta, los cambios se ven directamente sin aviso.'],
+ ['Seguridad y privacidad','Cada grupo tiene un <b>código secreto</b> y tu móvil solo descarga los grupos en los que estás; tus cestas privadas no salen del móvil. Comparte los enlaces de invitación solo con quien corresponda: quien tenga el enlace puede entrar en ese grupo. Por seguridad, la app <b>nunca cambia de servidor desde un enlace</b> ni acepta invitaciones de servidores desconocidos: si un enlace lo intenta, verás un aviso. Si alguien que no debería está en un grupo, quítalo (Grupos → Quitar) y, para cerrarle la puerta del todo, crea un grupo nuevo y copia allí las cestas. Si pierdes el móvil, desde otro puedes quitarlo del grupo igual.'],
  ['Sin cobertura','Puedes usar la app sin conexión. Arriba verás «SIN CONEXIÓN · N por enviar»; cuando vuelva la cobertura, los cambios se envían solos y recibes los de los demás.'],
  ['Varios móviles y copias','Si usas la app en otro móvil, entra con una invitación y elige «Soy …» para seguir siendo la misma persona. En Grupos → Copias de seguridad puedes guardar todo en un archivo y recuperarlo. Las cestas «Solo yo» solo están en el móvil donde las creaste.'],
  ['Problemas frecuentes','<b>Android solo deja «Añadir a pantalla de inicio» y sin logo</b>: pulsa Descarga App y mira el Paso 1; si algo sale con ✗, falta ese archivo en GitHub. <b>Pone «Error al sincronizar»</b>: revisa la conexión a internet; si sigue, mira Grupos → Sincronización. <b>No veo una cesta</b>: puede ser de un grupo en el que no estás; pide que te inviten. <b>No me llega una invitación dentro de la app</b>: la otra persona necesita la v8 o posterior; mientras, usa el enlace por WhatsApp.']];
@@ -1177,7 +1234,7 @@ function vAyuda(){const q=norm(qAyuda);const strip=h=>h.replace(/<[^>]+>/g,' ');
 const isViaje=c=>!!c&&c.tipo==='puntual'&&c.sub==='viaje';
 const MONEDAS=[['EUR','Euro'],['USD','Dólar EE. UU.'],['GBP','Libra esterlina'],['CHF','Franco suizo'],['JPY','Yen japonés'],['CNY','Yuan chino'],['DKK','Corona danesa'],['SEK','Corona sueca'],['NOK','Corona noruega'],['PLN','Esloti polaco'],['CZK','Corona checa'],['HUF','Forinto húngaro'],['RON','Leu rumano'],['TRY','Lira turca'],['MAD','Dírham marroquí'],['EGP','Libra egipcia'],['AED','Dírham de los EAU'],['ILS','Séquel israelí'],['AUD','Dólar australiano'],['NZD','Dólar neozelandés'],['CAD','Dólar canadiense'],['MXN','Peso mexicano'],['BRL','Real brasileño'],['ARS','Peso argentino'],['CLP','Peso chileno'],['COP','Peso colombiano'],['PEN','Sol peruano'],['ZAR','Rand sudafricano'],['INR','Rupia india'],['KRW','Won surcoreano'],['HKD','Dólar de Hong Kong'],['SGD','Dólar de Singapur'],['THB','Baht tailandés'],['IDR','Rupia indonesia'],['MYR','Ringgit malasio'],['PHP','Peso filipino'],['VND','Dong vietnamita']];
 const monOpts=(sel,corto)=>MONEDAS.map(([k,n])=>`<option value="${k}"${k===sel?' selected':''}>${k}${corto?'':' · '+esc(n)}</option>`).join('');
-const fmtMon=(v,m)=>{if(v===''||v==null||isNaN(+v))return '';try{return (+v).toLocaleString('es-ES',{style:'currency',currency:m||'EUR'})}catch(e){return (+v).toLocaleString('es-ES')+' '+m}};
+const fmtMon=(v,m)=>{if(v===''||v==null||isNaN(+v))return '';try{return (+v).toLocaleString('es-ES',{style:'currency',currency:m||'EUR',currencyDisplay:'narrowSymbol'})}catch(e){return (+v).toLocaleString('es-ES')+' '+m}};
 const hoy=()=>ymd(new Date());
 const fxStore=()=>{try{return JSON.parse(localStorage.getItem('sl360_fx')||'{}')}catch(e){return {}}};
 async function tipoCambio(cur,date){if(!cur||cur==='EUR')return {r:1,d:date,src:''};
@@ -1199,14 +1256,17 @@ async function fxPend(manual){if(fxBusy||!navigator.onLine)return 0;fxBusy=true;
  finally{fxBusy=false}
  if(manual)toast(n?'Cambio calculado en '+n+' gasto'+(n>1?'s':''):navigator.onLine?'No se ha podido obtener el cambio. Puedes poner el importe en € a mano.':'Sin conexión');return n}
 window.addEventListener('online',()=>setTimeout(()=>fxPend(),2000));
-function viajeForm(c){const lm=(cfg.lastMon||{})[c.id]||c.moneda||'EUR';return `<form class="sec" id="gastoF" data-id="${esc(c.id)}"><div class="gadd"><input id="gN" placeholder="Concepto: cena, taxi, hotel…" maxlength="60" autocomplete="off" aria-label="Concepto"><input id="gI" inputmode="decimal" placeholder="Importe" aria-label="Importe" autocomplete="off"><select id="gM" aria-label="Moneda">${monOpts(lm,1)}</select><input id="gD" type="date" value="${hoy()}" aria-label="Fecha del gasto"><select id="gP" aria-label="Lo pagó">${memberOpts(cfg.yo.id,c.g,c,'')}</select><button class="btn pri">Añadir</button></div><p class="note" style="margin:6px 0 0">Si no es en euros, se pasa a € con el cambio oficial del BCE de la fecha del gasto.</p></form>`}
+function viajeForm(c){const lm=(cfg.lastMon||{})[c.id]||c.moneda||'EUR';const hec=items(c.id).filter(i=>i.hecho),tot=hec.reduce((s,i)=>s+(+i.precio||0),0),pend=hec.filter(i=>i.precio==='').length,np=cMembers(c).length;
+ return `<div class="vsum" style="margin-top:12px"><div class="l"><span>${pend?'Total provisional':'Total del viaje'}</span><b>${esc(money(tot))}</b></div><div class="r"><span>${hec.length} gasto${hec.length===1?'':'s'} · ${np} persona${np===1?'':'s'}</span><b style="color:${pend?'#fca5a5':'var(--ok)'}">${pend?pend+' sin pasar a €':'Todo en €'}</b></div>${c.gastos&&!c.privada?`<button class="btn sm" data-act="verReparto">Reparto</button>`:''}</div>
+ <form class="sec" id="gastoF" data-id="${esc(c.id)}" style="margin-top:8px"><div class="gadd"><input id="gN" placeholder="Concepto…" maxlength="60" autocomplete="off" aria-label="Concepto"><input id="gI" inputmode="decimal" placeholder="0,00" aria-label="Importe" autocomplete="off" style="text-align:right"><select id="gM" aria-label="Moneda">${monOpts(lm,1)}</select><button class="btn pri" aria-label="Añadir gasto"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+ <div class="gmeta"><label><svg class="ic mu" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input id="gD" type="date" value="${hoy()}" aria-label="Fecha del gasto"></label><label>Pagó<select id="gP" aria-label="Lo pagó">${memberOpts(cfg.yo.id,c.g,c,'')}</select></label></div></form>`}
 function viajeList(c,hec){const gs=[...hec].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||b.en-a.en),tot=gs.reduce((s,i)=>s+(+i.precio||0),0),pend=gs.filter(i=>i.precio==='').length;let last='',out='';
- for(const i of gs){const d=i.fecha||ymd(new Date(i.en));if(d!==last){out+=`<div class="day">${esc(new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}</div>`;last=d}out+=i.gasto?gastoRow(i,c):itemRow(i,c)}
+ const dK=i=>i.fecha||ymd(new Date(i.en)),dTot={};for(const i of gs)dTot[dK(i)]=(dTot[dK(i)]||0)+(+i.precio||0);
+ for(const i of gs){const d=dK(i);if(d!==last){out+=`<div class="gday"><span>${esc(new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}</span><span>${esc(money(dTot[d]))}</span></div>`;last=d}out+=i.gasto?gastoRow(i,c):itemRow(i,c)}
  return `<section class="sec"><header><h2>Gastos <span class="n">${gs.length}${tot?' · '+esc(money(tot)):''}</span></h2>${pend?`<button class="btn sm" data-act="fxNow">Calcular cambio</button>`:''}${c.estado!=='cerrada'&&gs.length?`<button class="btn sm pri" data-act="cerrar" data-id="${esc(c.id)}">Cerrar viaje</button>`:''}</header>
  <div class="list">${out||'<div class="empty">Aún no hay gastos. Apunta el primero arriba.</div>'}</div></section>`}
-function gastoRow(i,c){const ext=i.mon&&i.mon!=='EUR';
- return `<div class="item gasto"><button class="body" data-act="editItem" data-id="${esc(i.id)}"><span class="nm">${esc(i.nombre)}</span>
- <span class="sub">${av(i.por)} <span>Pagó ${esc(i.por===cfg.yo.id?'yo':nmX(i.por))} · ${esc(i.fecha?fecha(i.fecha):when(i.en))}</span>${ext?` · <span>${esc(fmtMon(i.imp,i.mon))}</span>`:''}${ext&&i.precio===''?'<span class="tag sp">Cambio pendiente</span>':''}${i.nota?` · <span>${esc(i.nota)}</span>`:''}</span></button><b class="gimp">${esc(i.precio!==''?money(i.precio):fmtMon(i.imp,i.mon))}</b></div>`}
+function gastoRow(i,c){const ext=i.mon&&i.mon!=='EUR',pend=i.precio==='';
+ return `<div class="item gasto"><span class="gav">${av(i.por)}</span><button class="body" data-act="editItem" data-id="${esc(i.id)}" aria-label="${esc(i.nombre)}, pagó ${esc(i.por===cfg.yo.id?'yo':nmX(i.por))}"><span class="nm">${esc(i.nombre)}</span>${tieneAv(i)?IC_REL:''}${i.nota?IC_NOTA:''}</button><span class="gimp${pend?' pend':''}"><b>${esc(pend?fmtMon(i.imp,i.mon):money(i.precio))}</b>${pend?'<small class="sp">cambio pendiente</small>':ext?`<small>${esc(fmtMon(i.imp,i.mon))}</small>`:''}</span></div>`}
 function shGasto(id){const i=M.items[id];if(!i)return;const c=M.cestas[i.c];const ext=i.mon&&i.mon!=='EUR';
  sheet(`${shHead('Gasto')}<input type="hidden" id="eId" value="${esc(id)}">
  <label class="f">Concepto<input id="eN" value="${esc(i.nombre)}" maxlength="60"></label>
@@ -1238,7 +1298,7 @@ function shAvVer(id,nuevo){const a=M.avisos[id];if(!a)return;const c=M.cestas[a.
  ${('Notification' in window)&&Notification.permission!=='granted'?`<button class="btn wide" data-act="notifOn">Permitir avisos de ShopList360 en este móvil</button>`:''}
  <div class="row"><button class="btn" data-act="close" style="flex:1">Listo</button>${a.autor===cfg.yo.id||a.para!=='yo'?`<button class="btn ghost" data-act="avDel" data-a="${esc(id)}" style="flex:1;color:var(--red)">Quitar recordatorio</button>`:''}</div>`)}
 const icsDt=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const icsEsc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n|\r/g,'\\n').slice(0,300);
 function icsDe(a){const c=M.cestas[a.c],url=location.origin+location.pathname+'#cesta-'+a.c;
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GpM1978//ShopList360//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+a.id+'@shoplist360','DTSTAMP:'+icsDt(Date.now()),'DTSTART:'+icsDt(a.t),'DTEND:'+icsDt(a.t+15*60e3),'SUMMARY:'+icsEsc(a.txt),'DESCRIPTION:'+icsEsc('ShopList360 · '+(c?.nombre||'')+'\n'+url),'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(a.txt),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 const gcalUrl=a=>{const c=M.cestas[a.c];return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(a.txt)+'&dates='+icsDt(a.t)+'/'+icsDt(a.t+15*60e3)+'&details='+encodeURIComponent('ShopList360 · '+(c?.nombre||'')+'\n'+location.origin+location.pathname+'#cesta-'+a.c)};
@@ -1261,14 +1321,35 @@ async function pushAlta(force){if(pushBusy||!cfg||!cfg.sync?.url||!pushOK()||Not
   if(sub&&cfg.pushKey&&cfg.pushKey!==cfg.vapid){try{await sub.unsubscribe()}catch(e){}sub=null}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(cfg.vapid)});
   const j=sub.toJSON(),gs=(cfg.grupos||[]).map(g=>g.id).sort(),sig=j.endpoint+'|'+gs.join(',')+'|'+cfg.yo.id;
-  if(!force&&cfg.pushSig===sig&&Date.now()-(cfg.pushT||0)<5*864e5)return true;
-  await rpc('sl360_push_alta',{sub:j,uid:cfg.yo.id,grupos:gs});cfg.pushSig=sig;cfg.pushT=Date.now();cfg.pushKey=cfg.vapid;save();return true}
+  if(!force&&cfg.pushSig===sig&&cfg.pushEp===j.endpoint&&Date.now()-(cfg.pushT||0)<5*864e5)return true;
+  await rpc('sl360_push_alta',{sub:j,uid:cfg.yo.id,grupos:gs});cfg.pushEp=j.endpoint;cfg.pushSig=sig;cfg.pushT=Date.now();cfg.pushKey=cfg.vapid;save();return true}
  catch(e){console.warn('push',e);return false}finally{pushBusy=false}}
 function pushProg(fn,body){if(!cfg.sync?.url)return;cfg.pushQ=cfg.pushQ||[];cfg.pushQ.push({k:uid(),fn,body});save();pushQ()}
-async function pushQ(){if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine)return;for(const it of [...cfg.pushQ]){try{await rpc(it.fn,it.body);cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){break}}}
+async function pushQ(){if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine||!cfg.pushEp)return;cfg.pushQ=cfg.pushQ.filter(x=>/^sl360_push_prog_ep(_del)?$/.test(x.fn));for(const it of [...cfg.pushQ]){try{await rpc(it.fn,{...it.body,ep:cfg.pushEp});cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){if(!navigator.onLine)break;cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}}}
 const pushActivo=()=>!!(cfg?.pushSig&&pushOK()&&Notification.permission==='granted');
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const t=e.data?.t;if(t==='push'){try{sync()}catch(x){}}if(t==='resub'){cfg.pushSig='';pushAlta(true)}});
 setInterval(()=>{pushQ();pushAlta()},60000);setTimeout(()=>{pushQ();pushAlta()},3000);window.addEventListener('online',()=>setTimeout(()=>{pushQ();pushAlta()},1500));
+
+
+/* ===== v20: seguridad — validar todo lo que llega de fuera ===== */
+const RID=/^[A-Za-z0-9_-]{1,64}$/,MALOS=new Set(['__proto__','constructor','prototype']);
+const idOk=x=>typeof x==='string'&&RID.test(x)&&!MALOS.has(x);
+const colorOk=x=>typeof x==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(x);
+function limpiaObj(o,prof){if(o===null||typeof o!=='object')return typeof o==='string'?o.slice(0,2000):(typeof o==='number'&&!isFinite(o)?0:o);
+ if(prof>4)return null;if(Array.isArray(o))return o.slice(0,200).map(x=>limpiaObj(x,prof+1));
+ const r={};for(const k of Object.keys(o)){if(MALOS.has(k)||k.length>40)continue;r[k]=limpiaObj(o[k],prof+1)}return r}
+// Un evento que llega del servidor: solo se acepta si tiene la forma correcta, y siempre se queda en el grupo del que se ha descargado.
+function sano(e,gid){try{if(!e||typeof e!=='object'||Array.isArray(e))return null;
+ if(!idOk(e.id)||!idOk(e.a)||typeof e.k!=='string'||!/^[a-z]{2,12}\.[A-Za-z]{2,16}$/.test(e.k))return null;
+ if(e.c!=null&&e.c!==''&&!idOk(e.c))return null;if(e.p!=null&&e.p!==''&&!idOk(e.p))return null;
+ if(typeof e.t!=='number'||!isFinite(e.t))return null;if(e.d!=null&&(typeof e.d!=='object'||Array.isArray(e.d)))return null;
+ if(JSON.stringify(e).length>20000)return null;
+ return {id:e.id,t:e.t,a:e.a,an:String(e.an??'').slice(0,40),k:e.k,c:e.c||null,p:e.p||null,d:limpiaObj(e.d||{},0),g:gid}}catch(x){return null}}
+// Servidor permitido: https de Supabase (o localhost solo si la propia app se sirve desde localhost, para pruebas).
+const servidorOk=u=>{try{const x=new URL(u);if(x.protocol==='https:'&&/\.supabase\.co$/i.test(x.hostname)&&!x.username&&!x.password)return true;return ['localhost','127.0.0.1'].includes(location.hostname)&&x.protocol==='http:'&&['localhost','127.0.0.1'].includes(x.hostname)}catch(e){return false}};
+const hostDe=u=>{try{return new URL(u).host}catch(e){return String(u).slice(0,60)}};
+const claveOk=k=>typeof k==='string'&&/^[A-Za-z0-9._-]{10,400}$/.test(k);
+function invOk(o){return !!(o&&typeof o==='object'&&o.g&&idOk(o.g.id)&&o.g.id.length>=20&&typeof o.g.nombre==='string'&&o.g.nombre.length<=60&&(o.c==null||idOk(o.c))&&(o.cn==null||typeof o.cn==='string'))}
 
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
@@ -1299,17 +1380,18 @@ function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido p
 function dlFile(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 /* ---------- invitations by link ---------- */
-function parseInvite(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return o?.g?.id&&o?.s?.url?o:null}catch(e){return null}}
+function parseInvite(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return invOk(o)&&o.s&&typeof o.s.url==='string'&&claveOk(o.s.key)?o:null}catch(e){return null}}
 let invite=null;const pendingInvite=()=>invite;
 let invRaw='';
 {const h=location.hash;if(h.startsWith('#unir=')){invite=parseInvite(h);invRaw=location.origin+location.pathname+h;history.replaceState(null,'',location.pathname+location.search)}}
-function usarInv(o){invite=o;if(!cfg){render();scrollTo(0,0);return}if(inG(o.g.id)){handleInvite();toast('Ya estás en el grupo '+o.g.nombre);if(o.c)location.hash='cesta-'+o.c;return}handleInvite()}
+function usarInv(o){if(!invOk(o)||!o.s||!servidorOk(o.s.url)){toast('Invitación no válida');return}invite=o;if(!cfg){render();scrollTo(0,0);return}if(inG(o.g.id)){handleInvite();toast('Ya estás en el grupo '+o.g.nombre);if(o.c)location.hash='cesta-'+o.c;return}handleInvite()}
 function handleInvite(){if(!cfg||!invite)return;const o=invite;
  if(inG(o.g.id)){invite=null;if(o.c){A._goC=o.c;goPending()}
-  if(cfg.sync&&cfg.sync.url===o.s.url&&cfg.sync.key===o.s.key)return;
-  cfg.sync=o.s;cfg.grupos.forEach(g=>g.cur=0);pend=EV.filter(e=>e.g!=='priv').map(e=>e.id);save();setTimeout(()=>{toast('Conexión actualizada. Se están copiando tus datos al servidor nuevo.');sync()},300);return}
+  if(!cfg.sync||(cfg.sync.url===o.s.url&&cfg.sync.key===o.s.key))return;
+  setTimeout(()=>sheet(`${shHead('Invitación con otro servidor')}<p style="margin:0">Este enlace es del grupo <b>${esc(o.g.nombre)}</b>, pero apunta a otro servidor (<b>${esc(hostDe(o.s.url))}</b>).</p><p class="note">Por seguridad, ShopList360 <b>no cambia de servidor</b> desde un enlace: podría ser un intento de copiar tus datos a un servidor ajeno. Si de verdad vuestro grupo ha cambiado de servidor, cámbialo tú en Grupos → Sincronización → Avanzado.</p><button class="btn wide" data-act="close">Entendido</button>`),200);return}
  if(cfg.demo){invite=null;toast('Sal del modo de ejemplo para unirte a un grupo');return}
- if(cfg.sync&&cfg.sync.url!==o.s.url){invite=null;toast('Esa invitación es de otro servidor de ShopList360');return}
+ if(cfg.sync&&cfg.sync.url!==o.s.url){invite=null;toast('Esa invitación es de otro servidor. Por seguridad no se acepta.');return}
+ if(!servidorOk(o.s.url)){invite=null;toast('Invitación no válida: el servidor no es de confianza');return}
  setTimeout(()=>sheet(`${shHead('Invitación')}<p style="margin:0">Te han invitado al grupo <b>${esc(o.g.nombre)}</b>.</p><p class="note">Al unirte verás sus cestas, y sus miembros verán lo que añadas en ellas. Tus otros grupos y tus cestas privadas no se comparten.</p><div class="row"><button class="btn pri" data-act="linkJoin" style="flex:1">Unirme</button><button class="btn" data-act="linkNo" style="flex:1">Ahora no</button></div>${yaApp()}`),200)}
 async function joinGroup(g,cid){await ensureKeys();if(!inG(g.id))cfg.grupos.push({id:g.id,nombre:g.nombre,cur:0});
  emit('miembro.unir',null,null,{color:who(cfg.yo.id).color,pub:cfg.keys?.pub},g.id);save();build();render();
@@ -1367,7 +1449,7 @@ const A={
  soyNuevo(){closeSheet();setTimeout(maybeTour,1500);const g=cfg.grupos[0].id;commit(()=>emit('miembro.unir',null,null,{color:COLS[gMembers(g).length%COLS.length],pub:cfg.keys?.pub},g));goPending()},
  linkJoin(){const o=invite;invite=null;closeSheet();if(!cfg.sync)cfg.sync=o.s;joinGroup(o.g,o.c)},
  linkNo(){invite=null;closeSheet()},
- async gAcc(b){const x=DEC[b.dataset.id];cfg.acc=cfg.acc||{};cfg.acc[b.dataset.id]=1;save();closeSheet();await joinGroup(x.g,x.c)},
+ async gAcc(b){const x=DEC[b.dataset.id];if(!invOk(x)){toast('Invitación no válida');return}cfg.acc=cfg.acc||{};cfg.acc[b.dataset.id]=1;save();closeSheet();await joinGroup(x.g,x.c)},
  gNo(b){cfg.acc=cfg.acc||{};cfg.acc[b.dataset.id]=1;save();render();if($('scrim').classList.contains('on'))closeSheet()},
  fG(b){fGrupo=b.dataset.g;render()},
  nueva(b){shNueva(null,b?.dataset?.t)},
@@ -1406,6 +1488,7 @@ const A={
  addMany(){const cid=$('hId').value,ch=[...$('hList').querySelectorAll('input:checked:not(:disabled)')];if(!ch.length){toast('Marca algún producto');return}
   commit(()=>ch.forEach(x=>addItem(cid,x.value,x.dataset.q)));closeSheet();toast(ch.length+' añadidos')},
  fxNow(){fxPend(true)},
+ verReparto(){const g=document.querySelector('.gst');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},
  async saveGasto(){const i=M.items[$('eId').value];if(!i)return;const n=$('eN').value.trim(),imp=precioOk($('xI').value),mon=$('xM').value,fe=$('xD').value||hoy();
   if(!n){toast('Escribe el concepto');return}if(imp===null||imp===''){toast('Importe: escribe solo el número, por ejemplo 12,50');return}
   const man=$('xE')?precioOk($('xE').value):'';if(man===null){toast('Revisa el importe en €');return}
@@ -1416,9 +1499,9 @@ const A={
  aviso(b){shAviso(b.dataset.id,b.dataset.p||'')},
  doAviso(b){const t=new Date($('avT').value).getTime(),txt=$('avX').value.trim()||'Recordatorio';if(!t||isNaN(t)){toast('Elige día y hora');return}if(t<Date.now()-60e3){toast('Esa hora ya ha pasado');return}
   const c=M.cestas[b.dataset.id],para=c.privada?'yo':(segVal('avp')||'yo'),id=uid();closeSheet();
-  commit(()=>emit('aviso.crear',c.id,b.dataset.p||null,{id,t,txt,para},para==='yo'?'priv':undefined));if(para==='yo')pushProg('sl360_push_prog_set',{id,uid:cfg.yo.id,t,titulo:'⏰',cuerpo:txt+' · '+c.nombre,url:'#cesta-'+c.id});setTimeout(()=>shAvVer(id,true),50)},
+  commit(()=>emit('aviso.crear',c.id,b.dataset.p||null,{id,t,txt,para},para==='yo'?'priv':undefined));if(para==='yo')pushProg('sl360_push_prog_ep',{id,t,cuerpo:(txt+' · '+c.nombre).slice(0,200),url:'#cesta-'+c.id});setTimeout(()=>shAvVer(id,true),50)},
  avVer(b){shAvVer(b.dataset.a)},
- avDel(b){const a=M.avisos[b.dataset.a];if(!a)return;closeSheet();commit(()=>emit('aviso.borrar',a.c,a.p||null,{id:a.id},a.para==='yo'?'priv':undefined));if(a.para==='yo')pushProg('sl360_push_prog_del',{id:a.id,uid:cfg.yo.id});toast('Recordatorio quitado')},
+ avDel(b){const a=M.avisos[b.dataset.a];if(!a)return;closeSheet();commit(()=>emit('aviso.borrar',a.c,a.p||null,{id:a.id},a.para==='yo'?'priv':undefined));if(a.para==='yo')pushProg('sl360_push_prog_ep_del',{id:a.id});toast('Recordatorio quitado')},
  async avCal(b){const a=M.avisos[b.dataset.a];if(!a)return;const ics=icsDe(a),name='recordatorio-shoplist360.ics';
   if(isIOS()){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
   const f=new File([ics],name,{type:'text/calendar'});
@@ -1501,7 +1584,7 @@ const A={
  async copyTxt(){try{await navigator.clipboard.writeText(A._txt);toast('Copiado')}catch(e){toast('Selecciona el texto y cópialo')}},
  async copyInv(b){const l=invTxt('Únete al grupo «'+GN(b.dataset.g)+'» en ShopList360:',inviteLink(b.dataset.g));try{await navigator.clipboard.writeText(l);toast('Enlace copiado')}catch(e){sheet(`${shHead('Enlace de invitación')}<pre class="code">${esc(l)}</pre>`)}},
  color(b){commit(()=>myG().forEach(g=>emit('miembro.editar',null,null,{color:b.dataset.c},g)))},
- async saveSync(){let url=$('sUrl').value.trim(),key=$('sKey').value.trim();if(!/^(https:\/\/|http:\/\/localhost)/.test(url)||!key){toast('Falta la URL (https://…) o la clave');return}
+ async saveSync(){let url=$('sUrl').value.trim(),key=$('sKey').value.trim();if(!servidorOk(url.replace(/\/+$/,''))||!claveOk(key)){toast('La dirección debe ser https://….supabase.co y la clave, la publishable o anon del proyecto');return}
   const prev=cfg.sync;cfg.sync={url:url.replace(/\/+$/,''),key};
   if(!prev||prev.url!==cfg.sync.url){cfg.grupos.forEach(g=>g.cur=0);pend=EV.filter(e=>e.g!=='priv').map(e=>e.id)}
   save();toast('Probando conexión…');await sync();render();toast(syncErr?'No conecta: '+syncErr:'Conectado. Ya puedes invitar a gente.')},

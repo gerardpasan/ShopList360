@@ -1,4 +1,4 @@
--- ShopList360 · Avisos al móvil con la app cerrada (v18)
+-- ShopList360 · Avisos al móvil con la app cerrada (v18, reforzado en v20)
 -- YA INSTALADO en el proyecto GpMTracker el 11/12/2026. Este archivo sirve para reinstalarlo en otro proyecto.
 -- Requiere antes supabase.sql. Después hay que desplegar la Edge Function "sl360-push" (archivos
 -- sl360-push-index.ts como index.ts y sl360-push-webpush.ts como webpush.ts, con "Verify JWT" desactivado)
@@ -169,3 +169,115 @@ select cron.schedule('sl360-push-cada-minuto', '* * * * *', $$
     headers := jsonb_build_object('Content-Type','application/json','x-sl360',(select v->>'t' from public.sl360_push_cfg where k='cron')),
     body := '{}'::jsonb,
     timeout_milliseconds := 25000) $$);
+
+-- ===== v20 (12/12/2026) · Seguridad =====
+-- Funciones internas: sin acceso para la clave pública (solo la Edge Function, con service_role)
+revoke execute on function public.sl360_push_clave(text), public.sl360_push_clave_set(text,jsonb), public.sl360_push_caducadas(text,text[]), public.sl360_push_trabajo(text), public.sl360_push_ok(text), public.sl360_push_cesta(text,text) from public, anon, authenticated;
+alter table public.sl360_push_prog add column if not exists endpoint text;
+
+-- Alta: solo servicios oficiales de avisos (evita usar el servidor para atacar otras webs)
+create or replace function public.sl360_push_alta(sub jsonb, uid text, grupos text[]) returns boolean
+language plpgsql security definer set search_path=public as $$
+declare ep text := sub->>'endpoint'; host text; gs text[];
+begin
+  if ep is null or length(ep) > 1000 or ep !~ '^https://[A-Za-z0-9.-]+/' then raise exception 'suscripcion no valida'; end if;
+  host := lower(substring(ep from '^https://([A-Za-z0-9.-]+)/'));
+  if not (host = 'fcm.googleapis.com' or host = 'updates.push.services.mozilla.com' or host like '%.push.services.mozilla.com'
+          or host = 'web.push.apple.com' or host like '%.push.apple.com' or host like '%.notify.windows.com') then
+    raise exception 'servicio de avisos no permitido';
+  end if;
+  if (sub->'keys'->>'p256dh') !~ '^[A-Za-z0-9_-]{80,100}$' or (sub->'keys'->>'auth') !~ '^[A-Za-z0-9_-]{16,30}$' then raise exception 'claves no validas'; end if;
+  select coalesce(array_agg(x),'{}') into gs from unnest(coalesce(grupos,'{}')) x where x ~ '^[A-Za-z0-9_-]{20,100}$';
+  if coalesce(array_length(gs,1),0) > 50 then raise exception 'demasiados grupos'; end if;
+  insert into sl360_push_subs(endpoint,p256dh,auth,uid,grupos,visto,activo)
+  values(ep, sub->'keys'->>'p256dh', sub->'keys'->>'auth', left(uid,64), gs, now(), true)
+  on conflict (endpoint) do update set p256dh=excluded.p256dh, auth=excluded.auth, uid=excluded.uid, grupos=excluded.grupos, visto=now(), activo=true;
+  return true;
+end $$;
+
+-- Recordatorios «solo a mí»: por la dirección de avisos del propio móvil (secreta), ya no por persona
+create or replace function public.sl360_push_prog_set(id text, uid text, t bigint, titulo text, cuerpo text, url text) returns boolean
+language sql security definer set search_path=public as $$ select false $$;
+create or replace function public.sl360_push_prog_del(id text, uid text) returns boolean
+language sql security definer set search_path=public as $$ select false $$;
+create or replace function public.sl360_push_prog_ep(id text, ep text, t bigint, cuerpo text, url text) returns boolean
+language plpgsql security definer set search_path=public as $$
+#variable_conflict use_column
+begin
+  if $1 !~ '^[A-Za-z0-9_-]{4,64}$' then raise exception 'id no valido'; end if;
+  if not exists (select 1 from sl360_push_subs s where s.endpoint = $2 and s.activo) then raise exception 'movil sin avisos'; end if;
+  if $3 < (extract(epoch from now())*1000)::bigint - 3600000 or $3 > (extract(epoch from now())*1000)::bigint + 400::bigint*86400000 then raise exception 'fecha no valida'; end if;
+  if (select count(*) from sl360_push_prog p where p.endpoint = $2 and not p.borrado and p.enviado is null) >= 200 then raise exception 'demasiados recordatorios'; end if;
+  insert into sl360_push_prog(id,uid,endpoint,t,titulo,cuerpo,url)
+  values($1, '-', $2, to_timestamp($3/1000.0), '⏰', left($4,200), case when $5 ~ '^#[A-Za-z0-9_-]{1,80}$' then $5 else '#cestas' end)
+  on conflict (id) do update set t=excluded.t, cuerpo=excluded.cuerpo, url=excluded.url, enviado=null, borrado=false
+  where sl360_push_prog.endpoint = excluded.endpoint;
+  return true;
+end $$;
+create or replace function public.sl360_push_prog_ep_del(id text, ep text) returns boolean
+language sql security definer set search_path=public as
+$$ update sl360_push_prog p set borrado=true where p.id=$1 and p.endpoint=$2 returning true $$;
+grant execute on function public.sl360_push_prog_ep(text,text,bigint,text,text), public.sl360_push_prog_ep_del(text,text) to anon, authenticated;
+update public.sl360_push_prog set borrado = true where endpoint is null;
+-- Preparación de avisos v20: recordatorios privados por endpoint, textos recortados, enlaces solo internos
+create or replace function public.sl360_push_trabajo(token text) returns jsonb
+language plpgsql security definer set search_path=public as $$
+declare
+  ahora bigint := (extract(epoch from now())*1000)::bigint;
+  cur bigint; maxn bigint; out jsonb := '[]'::jsonb; r record;
+begin
+  if not sl360_push_ok(token) then raise exception 'no autorizado'; end if;
+  for r in
+    select e.grupo g, e.datos->'d'->>'id' aid,
+           case when e.datos->>'c' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->>'c' end c,
+           left(e.datos->'d'->>'txt',120) txt
+    from sl360_eventos e
+    where e.datos->>'k'='aviso.crear'
+      and e.datos->'d'->>'id' ~ '^[A-Za-z0-9_-]{1,64}$'
+      and e.datos->'d'->>'t' ~ '^[0-9]{10,15}$'
+      and (e.datos->'d'->>'t')::bigint <= ahora and (e.datos->'d'->>'t')::bigint > ahora - 6*3600*1000
+      and not exists (select 1 from sl360_push_enviados x where x.id = e.datos->'d'->>'id')
+      and not exists (select 1 from sl360_eventos b where b.grupo=e.grupo and b.datos->>'k'='aviso.borrar' and b.datos->'d'->>'id' = e.datos->'d'->>'id')
+  loop
+    insert into sl360_push_enviados(id) values (r.aid) on conflict do nothing;
+    out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+      'title','⏰ ShopList360','body', left(coalesce(r.txt,'Recordatorio') || coalesce(' · '||sl360_push_cesta(r.g,r.c),''),200),
+      'url',coalesce('#cesta-'||r.c,'#cestas'),'tag','sl360-av-'||r.aid,'tipo','aviso'))
+      from sl360_push_subs s where s.activo and r.g = any(s.grupos)),'[]'::jsonb);
+  end loop;
+  for r in select * from sl360_push_prog p where not p.borrado and p.enviado is null and p.endpoint is not null and p.t <= now() and p.t > now() - interval '6 hours' loop
+    update sl360_push_prog set enviado=now() where id=r.id;
+    out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+      'title','⏰ ShopList360','body', left(coalesce(r.cuerpo,'Recordatorio'),200),'url',coalesce(r.url,'#cestas'),'tag','sl360-av-'||r.id,'tipo','aviso'))
+      from sl360_push_subs s where s.activo and s.endpoint = r.endpoint),'[]'::jsonb);
+  end loop;
+  select (v->>'n')::bigint into cur from sl360_push_cfg where k='cursor';
+  select coalesce(max(n),cur) into maxn from sl360_eventos;
+  if maxn > cur then
+    out := out || coalesce((
+      with ev as (
+        select e.grupo g, e.datos->>'a' a, left(e.datos->>'an',40) an,
+               case when e.datos->>'c' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->>'c' end c
+        from sl360_eventos e
+        where e.n > cur and e.n <= maxn
+          and coalesce(e.datos->>'k','') not in ('miembro.clave','aviso.crear','aviso.borrar','producto.ocultar','producto.mostrar')
+      ), porsub as (
+        select s.endpoint, s.p256dh, s.auth, ev.g,
+               count(*) n, array_agg(distinct coalesce(ev.an,'Alguien')) quien, count(distinct ev.c) ncestas, max(ev.c) unac
+        from sl360_push_subs s join ev on ev.g = any(s.grupos) and ev.a is distinct from s.uid
+        where s.activo
+        group by s.endpoint, s.p256dh, s.auth, ev.g
+      )
+      select jsonb_agg(jsonb_build_object('endpoint',endpoint,'p256dh',p256dh,'auth',auth,
+        'title','ShopList360',
+        'body', left(array_to_string(quien[1:3], ', ') || case when array_length(quien,1)>3 then ' y más' else '' end
+                || case when array_length(quien,1)=1 then ' ha hecho ' else ' han hecho ' end
+                || case when n=1 then 'un cambio' else n||' cambios' end
+                || case when ncestas=1 and unac is not null and sl360_push_cesta(g,unac) is not null then ' en «'||left(sl360_push_cesta(g,unac),60)||'»' else '' end, 200),
+        'url', case when ncestas=1 and unac is not null then '#cesta-'||unac else '#cestas' end,
+        'tag','sl360-cambios','tipo','cambios'))
+      from porsub),'[]'::jsonb);
+    update sl360_push_cfg set v=jsonb_build_object('n',maxn) where k='cursor';
+  end if;
+  return out;
+end $$;

@@ -9,11 +9,38 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v18 (11/12/2026).** Aparece en el pie de la app.
+**Versión actual: v20 (12/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v20 · 12/12/2026 · Revisión de seguridad
+- **Enlaces trampa bloqueados**: hasta ahora, un enlace de invitación de tu grupo que apuntara a otro servidor hacía que la app se cambiara sola a ese servidor y subiera allí tus datos. Ahora la app **nunca cambia de servidor desde un enlace** (muestra un aviso) y solo acepta servidores `https://….supabase.co`.
+- **Todo lo que llega de otros se valida**: cada evento del servidor se comprueba (forma, tamaño, identificadores) y se queda siempre en el grupo del que se descargó. Ya no se pueden colar eventos «privados» falsos ni identificadores como `__proto__`. Los colores solo pueden ser colores (`#rrggbb`).
+- **Política de seguridad de contenidos (CSP)**: el navegador solo ejecuta los dos scripts exactos de la app (por su huella SHA-256), y solo deja conectar con Supabase y con el servicio de cambio de moneda. Aunque alguien lograra colar código, no se ejecutaría.
+- **Servidor (ya aplicado en GpMTracker)**:
+  - Límites en `sl360_push`: máximo 200 eventos por envío, 8 KB por evento, 600 por grupo y 3.000 en total cada 10 minutos, y la tabla se bloquea si supera 300 MB, para que nadie pueda llenar la base de datos que compartes con Time360.
+  - Los avisos solo se pueden enviar a los servicios oficiales (Google, Mozilla, Apple, Microsoft), así nadie puede usar tu servidor para atacar otras webs.
+  - Las funciones internas de los avisos ya no se pueden llamar con la clave pública.
+  - Los recordatorios «solo a mí» van a la dirección de avisos secreta de tu móvil, no a tu identificador: nadie del grupo puede mandarte avisos falsos.
+  - La función `sl360-push` solo acepta POST con el código correcto y no devuelve detalles de los errores.
+- Los avisos solo pueden abrir pantallas de la propia app. Recordatorios para el calendario con caracteres especiales escapados.
+- Nuevo apartado en Ayuda: «Seguridad y privacidad».
+- Nuevo archivo `recalcular-csp.py` (ver «Publicar una versión nueva»).
+
+### v19 · 11/12/2026
+- **Listas compactas** (diseño aprobado en el lienzo «ShopList360 · Lista compacta»):
+  - **Cada producto en una sola línea** de unos 42 px, frente a unos 70 antes: caben casi el doble sin hacer scroll.
+  - En cada línea: círculo para tachar, nombre, cantidad en etiqueta amarilla, **reloj** si tiene recordatorio, icono de **nota** si la tiene, y **a quién está asignado** (inicial en color y nombre). En cestas con gastos, el **precio** a la derecha («—» si falta; «sin precio» en rojo si ya está comprado).
+  - Comprados: más oscuros y tachados, con «Compró X». La sección «En el carro» se puede plegar.
+  - La nota y el «añadido por…» se ven al tocar el producto.
+- **Añadir en una fila**: producto, cantidad, precio (en cestas con gastos), micrófono y «+». El campo de nota aparece al empezar a escribir.
+- **Menos espacio arriba**: los botones de la cesta en una fila que se desliza de lado; «Comprados otras veces» en una sola fila deslizable.
+- **Viajes compactos**:
+  - Resumen arriba con el total (o «Total provisional»), el número de gastos y personas, lo que falta por pasar a € y un botón «Reparto».
+  - Para añadir: concepto, importe, moneda y «+» en una fila; la fecha y quién pagó, debajo en pequeño.
+  - Gastos agrupados por día, con el total de cada día. Cada gasto en una línea: quién pagó, concepto, reloj o nota, el importe en € y debajo el original («96,00 £»).
 
 ### v18 · 11/12/2026
 - **Avisos con la app cerrada** (Web Push): los recordatorios y los cambios de otras personas en tus listas llegan al móvil aunque la app esté cerrada, siempre que tenga conexión.
@@ -160,6 +187,7 @@ Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
 | `supabase.sql` | Tabla y funciones del servidor (ya instaladas en GpMTracker). |
 | `supabase-avisos.sql` | Avisos con la app cerrada: tablas, funciones y tarea cada minuto (ya instalado en GpMTracker; solo para reinstalar). |
 | `sl360-push-index.ts`, `sl360-push-webpush.ts` | Código de la función de Supabase que envía los avisos (ya desplegada; solo como copia). La app no los necesita. |
+| `recalcular-csp.py` | Recalcula la política de seguridad (CSP) de `index.html` tras cualquier cambio. La app no lo usa. |
 | `README.md` | Este documento. |
 
 ## 1. Publicar la app en GitHub Pages
@@ -381,12 +409,33 @@ Si el navegador no permite compartir archivos (algunos ordenadores), el PDF se d
 - Si dos personas cambian lo mismo a la vez, se queda el último cambio; el historial conserva los dos.
 - Supabase: tabla `sl360_eventos` sin acceso directo y dos funciones, `sl360_push` (enviar) y `sl360_pull` (recibir), que solo responden con el código secreto de la familia.
 
+## 10b. Seguridad
+
+Qué protege la app y qué no (revisión del 12/12/2026, v20):
+
+| Riesgo | Protección |
+|---|---|
+| Que alguien de fuera vea tus cestas | Cada grupo tiene un código secreto de 120 bits; el servidor solo da los datos de un grupo a quien sabe su código. Las tablas no se pueden leer directamente (RLS). Las cestas privadas no salen del móvil. |
+| Que un miembro cuele código en nombres o notas (XSS) | Todo el texto se escapa al mostrarlo, los eventos se validan al recibirlos y la CSP impide ejecutar cualquier script que no sea el de la app. Probado con un «miembro malicioso» simulado. |
+| Enlaces de invitación trampa | La app nunca cambia de servidor desde un enlace y solo acepta servidores de Supabase con https. |
+| Llenar o tumbar el servidor | Límites de tamaño y de ritmo en `sl360_push`, y tope de 300 MB para la tabla. |
+| Usar el servidor para atacar a otros (SSRF) | Avisos solo hacia Google, Mozilla, Apple y Microsoft. |
+| Avisos falsos | Funciones internas sin acceso público; los recordatorios privados van a la dirección secreta del móvil. |
+
+**Límites que siguen existiendo** (no son fallos de programación, sino del diseño sin cuentas de usuario):
+- Quien tenga el enlace de un grupo puede entrar y ver y cambiar sus cestas. Compártelo solo con quien corresponda.
+- Dentro de un grupo, un miembro técnico podría hacerse pasar por otro (no hay contraseñas). Para evitarlo hacen falta **cuentas de usuario** (Supabase Auth), previstas antes de abrir la app al público.
+- Los datos se guardan sin cifrar en Supabase: el administrador del proyecto podría leerlos.
+- GitHub Pages no permite cabeceras de seguridad propias; la CSP va dentro de `index.html`.
+- La extensión `pg_net` está en el esquema `public` (aviso del asesor de Supabase); no se puede mover sin reinstalarla y no supone un riesgo para la app.
+
 ## 11. Publicar una versión nueva
 
-1. Sube los archivos nuevos a GitHub (a la raíz).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v19`). Así todos los móviles se actualizan.
+1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v21`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
-4. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
+4. Sube los archivos nuevos a GitHub (a la raíz).
+5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
 
 ## Límites conocidos
 
