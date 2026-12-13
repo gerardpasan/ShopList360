@@ -9,11 +9,19 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v22 (12/12/2026).** Aparece en el pie de la app.
+**Versión actual: v23 (13/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v23 · 13/12/2026
+- **Gastos solo de algunas personas** (cestas con reparto de gastos y viajes): en cada producto o gasto, «**Se reparte entre**» con una ficha por persona (incluidas las personas sin app). Desmarca a quien no deba pagarlo. **Si no se toca, se reparte entre todos** los que participan.
+  - En los viajes, la píldora «**Entre: todos**» bajo la fila de añadir permite elegirlo antes de apuntar el gasto.
+  - En la lista, esos gastos llevan una **etiqueta azul** con el número de personas (al pasar el dedo o el ratón se ve quiénes).
+  - El reparto se calcula gasto a gasto: «Reparto por gasto… A cada uno le toca: …» y luego quién paga a quién. Si todos los gastos son de todos, sigue saliendo «Entre N personas: X cada una».
+  - También en el texto de WhatsApp, en el PDF («Solo entre: …» en cada gasto y «Le toca: …») y en la Actividad («cambió entre quiénes se reparte …»).
+- Comprobado: cena 60 € y taxi 10 € entre 4, copas 20 € solo entre Marta y Ana → a Marta y Ana les tocan 27,50 € y a Pau e Iris 17,50 €.
 
 ### v22 · 12/12/2026
 - **Aviso cuando alguien nuevo se une a un grupo**:
@@ -341,6 +349,7 @@ Necesita internet. Si el móvil no permite dictar dentro de la app (algunos iPho
    - **A quién está asignado**: suma por la persona asignada a cada producto, aunque aún no se haya comprado.
    - Muestra el total, cuánto toca a cada uno y **quién paga cuánto a quién**.
 4. **Quién participa**: elige entre quiénes se divide (por defecto, todo el grupo).
+   **Gastos solo de algunos**: toca el producto o gasto y, en «Se reparte entre», desmarca a quien no deba pagarlo. Si no se toca, es entre todos.
 5. **Para el reparto final todo debe tener precio** (o 0). Cuentan los productos comprados (con «Quién lo compró») o todos (con «A quién está asignado»). Mientras falte alguno sale «Total provisional» y el botón **Poner precios**, donde puedes rellenarlos o pulsar **«Los vacíos a 0»**.
 6. **Personas sin app**: con **+ Persona sin app** añades a alguien que no usa ShopList360 solo para esta cesta. Puedes asignarle productos, marcar que **lo pagó** (al tachar o tocando el producto comprado) e incluirla en el reparto. El reparto se lo puedes mandar tú por WhatsApp.
 7. **Enviar reparto** por WhatsApp (solo cuando está completo), o envía el PDF de la cesta, que incluye el reparto (o lo marca como provisional).
@@ -448,7 +457,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v23`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v24`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
