@@ -9,11 +9,21 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v23 (13/12/2026).** Aparece en el pie de la app.
+**Versión actual: v24 (14/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v24 · 14/12/2026
+- **En el móvil, solo desde la app instalada.** Si un enlace (por ejemplo, una invitación de WhatsApp) se abre en el navegador del móvil, ya no deja usar la app ahí: explica cómo instalarla y abrirla. Así se evitan usuarios duplicados (navegador + app).
+- La invitación se guarda y **aparece sola al abrir la app** (Android con Chrome). En iPhone: «Copiar invitación» y pegarla en la app (Grupos → Tengo una invitación).
+- Si había datos en el navegador, ofrece «Guardar copia de mis datos» para recuperarlos en la app.
+- El mensaje de invitación de WhatsApp explica que se usa desde la app.
+- En el ordenador (navegador de escritorio) todo sigue igual.
+- **Arreglo:** al elegir «Entre» en un gasto nuevo ya no se borra lo que habías escrito. En general, lo que estás escribiendo no se pierde cuando la app se actualiza sola (sincronización).
+- **Nuevo formulario de gasto:** concepto en una línea; importe, moneda y botón amarillo **✓ Guardar** con texto; debajo, fecha, «Pagó» y «Entre». La píldora «Entre» se resalta si no es para todos.
+- En la ficha del producto, el botón es **✓ Guardar** con texto (antes solo un ✓).
 
 ### v23 · 13/12/2026
 - **Gastos solo de algunas personas** (cestas con reparto de gastos y viajes): en cada producto o gasto, «**Se reparte entre**» con una ficha por persona (incluidas las personas sin app). Desmarca a quien no deba pagarlo. **Si no se toca, se reparte entre todos** los que participan.
@@ -378,12 +388,15 @@ Limitación: si esa persona conserva el enlace de invitación, podría volver a 
 
 ## 5b. Si la invitación se abre en el navegador y no en la app
 
-WhatsApp suele abrir los enlaces en el navegador, y la app instalada no se entera (en iPhone las apps instaladas desde la pantalla de inicio nunca se abren desde un enlace). Para unirse desde la app:
-1. En la página que se abrió, pulsar **Copiar invitación** (o copiar el mensaje entero de WhatsApp).
-2. Abrir ShopList360 desde su icono.
-3. **Grupos → Tengo una invitación → Pegar invitación**, y luego **Unirme**.
+Desde la v24, **en el móvil ShopList360 solo funciona desde la app instalada**: así cada persona es una sola en el grupo (antes, unirse desde el navegador y después desde la app creaba duplicados).
 
-Quien todavía no tiene la app puede unirse directamente en el navegador y después instalarla con el botón amarillo de la flecha.
+Si un enlace se abre en el navegador del móvil, sale la pantalla «Te han invitado a …» con:
+1. **Cómo instalar la app** (botón «Instalar ShopList360» si el móvil lo ofrece, o los pasos).
+2. **Ábrela desde su icono**: en Android con Chrome, la invitación aparece sola al abrir la app (se guarda durante 3 días). En iPhone, o si no aparece: **Copiar invitación** y en la app **Grupos → Tengo una invitación → Pegar invitación**.
+3. Si estás dentro del navegador de WhatsApp, cómo pasar a Chrome o Safari.
+4. Si había datos de antes en ese navegador, **Guardar copia de mis datos** para recuperarlos en la app (Grupos → Copias de seguridad → Recuperar copia).
+
+Limitación: un enlace no puede abrir directamente una app instalada desde la pantalla de inicio (en iPhone nunca; en Android depende de WhatsApp). En el ordenador el navegador se sigue pudiendo usar.
 
 ## 6. Invitar a una cesta
 
@@ -457,7 +470,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v24`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v25`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
