@@ -6,8 +6,8 @@
   "start_url": "./#cestas",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#04112b",
-  "theme_color": "#002b66",
+  "background_color": "#E9ECE6",
+  "theme_color": "#E9ECE6",
   "icons": [
     {
       "src": "icon-192.png",

@@ -9,11 +9,30 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v24 (14/12/2026).** Aparece en el pie de la app.
+**Versión actual: v26 (15/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v26 · 15/12/2026 · Estilo nuevo «Ticket salvia»
+- **Aspecto claro, neutro y minimalista** (diseño elegido en el lienzo «ShopList360 · Estilo nuevo», opción D):
+  - fondo gris verdoso claro, tarjetas blancas, texto casi negro y un único color de acento, el **verde salvia** (#2E6B55); el amarillo queda solo como punto de marca en el logo;
+  - letra **Manrope** para el texto y **JetBrains Mono** (de máquina) para cantidades, precios, fechas y etiquetas en mayúsculas. Las dos van dentro de la app, así que se ven igual sin conexión.
+- **La cesta es un ticket de súper**: hoja blanca con el borde de abajo recortado, separadores de guiones, casillas cuadradas en verde, la cantidad alineada a la derecha y lo comprado tachado en mayúsculas pequeñas.
+- Cabecera clara con el nombre en letra de máquina, pestañas con el icono activo en una pastilla verde, ventanas blancas, avisos en gris oscuro.
+- **Logo e iconos nuevos**: bolsa blanca con punto amarillo sobre verde salvia (iconos de instalación, iPhone y logo con el nombre).
+- El **PDF** usa los mismos colores: cabecera salvia y separadores de guiones.
+- Al actualizar, el icono del móvil puede tardar unos días en cambiar (lo decide el móvil). Si quieres verlo ya, **antes** guarda una copia (Grupos → Copias de seguridad → Guardar copia), porque las cestas privadas solo están en el móvil; después quita la app y vuelve a instalarla.
+
+### v25 · 14/12/2026
+- **Añadir como en Google Keep**: al final de «Por comprar» está la línea **+ Añadir producto**. Escribes, pulsas Intro y sigues con el siguiente sin salir del teclado.
+  - Varios a la vez separados por comas («leche, pan, huevos»).
+  - Ya no hay casilla de cantidad ni de nota al añadir. La cantidad se puede escribir en el texto («2 kg naranjas», «leche x3», «huevos 12») o ponerla después tocando el producto, como la nota y quién lo compra.
+  - En las cestas con gastos sigue la casilla opcional de precio (€).
+- **Dictar la compra a nivel de cesta**: micrófono arriba, junto a ⋯. Los productos **se van añadiendo mientras hablas**. Una barra abajo muestra lo añadido (con ✕ para quitar), avisa de lo que ya estaba y tiene el botón **Terminar**. Si el móvil corta el micrófono por una pausa, vuelve a escuchar solo; se para tras unos 45 segundos de silencio o al salir de la cesta.
+- Los productos añadidos de golpe conservan su orden.
+- «Lista para un plato» (proponer la compra a partir de un plato o una foto) se ha aparcado. En GpMTracker quedan instaladas, sin uso, la función `sl360-receta` y la tabla `sl360_ia_uso`; no hacen nada mientras no se configure `ANTHROPIC_API_KEY`.
 
 ### v24 · 14/12/2026
 - **En el móvil, solo desde la app instalada.** Si un enlace (por ejemplo, una invitación de WhatsApp) se abre en el navegador del móvil, ya no deja usar la app ahí: explica cómo instalarla y abrirla. Así se evitan usuarios duplicados (navegador + app).
@@ -327,11 +346,10 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
 - La pestaña **Ayuda** tiene el **manual** completo con buscador y el botón **Ver el recorrido inicial**.
 - Si añades funciones nuevas, actualiza también los textos del manual (en `index.html`, lista `MANUAL`) y, si hace falta, del recorrido (`TOUR`).
 
-## 4a. Añadir por voz
+## 4a. Añadir y dictar
 
-1. Dentro de una cesta, pulsa el **micrófono** (a la derecha de «Añadir»). La primera vez el móvil pide permiso para usarlo.
-2. Di la lista seguida: «leche, dos docenas de huevos, un kilo de tomates y papel de cocina».
-3. Pulsa **He terminado**. Sale la lista entendida: desmarca lo que sobre, corrige nombres o cantidades y pulsa **Añadir**.
+- **Escribiendo** (v25, como Google Keep): al final de «Por comprar», **+ Añadir producto**. Escribe y pulsa Intro; puedes poner varios separados por comas y la cantidad en el texto («2 kg naranjas», «leche x3»).
+- **Dictando**: pulsa el **micrófono** de arriba de la cesta (junto a ⋯). La primera vez el móvil pide permiso. Di lo que necesitas, seguido o con pausas: «leche, dos docenas de huevos, un kilo de tomates y papel de cocina». Se va añadiendo al momento; en la barra de abajo puedes quitar algo con ✕. Pulsa **Terminar** al acabar.
 
 Separa por comas o por «y», «también», «además»… Entiende cantidades en número o en palabras, «media docena», «un par de», «medio kilo», y unidades como kilos, gramos, litros, latas, paquetes, botellas o bolsas.
 
@@ -470,7 +488,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v25`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v27`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
