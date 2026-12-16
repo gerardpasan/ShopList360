@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-owNgU2b8phy/gZc1gCC8F6HGlOMJM6Z+/l+h7PfVjRw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-CjCZ/8NcFM45MT+KBSNcakPsGEM6GoM84ZSoLT1picI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -139,7 +139,7 @@ pre.code{margin:0;background:var(--in);border:1px solid var(--edge);border-radiu
 @media(max-width:420px){.add{grid-template-columns:minmax(0,1fr) 56px auto auto}.add .btn{padding:0 12px}}
 /* pestañas, hojas y avisos */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);border-top:1px solid var(--secb);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px 4px}
+.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 6px 4px}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:var(--ink);text-decoration:none;font:700 14px var(--fc)}
 .tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current=page]{background:var(--yel);color:var(--navy)}
@@ -429,6 +429,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel)}
 /* recorrido */
 .tour .ti{background:var(--tint);border:0}
 .dots i{background:#C9D1CB}.dots i.on{background:var(--yel)}
+
+/* v27: recetas */
+.rch{font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0}
+.rcloc{display:flex;flex-wrap:wrap;gap:6px}.rcloc .chip{border-style:solid;border-color:var(--secb);background:#fff;color:var(--ink);min-height:36px}
+.rcus{align-items:center;gap:6px;border-bottom:1px dotted var(--dot)}.rcus:last-child{border-bottom:0}
+.rcusb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:8px 0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.rcusb span{font:11px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.iconb.sm{width:36px;height:36px}
+.rcrow{border-bottom:1px dotted var(--dot);padding:4px 0}.rcrow:last-child{border-bottom:0}
+.rcorig{font:11px/1.3 var(--mono);color:#7C867F;padding:0 0 2px 34px}
+.rcload{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--tint) 0,var(--yel) 50%,var(--tint) 100%) 0 0/200% 100%;animation:rcl 1.1s linear infinite;margin:8px 0 4px}@keyframes rcl{to{background-position:-200% 0}}
+.tabs a{font-size:9.5px;letter-spacing:.04em}
+.rcloc .chip.mas{border-style:dashed;color:var(--yel);font-weight:700}
+
+/* v28: ayuda de Recetas */
+.rcay{padding:0;overflow:hidden}
+.rcay>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;min-height:44px;box-sizing:border-box}
+.rcay>summary::-webkit-details-marker{display:none}
+.rcay>summary b{flex:1;font-weight:800}
+.rcq{width:26px;height:26px;border-radius:50%;background:var(--yel);color:#fff;display:grid;place-items:center;font:700 14px var(--mono);flex:0 0 26px}
+.rcv{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--yel)}
+.rcay[open] .rcv{display:none}
+.rcay[open]>summary{border-bottom:1.5px dashed var(--yel)}
+.rcay>.note{padding:0 14px 12px}
+.rcps{list-style:none;margin:0;padding:6px 14px 0}
+.rcp{display:flex;gap:12px;padding:8px 0;border-bottom:1px dotted var(--dot)}.rcp:last-child{border-bottom:0}
+.rcn{flex:0 0 24px;height:24px;border-radius:6px;border:1.7px solid var(--yel);color:var(--yel);display:grid;place-items:center;font:700 12px var(--mono);margin-top:1px}
+.rcp div{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.4}.rcp div span{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -452,6 +480,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel)}
 
 <nav class="tabs" id="tabs" aria-label="Secciones"><div class="in">
  <a href="#cestas" data-tab="cestas"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>Cestas</a>
+ <a href="#recetas" data-tab="recetas"><svg viewBox="0 0 24 24"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7.5c0-1.2 1.2-1.3 1.2-2.5M13.8 7.5c0-1.2 1.2-1.3 1.2-2.5"/></svg>Recetas</a>
  <a href="#actividad" data-tab="actividad"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad</a>
  <a href="#familia" data-tab="familia"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/></svg>Grupos</a>
 <a href="#ayuda" data-tab="ayuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>Ayuda</a>
@@ -862,7 +891,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v26',APP_DATE='15/12/2026';
+const APP_VERSION='v28',APP_DATE='16/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1042,7 +1071,7 @@ const peopleChecks=(ids,name,note)=>ids.length?`<div class="stack" data-pick="${
 const picked=name=>[...($('sheet').querySelector(`[data-pick="${name}"]`)?.querySelectorAll('input:checked')||[])].map(x=>x.value);
 
 /* ---------- routing ---------- */
-const route=()=>{const h=location.hash.slice(1);if(h.startsWith('cesta-'))return{v:'cesta',id:h.slice(6)};return{v:['actividad','familia','ayuda'].includes(h)?h:'cestas'}};
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('cesta-'))return{v:'cesta',id:h.slice(6)};return{v:['actividad','familia','ayuda','recetas'].includes(h)?h:'cestas'}};
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#unir=')){invite=parseInvite(location.hash);invRaw=location.origin+location.pathname+location.hash;history.replaceState(null,'',location.pathname+'#cestas');if(soloApp()){try{if(invite)localStorage.setItem(INV_PEND,JSON.stringify({raw:invRaw,t:Date.now()}))}catch(e){}}else if(cfg)handleInvite()}render();scrollTo(0,0)});
 
 // Al redibujar la pantalla (sincronización, cambios de otros, cerrar una ventana) se conserva lo que estabas escribiendo
@@ -1057,7 +1086,8 @@ function render(){if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$(
  $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
  const snap=snapCampos();
- $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vGrupos():r.v==='ayuda'?vAyuda():vCestas();restCampos(snap);
+ $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vGrupos():r.v==='ayuda'?vAyuda():r.v==='recetas'?vRecetas():vCestas();restCampos(snap);
+ if(RC.comp&&cfg&&!cfg.demo&&r.v==='recetas'){const u=RC.comp;RC.comp='';setTimeout(()=>leerReceta(u),60)}
  $('installBtn').hidden=isStandalone()}
 
 /* ---------- views ---------- */
@@ -1119,6 +1149,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  <div class="menu" role="menu" hidden>
   <button role="menuitem" data-act="invitar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>${c.privada?'Compartir con un grupo':'Invitar'}</button>
   <button role="menuitem" data-act="enviar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Enviar (PDF o WhatsApp)</button>
+  ${V?'':`<button role="menuitem" data-act="recDesde" data-id="${esc(id)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7.5c0-1.2 1.2-1.3 1.2-2.5M13.8 7.5c0-1.2 1.2-1.3 1.2-2.5"/></svg>Añadir desde una receta</button>`}
   <button role="menuitem" data-act="aviso" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>Recordatorio</button>
   <button role="menuitem" data-act="copiar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Hacer copia</button>
   <button role="menuitem" data-act="mas" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Más opciones…</button>
@@ -1439,6 +1470,7 @@ const MANUAL=[
  ['Tachar y saber quién lo compró','Toca el <b>círculo amarillo</b> de un producto al comprarlo. Se pone verde, pasa a «En el carro» y queda anotado quién y cuándo. Si te equivocas, pulsa «Deshacer» o vuelve a tocar el círculo. En la Compra semanal, «Quitar lo comprado» limpia la lista sin perder el historial.'],
  ['Editar o asignar un producto','Toca el nombre del producto para cambiar nombre, cantidad, nota, precio o <b>quién lo compra</b> (encargo). En las cestas con encargos, el filtro «Lo mío» muestra solo lo que te toca.'],
  ['Eliminar productos','Toca el producto y pulsa <b>Eliminar</b>: desaparece de la lista, pero queda anotado en la Actividad y puedes deshacerlo. Si marcas «no volver a sugerirlo», tampoco saldrá en «Comprados otras veces».<br>Para limpiar las sugerencias: en la cesta, «Ver todos» → la <b>✕</b> de cada producto. Los eliminados quedan en «Eliminados de las sugerencias», desde donde se pueden <b>recuperar</b>.'],
+ ['Recetas: la compra de un plato','En la pestaña <b>Recetas</b>: 1) escribe el plato y pulsa <b>Buscar</b>: se abre Google. Elige la receta y, en Android, pulsa <b>Compartir → ShopList360</b>; en iPhone, copia el enlace y vuelve. 2) Pega el enlace y pulsa <b>Leer ingredientes</b>. La app lee los ingredientes de la web, ajusta las cantidades a las personas que digas y desmarca lo que suele haber en casa (sal, aceite…). Eliges si va a una <b>cesta nueva</b> o a una que ya tengas, y cada producto lleva la nota «Para …». Sin conexión puedes usar el <b>recetario</b> (38 platos habituales). Desde una cesta: ⋯ → <b>Añadir desde una receta</b>. Algunas webs (blogs pequeños, vídeos) no traen la lista de ingredientes en un formato que se pueda leer: prueba con otra.'],
  ['Copiar, cerrar y eliminar cestas','Con <b>Hacer copia</b> repites una cesta (también en otro grupo). En <b>Más…</b> puedes cambiar nombre o fecha, cerrar o reabrir. <b>Eliminar</b> siempre pide confirmación y se puede deshacer justo después.'],
  ['Grupos y quién ve cada cesta','Cada cesta pertenece a <b>un grupo</b> o es <b>Solo yo</b>. Solo las personas de ese grupo la ven: los demás no reciben nada en su móvil. Para compartir una cesta con algunas personas concretas, créala con <b>+ Nuevo grupo…</b> y márcalas. En la pestaña <b>Grupos</b> ves los miembros, renombras o sales de un grupo.'],
  ['Me han invitado y se abrió en el navegador','En WhatsApp los enlaces suelen abrirse en el navegador y no en la app instalada (en iPhone, siempre). Si ya tienes la app: en esa página pulsa <b>Copiar invitación</b> (o copia el mensaje entero de WhatsApp), abre ShopList360 desde su icono y ve a <b>Grupos → Tengo una invitación → Pegar invitación</b>. Te saldrá el aviso para unirte.'],
@@ -1660,6 +1692,152 @@ function vozCestaFin(msg){const n=VZ.lista.filter(x=>x.id&&!x.quitado).length,wa
 addEventListener('hashchange',()=>{if(VZ.on&&route().id!==VZ.cid)vozCestaFin()});
 
 
+/* ===== v25: lista para un plato · recetario incluido (para 4 personas; se usa sin conexión o sin IA) ===== */
+const RECETAS=[
+ ['paella|paella valenciana','Paella valenciana',[['Arroz bomba',400,'g'],['Pollo troceado',600,'g'],['Conejo troceado',400,'g'],['Judía verde plana',250,'g'],['Garrofón',150,'g'],['Tomate maduro',1,'ud'],['Azafrán',1,'sobre'],['Pimentón dulce',null,'',1],['Romero',null,''],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['paella de marisco|arroz con marisco|paella marinera','Paella de marisco',[['Arroz bomba',400,'g'],['Gambas',300,'g'],['Mejillones',500,'g'],['Calamar',300,'g'],['Cigalas',4,'ud'],['Pimiento rojo',1,'ud'],['Tomate maduro',1,'ud'],['Ajos',3,'dientes'],['Caldo de pescado',1000,'ml'],['Azafrán',1,'sobre'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['arroz negro','Arroz negro',[['Arroz bomba',400,'g'],['Sepia',500,'g'],['Tinta de calamar',2,'sobre'],['Caldo de pescado',1000,'ml'],['Cebolla',1,'ud'],['Tomate maduro',1,'ud'],['Ajos',3,'dientes'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['fideua|fideuá','Fideuá',[['Fideos gruesos',400,'g'],['Gambas',300,'g'],['Sepia',300,'g'],['Caldo de pescado',1000,'ml'],['Tomate maduro',1,'ud'],['Ajos',3,'dientes'],['Azafrán',1,'sobre'],['Pimentón dulce',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['tortilla|tortilla de patatas|tortilla española','Tortilla de patatas',[['Patatas',1000,'g'],['Huevos',8,'ud'],['Cebolla',1,'ud'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['huevos rotos','Huevos rotos con jamón',[['Patatas',1000,'g'],['Huevos',4,'ud'],['Jamón serrano',150,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['gazpacho','Gazpacho',[['Tomate maduro',1000,'g'],['Pimiento verde',1,'ud'],['Pepino',1,'ud'],['Ajos',1,'dientes'],['Pan',50,'g'],['Vinagre de Jerez',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['salmorejo','Salmorejo',[['Tomate maduro',1000,'g'],['Pan',200,'g'],['Ajos',1,'dientes'],['Huevos',2,'ud'],['Jamón serrano en taquitos',100,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['lentejas','Lentejas',[['Lentejas pardinas',400,'g'],['Chorizo',2,'ud'],['Patatas',2,'ud'],['Zanahorias',2,'ud'],['Cebolla',1,'ud'],['Pimiento verde',1,'ud'],['Ajos',2,'dientes'],['Pimentón dulce',null,'',1],['Laurel',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['cocido|cocido madrileño|garbanzos','Cocido madrileño',[['Garbanzos',400,'g'],['Morcillo de ternera',400,'g'],['Muslos de pollo',2,'ud'],['Tocino',100,'g'],['Chorizo',2,'ud'],['Morcilla',1,'ud'],['Hueso de jamón',1,'ud'],['Repollo',1,'ud'],['Zanahorias',2,'ud'],['Patatas',4,'ud'],['Fideos finos',100,'g'],['Sal',null,'',1]]],
+ ['fabada|fabada asturiana','Fabada asturiana',[['Fabes',500,'g'],['Chorizo asturiano',2,'ud'],['Morcilla asturiana',2,'ud'],['Panceta',200,'g'],['Lacón',200,'g'],['Cebolla',1,'ud'],['Ajos',2,'dientes'],['Azafrán',1,'sobre'],['Sal',null,'',1]]],
+ ['croquetas|croquetas de jamon','Croquetas de jamón',[['Jamón serrano',150,'g'],['Leche entera',1000,'ml'],['Harina',100,'g'],['Mantequilla',80,'g'],['Huevos',2,'ud'],['Pan rallado',200,'g'],['Nuez moscada',null,'',1],['Aceite para freír',null,'',1],['Sal',null,'',1]]],
+ ['pollo al horno|pollo asado','Pollo al horno con patatas',[['Pollo entero',1,'ud'],['Patatas',1000,'g'],['Cebollas',2,'ud'],['Ajos',4,'dientes'],['Limón',1,'ud'],['Vino blanco',200,'ml'],['Tomillo',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['carbonara|espaguetis carbonara|pasta carbonara','Espaguetis a la carbonara',[['Espaguetis',400,'g'],['Guanciale o panceta',150,'g'],['Huevos',4,'ud'],['Queso pecorino o parmesano',100,'g'],['Pimienta negra',null,'',1],['Sal',null,'',1]]],
+ ['bolonesa|boloñesa|espaguetis bolonesa|pasta bolonesa','Espaguetis a la boloñesa',[['Espaguetis',400,'g'],['Carne picada mixta',400,'g'],['Tomate triturado',1,'lata'],['Cebolla',1,'ud'],['Zanahoria',1,'ud'],['Apio',1,'rama'],['Ajos',2,'dientes'],['Vino tinto',100,'ml'],['Queso rallado',100,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['lasana|lasaña','Lasaña de carne',[['Placas de lasaña',1,'paquete'],['Carne picada mixta',500,'g'],['Tomate triturado',1,'lata'],['Cebolla',1,'ud'],['Zanahoria',1,'ud'],['Leche entera',750,'ml'],['Harina',60,'g'],['Mantequilla',60,'g'],['Queso rallado',150,'g'],['Nuez moscada',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['macarrones','Macarrones con chorizo',[['Macarrones',400,'g'],['Tomate frito',1,'bote'],['Chorizo',1,'ud'],['Carne picada',250,'g'],['Cebolla',1,'ud'],['Queso rallado',100,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['pizza','Pizza casera',[['Harina de fuerza',500,'g'],['Levadura de panadero',1,'sobre'],['Tomate triturado',200,'g'],['Mozzarella',250,'g'],['Jamón york',150,'g'],['Champiñones',200,'g'],['Orégano',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['ensalada|ensalada mixta','Ensalada mixta',[['Lechuga',1,'ud'],['Tomates',3,'ud'],['Cebolla',1,'ud'],['Atún en lata',3,'lata'],['Huevos',4,'ud'],['Aceitunas',1,'lata'],['Maíz dulce',1,'lata'],['Vinagre',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['ensaladilla|ensaladilla rusa','Ensaladilla rusa',[['Patatas',1000,'g'],['Zanahorias',2,'ud'],['Guisantes',150,'g'],['Huevos',4,'ud'],['Atún en aceite',3,'lata'],['Aceitunas',1,'lata'],['Mayonesa',1,'bote'],['Sal',null,'',1]]],
+ ['crema de calabacin|crema de calabacín','Crema de calabacín',[['Calabacines',1000,'g'],['Puerro',1,'ud'],['Patata',1,'ud'],['Quesitos en porciones',1,'caja'],['Caldo de verduras',750,'ml'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['crema de verduras|pure de verduras|puré de verduras|crema de calabaza','Crema de verduras',[['Calabaza',500,'g'],['Zanahorias',3,'ud'],['Puerro',1,'ud'],['Patata',1,'ud'],['Cebolla',1,'ud'],['Caldo de verduras',1000,'ml'],['Nata para cocinar',200,'ml'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['albondigas|albóndigas','Albóndigas en salsa',[['Carne picada mixta',600,'g'],['Huevos',1,'ud'],['Pan rallado',50,'g'],['Ajos',2,'dientes'],['Perejil',1,'manojo'],['Cebolla',1,'ud'],['Tomate triturado',1,'lata'],['Vino blanco',100,'ml'],['Harina',50,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['merluza|merluza en salsa verde','Merluza en salsa verde',[['Merluza en rodajas',800,'g'],['Almejas',250,'g'],['Ajos',4,'dientes'],['Perejil',1,'manojo'],['Caldo de pescado',300,'ml'],['Vino blanco',100,'ml'],['Harina',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['pulpo|pulpo a la gallega','Pulpo a la gallega',[['Pulpo cocido',800,'g'],['Patatas',4,'ud'],['Pimentón de la Vera',1,'lata'],['Sal gruesa',null,'',1],['Aceite de oliva',null,'',1]]],
+ ['bravas|patatas bravas','Patatas bravas',[['Patatas',1000,'g'],['Tomate frito',200,'g'],['Pimentón picante',1,'sobre'],['Mayonesa',1,'bote'],['Ajos',2,'dientes'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['pisto','Pisto',[['Calabacines',2,'ud'],['Berenjena',1,'ud'],['Pimiento rojo',1,'ud'],['Pimiento verde',1,'ud'],['Cebollas',2,'ud'],['Tomate triturado',1,'lata'],['Huevos',4,'ud'],['Azúcar',null,'',1],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['gambas al ajillo','Gambas al ajillo',[['Gambas peladas',400,'g'],['Ajos',6,'dientes'],['Guindillas',2,'ud'],['Perejil',1,'manojo'],['Pan',1,'barra'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['hamburguesa|hamburguesas','Hamburguesas caseras',[['Carne picada de ternera',600,'g'],['Pan de hamburguesa',4,'ud'],['Queso en lonchas',4,'ud'],['Bacon',150,'g'],['Lechuga',1,'ud'],['Tomates',2,'ud'],['Cebolla',1,'ud'],['Kétchup',null,'',1],['Mostaza',null,'',1],['Sal',null,'',1]]],
+ ['tacos|fajitas','Tacos de carne',[['Tortillas de trigo',1,'paquete'],['Carne picada de ternera',500,'g'],['Cebolla',1,'ud'],['Pimiento rojo',1,'ud'],['Tomates',2,'ud'],['Aguacates',2,'ud'],['Limas',2,'ud'],['Queso rallado',150,'g'],['Especias para tacos',1,'sobre'],['Cilantro',1,'manojo'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['guacamole','Guacamole con nachos',[['Aguacates',3,'ud'],['Tomate',1,'ud'],['Cebolla morada',1,'ud'],['Lima',1,'ud'],['Cilantro',1,'manojo'],['Nachos',1,'bolsa'],['Sal',null,'',1]]],
+ ['curry|curry de pollo|pollo al curry','Pollo al curry',[['Pechuga de pollo',600,'g'],['Leche de coco',400,'ml'],['Curry en polvo',1,'bote'],['Cebolla',1,'ud'],['Ajos',2,'dientes'],['Jengibre',1,'trozo'],['Tomate triturado',200,'g'],['Arroz basmati',300,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['risotto|risotto de setas','Risotto de setas',[['Arroz arborio',320,'g'],['Setas variadas',300,'g'],['Cebolla',1,'ud'],['Vino blanco',150,'ml'],['Caldo de verduras',1000,'ml'],['Parmesano',80,'g'],['Mantequilla',50,'g'],['Aceite de oliva',null,'',1],['Sal',null,'',1]]],
+ ['arroz con leche','Arroz con leche',[['Arroz redondo',150,'g'],['Leche entera',1000,'ml'],['Canela en rama',1,'ud'],['Limón',1,'ud'],['Azúcar',150,'g',1],['Canela en polvo',null,'',1]]],
+ ['flan|flan de huevo','Flan de huevo',[['Huevos',4,'ud'],['Leche entera',500,'ml'],['Azúcar',150,'g',1]]],
+ ['crepes|crepas|creps','Crepes',[['Harina',125,'g'],['Huevos',2,'ud'],['Leche entera',250,'ml'],['Mantequilla',30,'g'],['Crema de cacao',1,'bote'],['Azúcar',null,'',1]]],
+ ['bizcocho|bizcocho de yogur','Bizcocho de yogur',[['Harina',250,'g'],['Huevos',4,'ud'],['Yogur natural',1,'ud'],['Levadura química',1,'sobre'],['Limón',1,'ud'],['Azúcar',200,'g',1],['Aceite de girasol',null,'',1]]],
+ ['torrijas','Torrijas',[['Pan de torrijas',1,'barra'],['Leche entera',1000,'ml'],['Huevos',3,'ud'],['Canela en rama',1,'ud'],['Limón',1,'ud'],['Azúcar',null,'',1],['Aceite de oliva',null,'',1]]]];
+const PLU={diente:'dientes',manojo:'manojos',lata:'latas',sobre:'sobres',paquete:'paquetes',bote:'botes',bolsa:'bolsas',barra:'barras',caja:'cajas',rama:'ramas',trozo:'trozos'};
+function cantRec(q,u,f){if(q==null)return '';let v=q*f;const dec=x=>String(Math.round(x*10)/10).replace('.',',');
+ if(u==='g'){v=v>=200?Math.round(v/50)*50:Math.max(10,Math.round(v/10)*10);return v>=1000?dec(v/1000)+' kg':v+' g'}
+ if(u==='ml'){v=v>=200?Math.round(v/50)*50:Math.max(10,Math.round(v/10)*10);return v>=1000?dec(v/1000)+' l':v+' ml'}
+ v=Math.max(1,Math.round(v));if(u==='ud')return String(v);if(u==='dientes')return v+(v===1?' diente':' dientes');return v+' '+(v===1?u:(PLU[u]||u+'s'))}
+function personasDe(t){const m=norm(t).match(/para\s+(\d{1,2}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce)\b/);if(!m)return 0;const n=/^\d/.test(m[1])?+m[1]:NUMS[m[1]];return n>0&&n<=20?n:0}
+function recetaLocal(txt,pers){const t=' '+norm(txt).replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ')+' ';let best=null,bl=0;
+ for(const r of RECETAS)for(const a of r[0].split('|')){const k=norm(a);if(t.includes(' '+k+' ')&&k.length>bl){best=r;bl=k.length}}
+ if(!best)return null;const f=pers/4;return{plato:best[1],personas:pers,fuente:'recetario',ingredientes:best[2].map(x=>({nombre:x[0],cantidad:cantRec(x[1],x[2],f),basico:!!x[3]}))}}
+/* ===== v27: Recetas · de Internet (enlace o «Compartir») y del recetario incluido ===== */
+const RC={dest:'',comp:'',q:'',res:null};
+const UNI_REC=[['kg','kg'],['kilos?','kg'],['gramos?','g'],['grs?','g'],['g','g'],['ml','ml'],['mililitros?','ml'],['cl','cl'],['dl','dl'],['litros?','l'],['lt','l'],['l','l'],
+ ['cucharadas?','cda'],['cdas?','cda'],['cucharaditas?','cdta'],['cdtas?','cdta'],['tazas?','taza'],['vasos?','vaso'],['dientes?','diente'],['pizcas?','pizca'],['chorritos?','chorro'],['chorros?','chorro'],['puñados?','puñado'],['hebras?','hebras'],
+ ['latas?','lata'],['botes?','bote'],['sobres?','sobre'],['paquetes?','paquete'],['bolsas?','bolsa'],['manojos?','manojo'],['ramas?','rama'],['ramitas?','rama'],['hojas?','hoja'],['trozos?','trozo'],['rodajas?','rodaja'],['lonchas?','loncha'],['lonchitas?','loncha'],['filetes?','filete'],['piezas?','ud'],['unidades','ud'],['unidad','ud'],['uds?','ud'],['count','ud'],['u','ud'],['barras?','barra'],
+ ['cups?','taza'],['tbsp','cda'],['tsp','cdta'],['oz','oz'],['lbs?','lb']];
+const UNI_RX=new RegExp('^('+UNI_REC.map(x=>x[0]).join('|')+')\\.?(?=\\s|$|\\d)','i');
+const COCINA=new Set(['cda','cdta','taza','vaso','pizca','chorro','puñado','hebras','hoja','oz','lb','cl','dl']);
+const BASICOS=/^(sal|sal gruesa|sal fina|pimienta( negra| blanca| molida)?|aceite( de oliva| de girasol| virgen| de oliva virgen| de oliva virgen extra| para freir)?|agua|azucar|vinagre|laurel|hielo|oregano|perejil seco)$/;
+function numTxt(t){t=String(t).trim().toLowerCase().replace(',','.');let m;
+ if((m=t.match(/^(\d+)\s+(\d+)\/(\d+)$/)))return +m[1]+ +m[2]/ +m[3];if((m=t.match(/^(\d+)\/(\d+)$/)))return +m[1]/ +m[2];
+ if(/^\d+(\.\d+)?$/.test(t))return +t;if(t==='medio'||t==='media')return .5;return NUMS[t]||null}
+function parseIng(linea){let s=String(linea||'').replace(/½/g,' 1/2').replace(/¼/g,' 1/4').replace(/¾/g,' 3/4').replace(/^[\s\-•*·–]+/,'').replace(/\s+/g,' ').trim();const orig=s.slice(0,120);
+ if(!s)return null;let q=null,u='ud';
+ const m=s.match(/^(?:(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)|(unos|unas|una|uno|un|media|medio|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce)(?![a-záéíóúñ]))\s*/i);
+ if(m){const w=(m[2]||'').toLowerCase(),n=m[1]?numTxt(m[1]):(w==='unos'||w==='unas'?null:numTxt(w));s=s.slice(m[0].length);const um=s.match(UNI_RX);
+  if(um){u=UNI_REC.find(x=>new RegExp('^('+x[0]+')$','i').test(um[1]))[1];s=s.slice(um[0].length).trim()}
+  q=n;s=s.replace(/^(de|del|of)\s+/i,'')}
+ if(u==='kg'){q=q!=null?q*1000:null;u='g'}else if(u==='l'){q=q!=null?q*1000:null;u='ml'}
+ s=s.replace(/\([^)]*\)/g,' ').split(/,|;|\s[-–]\s|\s(?:al gusto|c\/n|cantidad necesaria|opcional|para (?:freír|decorar|servir|el sofrito))\b/i)[0].replace(/\b(al gusto|c\/n|opcional)\b/gi,'').replace(/\s+(picad|trocead|pelad|cortad|lavad|escurrid|desmenuzad|machacad)[oa]s?\b.*$/i,'').replace(/\s+en\s+(dados|trozos|rodajas|tiras|juliana|láminas|laminas|taquitos)\b.*$/i,'').replace(/\s+/g,' ').trim();
+ if(!s||s.length<2)return null;
+ const nombre=nombreConocido((s.charAt(0).toUpperCase()+s.slice(1)).slice(0,60));
+ const basico=BASICOS.test(norm(nombre))||/al gusto|c\/n/i.test(orig);
+ if(COCINA.has(u))q=null;
+ return{nombre,q,u,orig,basico}}
+function cantDe(x,f){if(x.q==null||!isFinite(x.q))return '';const u=x.u==='diente'?'dientes':x.u;return cantRec(x.q,u,f)}
+function ingredientesDe(lineas){let ls=lineas.map(x=>String(x||''));
+ if(ls.length<=2&&ls.some(l=>(l.match(/,/g)||[]).length>=3))ls=ls.flatMap(l=>l.replace(/^[^:]{0,60}:\s*/,'').split(/,|\sy\s/));
+ const vistos=new Map();for(const l of ls){const x=parseIng(l);if(!x)continue;const k=norm(x.nombre);if(vistos.has(k)){const y=vistos.get(k);if(y.q!=null&&x.q!=null&&y.u===x.u)y.q+=x.q;continue}vistos.set(k,x)}
+ return [...vistos.values()].slice(0,50)}
+function raciones1(lineas,r){if(r)return r;const m=lineas.join(' ').match(/para\s+(\d{1,2})\s+(personas|raciones|comensales)/i);return m?+m[1]:null}
+const tituloCorto=t=>String(t||'Receta').split(/\s[|–-]\s|:\s|\s·\s/)[0].replace(/^receta (de|del)\s+/i,'').trim().slice(0,50)||'Receta';
+const recetasUsadas=()=>{const l=store.get('recetas',[]);return Array.isArray(l)?l.filter(x=>x&&typeof x.n==='string').slice(0,20):[]};
+function anotaReceta(r){const l=recetasUsadas().filter(x=>!(r.url?x.u===r.url:x.loc===r.loc));l.unshift({n:r.nombre.slice(0,60),h:String(r.host||'').slice(0,60),u:r.url||'',loc:r.loc||'',t:Date.now()});store.set('recetas',l.slice(0,20))}
+const cestasDestino=()=>Object.values(M.cestas).filter(c=>!c.borrada&&c.estado!=='cerrada'&&!isViaje(c)).sort((a,b)=>(b.t||0)-(a.t||0));
+function locales(q){const t=norm(q).trim();return RECETAS.filter(r=>!t||norm(r[1]).includes(t)||r[0].split('|').some(a=>norm(a).includes(t)||t.includes(norm(a))))}
+const IC_OLLA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7.5c0-1.2 1.2-1.3 1.2-2.5M13.8 7.5c0-1.2 1.2-1.3 1.2-2.5"/></svg>';
+function recLocHtml(q){const ls=locales(q);if(!ls.length)return `<p class="note" style="margin:0">No está en el recetario: búscala en Internet.</p>`;const ch=r=>`<button class="chip" data-act="recLocal" data-id="${esc(r[1])}">${esc(r[1])}</button>`;
+ if(norm(q).trim()||RC.todas||ls.length<=12)return ls.map(ch).join('');return ls.slice(0,10).map(ch).join('')+`<button class="chip mas" data-act="recTodas">Ver los ${ls.length} platos</button>`}
+function recAyuda(abierta){const and=/android/i.test(navigator.userAgent),ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const paso=(n,t,x)=>`<li class="rcp"><span class="rcn">${n}</span><div><b>${t}</b><span>${x}</span></div></li>`;
+ return `<details class="card rcay"${abierta?' open':''}><summary><span class="rcq" aria-hidden="true">?</span><b>¿Cómo funciona?</b><span class="rcv">${abierta?'':'Ver'}</span></summary>
+ <ol class="rcps">
+ ${paso(1,'Busca la receta','Escribe el plato abajo y pulsa <b>Buscar</b>. Se abre Google: entra en la receta que te guste.')}
+ ${and?paso(2,'Mándala a ShopList360','En la web de la receta, toca <b>Compartir</b> (o ⋮ → Compartir) y elige <b>ShopList360</b>. La app se abre sola con los ingredientes.'):paso(2,'Copia el enlace y vuelve','En la receta, '+(ios?'toca <b>Compartir → Copiar</b>':'copia la dirección de la página')+'. Vuelve a ShopList360 → Recetas y pulsa <b>Pegar</b>.')}
+ ${paso(3,'Revisa y añade','Elige para cuántas personas (las cantidades se ajustan), desmarca lo que ya tengas y elige la cesta. Pulsa <b>Añadir a la lista</b>.')}
+ </ol>
+ <p class="note" style="margin:6px 0 0">Sin internet: toca un plato del <b>recetario</b>. Desde una cesta: <b>⋯ → Añadir desde una receta</b>. Si una web no se puede leer, prueba la misma receta en otra web.</p></details>`}
+function vRecetas(){const d=RC.dest&&M.cestas[RC.dest];const us=recetasUsadas();
+ return `<section class="sec stack" style="gap:12px">
+ <div><h1 style="margin:0">Recetas</h1><p class="note" style="margin:4px 0 0">Elige una receta y ShopList360 te prepara la lista de la compra con sus ingredientes.</p></div>
+ ${recAyuda(!us.length&&!store.get('rcAyudaVista',0))}
+ ${d?`<div class="zone row" style="align-items:center;gap:8px;padding:10px 12px"><span style="flex:1">Se añadirá a <b>${esc(d.nombre)}</b></span><button class="btn sm" data-act="recSinDest">Cambiar</button></div>`:''}
+ <div class="card stack" style="gap:10px"><h2 class="rch">1 · Busca en Internet</h2>
+  <form id="rcF" class="row" style="gap:8px" role="search"><input id="rcQ" value="${esc(RC.q)}" placeholder="¿Qué quieres cocinar? Ej. paella, lentejas" autocomplete="off" enterkeyhint="search" aria-label="Receta que buscas" style="flex:1;min-width:0"><button class="btn pri">Buscar</button></form>
+  <p class="note" style="margin:0">Se abre Google. Cuando elijas la receta, ${/android/i.test(navigator.userAgent)?'pulsa <b>Compartir → ShopList360</b> (o copia el enlace y pégalo abajo).':'copia su enlace y pégalo abajo.'}</p></div>
+ <div class="card stack" style="gap:10px"><h2 class="rch">2 · Pega el enlace de la receta</h2>
+  <form id="rcUF" class="stack" style="gap:8px"><input id="rcU" inputmode="url" placeholder="https://… (o el mensaje entero que te han pasado)" autocomplete="off" aria-label="Enlace de la receta">
+  <div class="row" style="gap:8px">${navigator.clipboard&&navigator.clipboard.readText?'<button type="button" class="btn" data-act="recPegar" style="flex:1">Pegar</button>':''}<button class="btn pri" style="flex:2">Leer ingredientes</button></div></form>
+  <p class="note" style="margin:0">Vale para la mayoría de webs de recetas (Directo al Paladar, RecetasGratis, El Corte Inglés, Cookpad…).</p></div>
+ <div class="card stack" style="gap:10px"><h2 class="rch">Recetario sin conexión</h2><div class="rcloc" id="rcLoc">${recLocHtml(RC.q)}</div></div>
+ ${us.length?`<div class="card stack" style="gap:4px"><h2 class="rch">Usadas hace poco</h2>${us.map((x,k)=>`<div class="row rcus"><button class="rcusb" data-act="recUsada" data-id="${k}"><b>${esc(x.n)}</b><span>${esc(x.h||'Recetario')} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></button><button class="iconb sm" data-act="recBorra" data-id="${k}" aria-label="Quitar ${esc(x.n)} de la lista">✕</button></div>`).join('')}</div>`:''}
+ </section>`}
+function grupoWeb(){const c=RC.dest&&M.cestas[RC.dest];if(c&&c.g&&c.g!=='priv')return c.g;return myG()[0]||''}
+async function leerReceta(raw){const m=String(raw||'').match(/https?:\/\/[^\s<>"'«»]+/i);
+ if(!m){toast('Pega el enlace de una receta (empieza por https://)');return}
+ const url=m[0].replace(/^http:/i,'https:').replace(/[).,;]+$/,'');
+ if(!cfg||cfg.demo||!cfg.sync){toast('En el modo de ejemplo no se leen enlaces. Prueba el recetario.');return}
+ if(!navigator.onLine){toast('Sin conexión: para leer una receta de Internet hace falta internet. El recetario sí funciona.');return}
+ const g=grupoWeb();if(!g){toast('Para leer recetas de Internet tienes que estar en algún grupo.');return}
+ sheet(`${shHead('Leyendo la receta…')}<p class="note" style="margin:0">${esc(new URL(url).hostname.replace(/^www\./,''))}</p><div class="rcload" aria-hidden="true"></div>`);
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);let o=null;
+ try{const r=await fetch(cfg.sync.url.replace(/\/+$/,'')+'/functions/v1/sl360-receta-url',{method:'POST',signal:ctl.signal,headers:Object.assign({'apikey':cfg.sync.key,'Content-Type':'application/json'},/^eyJ/.test(cfg.sync.key)?{'Authorization':'Bearer '+cfg.sync.key}:{}),body:JSON.stringify({g,url})});try{o=await r.json()}catch(e){}}
+ catch(e){o={error:'red'}}finally{clearTimeout(to)}
+ if(!o||typeof o!=='object')o={error:'web'};
+ if(o.error){closeSheet();toast({url:'Ese enlace no se puede abrir (tiene que ser una web pública con https).',sin_receta:'Esa página no trae la lista de ingredientes en un formato que se pueda leer. Prueba con la receta de otra web.',no_html:'Ese enlace no es una página web.',cupo:'Habéis leído muchas recetas hoy. Mañana podréis seguir (el recetario sí funciona).',grupo:'Para leer recetas tienes que estar en un grupo conectado.',red:'No se ha podido conectar. Revisa la conexión.'}[o.error]||'No se ha podido abrir esa web. Prueba otra vez o con otra receta.');return}
+ const lineas=(Array.isArray(o.ingredientes)?o.ingredientes:[]).slice(0,60).map(x=>String(x).slice(0,600));
+ const items=ingredientesDe(lineas);if(!items.length){closeSheet();toast('No se han encontrado ingredientes en esa receta.');return}
+ const urlOk=typeof o.url==='string'&&/^https:\/\//i.test(o.url)?o.url.slice(0,2000):url;
+ shReceta({nombre:tituloCorto(o.nombre),host:String(o.host||'').slice(0,60),url:urlOk,raciones:raciones1(lineas,+o.raciones>0&&+o.raciones<=40?+o.raciones:null),items})}
+function recetaDelRecetario(nombre){const r=RECETAS.find(x=>x[1]===nombre);if(!r)return;
+ shReceta({nombre:r[1],host:'',url:'',loc:r[1],raciones:4,items:r[2].map(x=>({nombre:x[0],q:x[1],u:x[2]==='dientes'?'diente':(x[2]||'ud'),orig:'',basico:!!x[3]}))})}
+function shReceta(r){RC.res=r;const pers=r.raciones||4;r.pers=pers;const f=1;
+ const ya=new Set();const dsel=RC.dest&&M.cestas[RC.dest]?RC.dest:'';if(dsel)items(dsel).filter(i=>!i.hecho).forEach(i=>ya.add(norm(i.nombre)));
+ const opts=cestasDestino();
+ sheet(`${shHead(r.nombre)}
+ <p class="note" style="margin:0">${r.url?`De <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.host||'la web')}</a>`:'Del recetario de ShopList360'}${r.raciones?' · receta para '+r.raciones+(r.raciones>1?' personas':' persona'):''}. Lo que suele haber en casa va desmarcado.</p>
+ <div class="row" style="gap:10px;align-items:end"><label class="f" style="margin:0;flex:0 0 120px">Personas<select id="rcP">${Array.from({length:20},(_,k)=>k+1).map(n=>`<option${n===pers?' selected':''}>${n}</option>`).join('')}</select></label><p class="note" style="margin:0 0 10px;flex:1">${r.raciones?'Las cantidades se ajustan solas.':'La web no dice para cuántas personas es: cantidades tal cual.'}</p></div>
+ <div class="stack pll" id="rcL" style="gap:0">${r.items.map((x,k)=>{const y=ya.has(norm(x.nombre));return `<div class="rcrow"><div class="vzrow"><input type="checkbox" id="rc${k}"${x.basico||y?'':' checked'} aria-label="Añadir ${esc(x.nombre)}"><input class="vzn" value="${esc(x.nombre)}" maxlength="60" aria-label="Producto"><input class="vzq" data-k="${k}" value="${esc(cantDe(x,f))}" placeholder="Cant." maxlength="24" aria-label="Cantidad">${y?'<span class="tag">ya está</span>':x.basico?'<span class="tag">en casa</span>':'<span></span>'}</div>${x.orig&&norm(x.orig)!==norm(x.nombre)?`<div class="rcorig">${esc(x.orig)}</div>`:''}</div>`}).join('')}</div>
+ <label class="f">¿Dónde lo añado?<select id="rcD"><option value="">Cesta nueva</option>${opts.map(c=>`<option value="${esc(c.id)}"${c.id===dsel?' selected':''}>${esc(c.nombre)}</option>`).join('')}</select></label>
+ <div id="rcNew" class="stack" style="gap:8px"${dsel?' hidden':''}><label class="f" style="margin:0">Nombre de la cesta<input id="rcN" value="${esc(r.nombre)} · ${pers} pers." maxlength="60"></label>
+ <label class="f" style="margin:0">¿Quién la ve?<select id="rcG">${[...myG().map(g=>[g,GN(g)]),['priv','Solo yo']].map(([g,n])=>`<option value="${esc(g)}">${esc(n)}</option>`).join('')}</select></label></div>
+ <button class="btn pri wide" data-act="recOk">Añadir a la lista</button>`)}
+function recPersonas(n){const r=RC.res;if(!r)return;const f=r.raciones?n/r.raciones:1;r.pers=n;
+ document.querySelectorAll('#rcL .vzq').forEach(el=>{const x=r.items[+el.dataset.k];if(x&&x.q!=null)el.value=cantDe(x,f)});
+ const nn=$('rcN');if(nn&&/ · \d+ pers\.$/.test(nn.value))nn.value=nn.value.replace(/ · \d+ pers\.$/,' · '+n+' pers.')}
+
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
  const d=new J({unit:'mm',format:'a4'}),W=210,NV=[46,107,85],YE=[255,204,0],GR=[95,105,99],OK=[46,107,85];let y=0,page=1;
@@ -1692,6 +1870,7 @@ function dlFile(f){const a=document.createElement('a');a.href=URL.createObjectUR
 /* ---------- invitations by link ---------- */
 function parseInvite(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return invOk(o)&&o.s&&typeof o.s.url==='string'&&claveOk(o.s.key)?o:null}catch(e){return null}}
 let invite=null;const pendingInvite=()=>invite;
+{const qs=new URLSearchParams(location.search);if(qs.has('url')||qs.has('text')||qs.has('title')){const t=[qs.get('url'),qs.get('text'),qs.get('title')].map(x=>String(x||'').slice(0,2000)).join(' ');const m=t.match(/https?:\/\/[^\s<>"'«»]+/i);if(m)RC.comp=m[0];history.replaceState(null,'',location.pathname+'#recetas')}}
 let invRaw='';
 {const h=location.hash;if(h.startsWith('#unir=')){invite=parseInvite(h);invRaw=location.origin+location.pathname+h;history.replaceState(null,'',location.pathname+location.search)}
  if(soloApp()){if(invite&&invRaw)try{localStorage.setItem(INV_PEND,JSON.stringify({raw:invRaw,t:Date.now()}))}catch(e){}}
@@ -1894,6 +2073,21 @@ const A={
   cfg.grupos=cfg.grupos.filter(x=>x.id!==g);const keep=new Set(EV.filter(e=>e.g!==g).map(e=>e.id));EV=EV.filter(e=>keep.has(e.id));pend=pend.filter(id=>keep.has(id));
   if(!cfg.grupos.length){toast('Ya no estás en ningún grupo. Crea uno o usa una invitación.')}save();build();render();toast('Has salido del grupo')},
  voz(b){vozCesta(b.dataset.id)},
+ recDesde(b){RC.dest=b.dataset.id;location.hash='#recetas'},
+ recSinDest(){RC.dest='';render()},
+ recLocal(b){recetaDelRecetario(b.dataset.id)},
+ recTodas(){RC.todas=1;const d=$('rcLoc');if(d)d.innerHTML=recLocHtml(RC.q)},
+ async recPegar(){try{const t=await navigator.clipboard.readText();if(t&&$('rcU')){$('rcU').value=t.slice(0,2000);leerReceta(t)}else toast('No hay nada copiado')}catch(e){toast('No se ha podido pegar. Mantén pulsado el campo y elige «Pegar».')}},
+ recUsada(b){const x=recetasUsadas()[+b.dataset.id];if(!x)return;if(x.loc)recetaDelRecetario(x.loc);else if(x.u)leerReceta(x.u)},
+ recBorra(b){const l=recetasUsadas();l.splice(+b.dataset.id,1);store.set('recetas',l);render()},
+ recOk(){const r=RC.res;if(!r)return;const sel=[...$('rcL').querySelectorAll('.vzrow')].filter(x=>x.querySelector('input[type=checkbox]').checked).map(x=>({n:x.querySelector('.vzn').value.trim().slice(0,60),q:x.querySelector('.vzq').value.trim().slice(0,24)})).filter(x=>x.n);
+  if(!sel.length){toast('Marca algún producto');return}
+  const nota=('Para '+r.nombre).slice(0,80);let cid=$('rcD').value,n=0;
+  if(cid&&!M.cestas[cid])cid='';
+  if(!cid){const nm=($('rcN').value.trim()||r.nombre).slice(0,60);let g=$('rcG').value||'priv';if(g!=='priv'&&!inG(g))g='priv';cid=uid();
+   commit(()=>{emit('cesta.crear',cid,null,{nombre:nm,tipo:'puntual',fecha:'',ocasion:'Receta',origen:null},g);const vis=new Set();sel.forEach(x=>{const k=norm(x.n);if(vis.has(k))return;vis.add(k);emit('item.add',cid,uid(),{nombre:x.n,cant:x.q,nota});n++})})}
+  else commit(()=>sel.forEach(x=>{if(addItem(cid,x.n,x.q,nota))n++}));
+  anotaReceta(r);store.set('rcAyudaVista',1);RC.dest='';closeSheet();location.hash='#cesta-'+cid;toast(n?n+' producto'+(n>1?'s':'')+' de «'+r.nombre+'»':'Ya estaba todo en la lista')},
  vozFinCesta(){vozCestaFin()},
  vozQuitar(b){const id=b.dataset.id,i=M.items[id];if(!i)return;commit(()=>emit('item.del',i.c,id,{}));VZ.lista=VZ.lista.filter(x=>x.id!==id);vozBar()},
  vozStop(){if(rec){const r=rec;rec=null;try{r.stop()}catch(e){}setTimeout(vozFin,350)}else vozFin()},
@@ -1923,12 +2117,17 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='gastoF')return;e.
  cfg.lastMon=cfg.lastMon||{};cfg.lastMon[cid]=mon;const btn=e.target.querySelector('button.pri');btn.disabled=true;const x=await datosCambio(imp,mon,fe);btn.disabled=false;
  const d={nombre:n,gasto:1,imp,mon,fecha:fe,...x};if(por&&por!==cfg.yo.id)d.por=por;if(ENTRE_ADD[cid]?.length){d.entre=ENTRE_ADD[cid];delete ENTRE_ADD[cid]}commit(()=>emit('item.add',cid,uid(),d));
  toast(n+' · '+(x.precio!==''?money(x.precio)+(mon!=='EUR'?' ('+fmtMon(imp,mon)+')':''):fmtMon(imp,mon)+' · el cambio a € se calculará al tener conexión'));$('gN')&&($('gN').value='',$('gI').value='',$('gN').focus())});
+document.addEventListener('submit',e=>{if(e.target.id==='rcF'){e.preventDefault();const q=$('rcQ').value.trim();if(!q){$('rcQ').focus();return}RC.q=q;const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent('receta '+q);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();return}
+ if(e.target.id==='rcUF'){e.preventDefault();leerReceta($('rcU').value);return}});
 document.addEventListener('submit',e=>{if(e.target.id!=='addF')return;e.preventDefault();const cid=e.target.dataset.id,t=$('addN').value,pr=precioOk($('addP')?.value);if(pr===null){toast('Precio: escribe solo el importe, por ejemplo 12,50');return}
  if(!t.trim()){$('addN').focus();return}const r=addTexto(cid,t,pr);if(r.n){$('addN').value='';if($('addP'))$('addP').value=''}if(r.total>1)toast(r.n+' de '+r.total+' añadidos');const a=$('addN');if(a){a.focus();try{a.scrollIntoView({block:'nearest'})}catch(x){}}});
-document.addEventListener('input',e=>{if(e.target.id==='qAyuda'){qAyuda=e.target.value;const pos=e.target.selectionStart;render();const n=$('qAyuda');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
+document.addEventListener('input',e=>{if(e.target.id==='rcQ'){RC.q=e.target.value.slice(0,80);const d=$('rcLoc');if(d)d.innerHTML=recLocHtml(RC.q);return}
+ if(e.target.id==='qAyuda'){qAyuda=e.target.value;const pos=e.target.selectionStart;render();const n=$('qAyuda');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
  if(e.target.id==='hQ'){const q=norm(e.target.value);$('hList').querySelectorAll('[data-k]').forEach(l=>l.hidden=q&&!l.dataset.k.includes(q))}
  });
 document.addEventListener('change',e=>{const id=e.target.id;
+ if(id==='rcP'){recPersonas(+e.target.value||4);return}
+ if(id==='rcD'){const nw=$('rcNew');if(nw)nw.hidden=!!e.target.value;const r=RC.res;if(r){const ya=new Set(e.target.value?items(e.target.value).filter(i=>!i.hecho).map(i=>norm(i.nombre)):[]);document.querySelectorAll('#rcL .vzrow').forEach((row,k)=>{const x=r.items[k],t=row.querySelector('.tag,span:last-child');if(!x)return;const y=ya.has(norm(row.querySelector('.vzn').value));row.querySelector('input[type=checkbox]').checked=!(x.basico||y);if(t)t.outerHTML=y?'<span class="tag">ya está</span>':x.basico?'<span class="tag">en casa</span>':'<span></span>'})}return}
  if(id==='fWho'){fWho=e.target.value;render()}else if(id==='fCesta'){fCesta=e.target.value;render()}
  else if(id==='meName'){const v=e.target.value.trim();if(v&&v!==cfg.yo.nombre){cfg.yo.nombre=v;commit(()=>myG().forEach(g=>emit('miembro.editar',null,null,{nombre:v},g)))}}
  else if(id==='impF'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o.app!=='shoplist360'||!Array.isArray(o.ev))throw 0;const have=new Set(EV.map(x=>x.id));let n=0;

@@ -9,11 +9,28 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v26 (15/12/2026).** Aparece en el pie de la app.
+**Versión actual: v28 (16/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v28 · 16/12/2026
+- **Ayuda dentro de Recetas**: bloque «¿Cómo funciona?» arriba de la pestaña, con los 3 pasos (buscar, mandar la receta a la app, revisar y añadir). El paso 2 cambia según el móvil: en Android explica **Compartir → ShopList360**; en iPhone, **Compartir → Copiar** y **Pegar** en la app.
+- Sale abierto hasta que se usa la primera receta; después queda plegado («Ver») para consultarlo cuando haga falta.
+
+### v27 · 16/12/2026 · Recetas
+- **Nueva pestaña Recetas**: de una receta a la lista de la compra, gratis (sin IA ni servicios de pago).
+  1. **Busca en Internet**: escribes el plato y se abre Google con «receta …».
+  2. **Trae la receta a la app**: en Android, desde la web de la receta, **Compartir → ShopList360** (la app aparece en la lista de compartir al instalar la v27). En iPhone u ordenador, copia el enlace y pégalo (botón **Pegar** o a mano). Vale el mensaje entero de WhatsApp.
+  3. La app **lee los ingredientes** de la web, separa nombre y cantidad, **ajusta las cantidades a las personas** que elijas, desmarca lo que suele haber en casa (sal, aceite, agua…) y avisa de lo que ya está en la lista. Debajo de cada producto se ve la línea original de la receta.
+  4. Eliges **cesta nueva** (con grupo y nombre, por ejemplo «Paella valenciana · 4 pers.») o una que ya exista. Cada producto lleva la nota «Para Paella valenciana».
+- **Recetario sin conexión**: 38 platos habituales con cantidades para las personas que digas. Se filtra mientras escribes en el buscador.
+- **Usadas hace poco**: las últimas recetas, para repetirlas con un toque (se guardan solo en el móvil).
+- Dentro de una cesta: **⋯ → Añadir desde una receta**.
+- Funciona con la mayoría de webs de recetas, porque publican sus ingredientes para Google en un formato estándar (schema.org «Recipe»). Algunas webs pequeñas o vídeos no lo traen: la app lo avisa.
+- Servidor (ya aplicado en GpMTracker): función `sl360-receta-url`, que descarga la página y lee la ficha de receta, y cupo `sl360_web_cupo` (40 lecturas por grupo y 600 en total al día). Solo acepta webs públicas con https: bloquea direcciones IP, nombres internos y redes privadas, y revisa cada redirección; máximo 2,5 MB y 10 s por página. Copias en `sl360-receta-url-index.ts` y `supabase-recetas.sql`.
+- Pestañas: Cestas · Recetas · Actividad · Grupos · Ayuda.
 
 ### v26 · 15/12/2026 · Estilo nuevo «Ticket salvia»
 - **Aspecto claro, neutro y minimalista** (diseño elegido en el lienzo «ShopList360 · Estilo nuevo», opción D):
@@ -240,6 +257,7 @@ Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
 | `supabase.sql` | Tabla y funciones del servidor (ya instaladas en GpMTracker). |
 | `supabase-avisos.sql` | Avisos con la app cerrada: tablas, funciones y tarea cada minuto (ya instalado en GpMTracker; solo para reinstalar). |
 | `sl360-push-index.ts`, `sl360-push-webpush.ts` | Código de la función de Supabase que envía los avisos (ya desplegada; solo como copia). La app no los necesita. |
+| `sl360-receta-url-index.ts`, `supabase-recetas.sql` | Recetas de Internet: función de Supabase que lee los ingredientes y cupo diario (ya instalados en GpMTracker; solo como copia). |
 | `recalcular-csp.py` | Recalcula la política de seguridad (CSP) de `index.html` tras cualquier cambio. La app no lo usa. |
 | `README.md` | Este documento. |
 
@@ -398,6 +416,17 @@ Necesita internet. Si el móvil no permite dictar dentro de la app (algunos iPho
 - Los recordatorios «solo a mí» no salen de tu móvil.
 - Desde la v18, con los avisos activados, los recordatorios llegan también con la app cerrada (ver punto 8).
 
+## 5e. Recetas: de una receta a la lista de la compra
+
+- **Pestaña Recetas → Busca en Internet**: escribe el plato y pulsa **Buscar**; se abre Google.
+- Cuando tengas la receta:
+  - **Android**: en la web, **Compartir → ShopList360**. La app se abre y lee la receta sola.
+  - **iPhone / ordenador**: copia el enlace, vuelve a ShopList360 → Recetas → **Pegar** → **Leer ingredientes**.
+- Revisa la lista: elige personas (las cantidades se ajustan), desmarca lo que no necesites y corrige nombres o cantidades. Elige **cesta nueva** o una existente y pulsa **Añadir a la lista**.
+- **Recetario sin conexión** (38 platos): toca uno para ver sus ingredientes; no necesita internet.
+- Límites: 40 recetas de Internet por grupo y día. En el modo de ejemplo solo funciona el recetario.
+- Si una web dice «no trae la lista de ingredientes en un formato que se pueda leer», prueba la misma receta de otra web (Directo al Paladar, RecetasGratis, El Corte Inglés, Cookpad…).
+
 ## 5a. Quitar a alguien de un grupo
 
 En **Grupos**, pulsa **Quitar** junto a su nombre y confirma. Desaparece del grupo, de los encargos y del reparto; su móvil sale del grupo al sincronizar. Lo que añadió se queda y queda anotado en la Actividad.
@@ -488,7 +517,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v27`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v29`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
