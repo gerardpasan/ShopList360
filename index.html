@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-CjCZ/8NcFM45MT+KBSNcakPsGEM6GoM84ZSoLT1picI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-fKytI2MtAQOkEUxlhCOOe+UK+Ti6RaDq3lwBhbCojhA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -457,6 +457,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel)}
 .rcp{display:flex;gap:12px;padding:8px 0;border-bottom:1px dotted var(--dot)}.rcp:last-child{border-bottom:0}
 .rcn{flex:0 0 24px;height:24px;border-radius:6px;border:1.7px solid var(--yel);color:var(--yel);display:grid;place-items:center;font:700 12px var(--mono);margin-top:1px}
 .rcp div{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.4}.rcp div span{color:var(--mut)}
+
+/* v29: sugerencias al escribir */
+.ksug{display:flex;flex-wrap:wrap;gap:6px;padding:0}
+.ksug:not(:empty){padding:8px 0 4px}
+.ksug .chip{border-style:solid;border-color:var(--secb);background:#fff;color:var(--ink);min-height:38px;font-weight:600}
+.ksug .chip b{color:var(--yel)}.ksug .chip span{font:500 12px var(--mono);color:var(--mut)}
 </style>
 </head>
 <body>
@@ -891,7 +897,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v28',APP_DATE='16/12/2026';
+const APP_VERSION='v29',APP_DATE='17/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1159,7 +1165,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  ${prev.length||Object.keys(M.ocultos).length||catalogo().length?(()=>{const ch=`<div class="chips">${prev.map(x=>`<button class="chip" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b>${esc(x.nombre)}</button>`).join('')}<button class="chip" data-act="historial" data-id="${esc(id)}">${prev.length?'Ver todos ('+prevAll.length+')…':'Gestionar productos de otras veces…'}</button></div>`;
   return c.tipo==='puntual'?`<details><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div><p class="note" style="margin:0 0 4px;font-size:12px">Comprados otras veces: toca para añadir</p>${ch.replace('class="chips"','class="chips one"')}</div>`})():''}`}
  ${V&&!pen.length?`<div class="papel">${viajeList(c,hec)}</div>`:`<div class="papel"><section class="sec"><header><h2>Por comprar <span class="n">${pen.length}</span></h2>${hasEnc?seg('filtro',[['todos','Todo'],['mios','Lo mío']],filtro).replace('class="seg"','class="seg" style="min-height:36px;width:170px"'):''}</header>
- <div class="list">${pen.map(i=>itemRow(i,c)).join('')||(cerrada||V?`<div class="empty">${filtro==='mios'?'No tienes nada encargado.':'Nada pendiente.'}</div>`:'')}${cerrada||V?'':`<form class="kadd" id="addF" data-id="${esc(id)}"><span class="kplus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><input id="addN" list="catList" placeholder="Añadir producto" autocomplete="off" enterkeyhint="enter" aria-label="Añadir producto">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}<button class="kok" aria-label="Añadir"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><datalist id="catList">${catalogo().slice(0,300).map(x=>`<option value="${esc(x.nombre)}">`).join('')}</datalist></form>`}</div>${!cerrada&&!V&&!pen.length&&filtro!=='mios'?'<p class="note khint">Escribe y pulsa Intro para ir añadiendo. Varios a la vez separados por comas; la cantidad, si quieres, en el texto («2 kg naranjas», «leche x3»).</p>':''}</section>
+ <div class="list">${pen.map(i=>itemRow(i,c)).join('')||(cerrada||V?`<div class="empty">${filtro==='mios'?'No tienes nada encargado.':'Nada pendiente.'}</div>`:'')}${cerrada||V?'':`<form class="kadd" id="addF" data-id="${esc(id)}"><span class="kplus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><input id="addN" placeholder="Añadir producto" autocomplete="off" enterkeyhint="enter" aria-label="Añadir producto">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}<button class="kok" aria-label="Añadir"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></form><div class="ksug" id="addS" data-id="${esc(id)}" aria-live="polite"></div>`}</div>${!cerrada&&!V&&!pen.length&&filtro!=='mios'?'<p class="note khint">Escribe y pulsa Intro para ir añadiendo. Varios a la vez separados por comas; la cantidad, si quieres, en el texto («2 kg naranjas», «leche x3»).</p>':''}</section>
  ${hec.length?`<details class="sec carro" data-id="${esc(id)}"${doneOpen[id]===false?'':' open'}><summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><h2>En el carro <span class="n">${hec.length}${total?' · '+esc(money(total)):''}</span></h2></summary>${!cerrada&&(c.tipo!=='puntual'||!pen.length)?`<div class="row" style="justify-content:flex-end;margin:-4px 0 6px">${c.tipo!=='puntual'?`<button class="btn sm" data-act="limpiar" data-id="${esc(id)}">Quitar lo comprado</button>`:`<button class="btn sm pri" data-act="cerrar" data-id="${esc(id)}">Cerrar cesta</button>`}</div>`:''}
  <div class="list">${hec.map(i=>itemRow(i,c)).join('')}</div></details>`:''}</div>`}
  ${c.gastos&&!c.privada?vGastos(c):''}
@@ -1838,6 +1844,16 @@ function recPersonas(n){const r=RC.res;if(!r)return;const f=r.raciones?n/r.racio
  document.querySelectorAll('#rcL .vzq').forEach(el=>{const x=r.items[+el.dataset.k];if(x&&x.q!=null)el.value=cantDe(x,f)});
  const nn=$('rcN');if(nn&&/ · \d+ pers\.$/.test(nn.value))nn.value=nn.value.replace(/ · \d+ pers\.$/,' · '+n+' pers.')}
 
+/* ===== v29: sugerencias propias al escribir (iguales en iPhone y Android) ===== */
+function sugerencias(cid,txt){const partes=String(txt||'').split(/[,;]/),q=norm(partes[partes.length-1]).trim();if(!q)return [];
+ const ya=new Set(items(cid).filter(i=>!i.hecho).map(i=>norm(i.nombre)));const empieza=[],contiene=[];
+ for(const x of catalogo()){const n=norm(x.nombre);if(ya.has(n)||n===q)continue;if(n.startsWith(q)||n.split(/\s+/).some(w=>w.startsWith(q)))empieza.push(x);else if(q.length>=3&&n.includes(q))contiene.push(x);if(empieza.length>=3)break}
+ return [...empieza,...contiene].slice(0,3)}
+function pintaSug(){const d=$('addS'),a=$('addN');if(!d||!a)return;const ls=sugerencias(d.dataset.id,a.value);
+ d.innerHTML=ls.map(x=>`<button type="button" class="chip" data-act="addSug" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b> ${esc(x.nombre)}${x.cant?` <span>${esc(x.cant)}</span>`:''}</button>`).join('')}
+// tocar una sugerencia no cierra el teclado
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ksug button'))e.preventDefault()});
+
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
  const d=new J({unit:'mm',format:'a4'}),W=210,NV=[46,107,85],YE=[255,204,0],GR=[95,105,99],OK=[46,107,85];let y=0,page=1;
@@ -2073,6 +2089,8 @@ const A={
   cfg.grupos=cfg.grupos.filter(x=>x.id!==g);const keep=new Set(EV.filter(e=>e.g!==g).map(e=>e.id));EV=EV.filter(e=>keep.has(e.id));pend=pend.filter(id=>keep.has(id));
   if(!cfg.grupos.length){toast('Ya no estás en ningún grupo. Crea uno o usa una invitación.')}save();build();render();toast('Has salido del grupo')},
  voz(b){vozCesta(b.dataset.id)},
+ addSug(b){const d=$('addS'),a=$('addN');if(!d||!a)return;const cid=d.dataset.id;let id='';commit(()=>{id=addItem(cid,b.dataset.n,b.dataset.q||'','','')});
+  const a2=$('addN');if(a2){const p=a2.value.split(/[,;]/);p.pop();a2.value=p.length?p.join(',').trim()+', ':'';a2.focus()}pintaSug()},
  recDesde(b){RC.dest=b.dataset.id;location.hash='#recetas'},
  recSinDest(){RC.dest='';render()},
  recLocal(b){recetaDelRecetario(b.dataset.id)},
@@ -2120,8 +2138,9 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='gastoF')return;e.
 document.addEventListener('submit',e=>{if(e.target.id==='rcF'){e.preventDefault();const q=$('rcQ').value.trim();if(!q){$('rcQ').focus();return}RC.q=q;const a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent('receta '+q);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();return}
  if(e.target.id==='rcUF'){e.preventDefault();leerReceta($('rcU').value);return}});
 document.addEventListener('submit',e=>{if(e.target.id!=='addF')return;e.preventDefault();const cid=e.target.dataset.id,t=$('addN').value,pr=precioOk($('addP')?.value);if(pr===null){toast('Precio: escribe solo el importe, por ejemplo 12,50');return}
- if(!t.trim()){$('addN').focus();return}const r=addTexto(cid,t,pr);if(r.n){$('addN').value='';if($('addP'))$('addP').value=''}if(r.total>1)toast(r.n+' de '+r.total+' añadidos');const a=$('addN');if(a){a.focus();try{a.scrollIntoView({block:'nearest'})}catch(x){}}});
-document.addEventListener('input',e=>{if(e.target.id==='rcQ'){RC.q=e.target.value.slice(0,80);const d=$('rcLoc');if(d)d.innerHTML=recLocHtml(RC.q);return}
+ if(!t.trim()){$('addN').focus();return}const r=addTexto(cid,t,pr);if(r.n){$('addN').value='';if($('addP'))$('addP').value=''}if(r.total>1)toast(r.n+' de '+r.total+' añadidos');pintaSug();const a=$('addN');if(a){a.focus();try{a.scrollIntoView({block:'nearest'})}catch(x){}}});
+document.addEventListener('input',e=>{if(e.target.id==='addN'){pintaSug();return}
+ if(e.target.id==='rcQ'){RC.q=e.target.value.slice(0,80);const d=$('rcLoc');if(d)d.innerHTML=recLocHtml(RC.q);return}
  if(e.target.id==='qAyuda'){qAyuda=e.target.value;const pos=e.target.selectionStart;render();const n=$('qAyuda');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
  if(e.target.id==='hQ'){const q=norm(e.target.value);$('hList').querySelectorAll('[data-k]').forEach(l=>l.hidden=q&&!l.dataset.k.includes(q))}
  });

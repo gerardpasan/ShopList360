@@ -9,11 +9,16 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v28 (16/12/2026).** Aparece en el pie de la app.
+**Versión actual: v29 (17/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v29 · 17/12/2026
+- **Sugerencias al escribir, iguales en iPhone y Android**: al escribir en «Añadir producto» salen debajo hasta tres productos comprados otras veces («+ Leche 6»). Un toque y se añaden con su cantidad habitual, sin cerrar el teclado. No sugiere lo que ya está en la lista.
+- Se quita la lista de autocompletado del navegador, que en iPhone aparecía como una ventana encima de la casilla.
+- Funciona también con varios productos separados por comas: sugiere según lo último que escribes.
 
 ### v28 · 16/12/2026
 - **Ayuda dentro de Recetas**: bloque «¿Cómo funciona?» arriba de la pestaña, con los 3 pasos (buscar, mandar la receta a la app, revisar y añadir). El paso 2 cambia según el móvil: en Android explica **Compartir → ShopList360**; en iPhone, **Compartir → Copiar** y **Pegar** en la app.
@@ -517,7 +522,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v29`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v30`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
