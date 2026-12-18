@@ -9,11 +9,21 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v29 (17/12/2026).** Aparece en el pie de la app.
+**Versión actual: v30 (18/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v30 · 18/12/2026 · Sugerencias y «Toca comprar»
+- **«Comprados otras veces» baja a justo debajo de «Añadir producto»**, en dos líneas como mucho (sin deslizar a la derecha). El botón **Ver todos** va el primero y destacado.
+- **«Ver todos» renovado**: buscador, orden por **Más comprados**, **Toca ya** o **A-Z**, cada producto con las veces que se ha comprado y cada cuánto, casillas para marcar varios y botón fijo abajo «Añadir N productos». La ✕ quita un producto de las sugerencias (se recupera abajo).
+- **La app aprende cada cuánto compráis cada producto** en las cestas de **compra semanal** (no en las especiales ni en los viajes): con 3 compras o más, calcula el tiempo habitual entre compras (mediana de las últimas), lo compre quien lo compre del grupo.
+- **Recuadro «Toca comprar»** bajo «Añadir producto»: lo que ya debería haberse comprado y no está en la lista, con «cada ~7 días · hace 9 días». Botón **+** para cada uno, **Añadir los N**, y **Ahora no** (lo esconde en tu móvil hasta el siguiente ciclo).
+- **Aviso semanal al móvil, genérico**: «🛒 Ya toca hacer la compra: hay cosas que soléis comprar y aún no están en la lista». Sin nombrar productos. **Como mucho uno por semana**, a las 10:00, a partir del día en que empieza a tocar algo, y se repite semanalmente mientras siga faltando. Si ya está todo en la lista, no avisa.
+  - Activado por defecto. Se quita en **Grupos → Avisos en el móvil → «Avisarme cuando toque hacer la compra»** (cada persona en su móvil).
+  - Necesita los avisos con la app cerrada activados. Cada móvil programa sus propios avisos al abrir la app (se recalculan cada vez; deja programadas las 4 próximas semanas).
+- Mejora interna: los avisos programados se envían al servidor de uno en uno, sin duplicados.
 
 ### v29 · 17/12/2026
 - **Sugerencias al escribir, iguales en iPhone y Android**: al escribir en «Añadir producto» salen debajo hasta tres productos comprados otras veces («+ Leche 6»). Un toque y se añaden con su cantidad habitual, sin cerrar el teclado. No sugiere lo que ya está en la lista.
@@ -522,7 +532,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v30`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v31`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

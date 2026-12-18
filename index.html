@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-fKytI2MtAQOkEUxlhCOOe+UK+Ti6RaDq3lwBhbCojhA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-zFUOsFZanTJ6tCPqniSc4Ck0LQAbazKq65jQlAcWZA8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -463,6 +463,33 @@ input:focus,select:focus,textarea:focus{border-color:var(--yel)}
 .ksug:not(:empty){padding:8px 0 4px}
 .ksug .chip{border-style:solid;border-color:var(--secb);background:#fff;color:var(--ink);min-height:38px;font-weight:600}
 .ksug .chip b{color:var(--yel)}.ksug .chip span{font:500 12px var(--mono);color:var(--mut)}
+
+/* v30: sugerencias bajo «Añadir», «Toca comprar», «Ver todos» y aviso semanal */
+.prevb{margin-top:12px}.prevb .rch{margin:0 0 6px}
+.prevb>summary{font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center}
+.chips.dos{display:flex;flex-wrap:wrap;gap:6px;max-height:84px;overflow:hidden}
+.chips.dos .chip{min-height:36px;font-weight:600}
+.chip.todos{background:var(--yel);border:1px solid var(--yel);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.chip.todos svg{width:15px;height:15px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round}
+.toca{margin-top:10px;border:1.5px solid var(--yel);border-radius:10px;padding:6px 10px 4px;background:#F6FAF7}
+.tocah{display:flex;align-items:center;gap:8px;min-height:32px}.tocah svg{width:16px;height:16px;fill:none;stroke:var(--yel);stroke-width:2;stroke-linecap:round}
+.tocah span{flex:1;font:700 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.lnk{background:none;border:0;color:var(--yel);font:700 13px var(--fc);min-height:36px;cursor:pointer;padding:0 4px}
+.tocar{display:flex;align-items:center;gap:6px;min-height:44px;border-top:1px dotted var(--dot)}
+.tocar>div{flex:1;min-width:0;display:flex;flex-direction:column}.tocar b{font-size:14.5px}.tocar span{font:10.5px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.tocar .btn.sm{min-height:36px;padding:0 8px;font-size:12.5px;color:var(--mut);border:0}
+.tocab{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:8px;background:var(--yel);color:#fff;font:700 20px var(--fc);cursor:pointer}
+.hlist .hrow{border-bottom:1px dotted var(--dot);min-height:50px}.hlist .hrow.tc{background:#F6FAF7}
+.hn{flex:1;min-width:0;display:flex;flex-direction:column}.hn b{font-weight:600}.hn small{font:10.5px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--mut)}
+.hrow.tc .hn small{color:var(--yel);font-weight:700}
+.hx{font:12px var(--mono);color:var(--mut)}
+.hpie{position:sticky;bottom:0;background:#fff;padding:10px 0 4px;border-top:1px solid #E3E8E4;margin-top:4px}
+.hpie .btn[disabled]{background:#C9D1CB;border-color:#C9D1CB;color:#fff;cursor:default}
+label.tgl{align-items:flex-start;border-top:1px dotted var(--dot);padding-top:10px}label.tgl span{display:flex;flex-direction:column;gap:2px;flex:1}label.tgl small{color:var(--mut);font-weight:500;font-size:13px;line-height:1.35}
+
+.hlist .xb{border:0;background:transparent;color:#8E9791;width:40px;height:40px;font-size:16px}
+.hlist .xb:hover{color:var(--red)}
+.sheet .seg[data-seg=hord] button{font-size:13px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -897,7 +924,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v29',APP_DATE='17/12/2026';
+const APP_VERSION='v30',APP_DATE='18/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1092,7 +1119,7 @@ function render(){if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$(
  $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
  const snap=snapCampos();
- $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vGrupos():r.v==='ayuda'?vAyuda():r.v==='recetas'?vRecetas():vCestas();restCampos(snap);
+ $('view').innerHTML=r.v==='cesta'?vCesta(r.id):r.v==='actividad'?vActividad():r.v==='familia'?vGrupos():r.v==='ayuda'?vAyuda():r.v==='recetas'?vRecetas():vCestas();restCampos(snap);try{planToca()}catch(e){}
  if(RC.comp&&cfg&&!cfg.demo&&r.v==='recetas'){const u=RC.comp;RC.comp='';setTimeout(()=>leerReceta(u),60)}
  $('installBtn').hidden=isStandalone()}
 
@@ -1162,10 +1189,10 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
   <button role="menuitem" class="red" data-act="borrarCesta" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Eliminar cesta</button>
  </div></div></div>${avChips(id)}
  ${cerrada?`<div class="zone" style="margin-top:16px"><p style="margin:0">Cerrada por ${esc(who(c.cerradaPor).nombre)} el ${esc(when(c.cerradaEn))}. Puedes reabrirla o hacer una copia para repetirla.</p><div class="row" style="margin-top:10px"><button class="btn" data-act="reabrir" data-id="${esc(id)}">Reabrir</button></div></div>`:V?viajeForm(c):`
- ${prev.length||Object.keys(M.ocultos).length||catalogo().length?(()=>{const ch=`<div class="chips">${prev.map(x=>`<button class="chip" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b>${esc(x.nombre)}</button>`).join('')}<button class="chip" data-act="historial" data-id="${esc(id)}">${prev.length?'Ver todos ('+prevAll.length+')…':'Gestionar productos de otras veces…'}</button></div>`;
-  return c.tipo==='puntual'?`<details><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div><p class="note" style="margin:0 0 4px;font-size:12px">Comprados otras veces: toca para añadir</p>${ch.replace('class="chips"','class="chips one"')}</div>`})():''}`}
+`}
  ${V&&!pen.length?`<div class="papel">${viajeList(c,hec)}</div>`:`<div class="papel"><section class="sec"><header><h2>Por comprar <span class="n">${pen.length}</span></h2>${hasEnc?seg('filtro',[['todos','Todo'],['mios','Lo mío']],filtro).replace('class="seg"','class="seg" style="min-height:36px;width:170px"'):''}</header>
- <div class="list">${pen.map(i=>itemRow(i,c)).join('')||(cerrada||V?`<div class="empty">${filtro==='mios'?'No tienes nada encargado.':'Nada pendiente.'}</div>`:'')}${cerrada||V?'':`<form class="kadd" id="addF" data-id="${esc(id)}"><span class="kplus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><input id="addN" placeholder="Añadir producto" autocomplete="off" enterkeyhint="enter" aria-label="Añadir producto">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}<button class="kok" aria-label="Añadir"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></form><div class="ksug" id="addS" data-id="${esc(id)}" aria-live="polite"></div>`}</div>${!cerrada&&!V&&!pen.length&&filtro!=='mios'?'<p class="note khint">Escribe y pulsa Intro para ir añadiendo. Varios a la vez separados por comas; la cantidad, si quieres, en el texto («2 kg naranjas», «leche x3»).</p>':''}</section>
+ <div class="list">${pen.map(i=>itemRow(i,c)).join('')||(cerrada||V?`<div class="empty">${filtro==='mios'?'No tienes nada encargado.':'Nada pendiente.'}</div>`:'')}${cerrada||V?'':`<form class="kadd" id="addF" data-id="${esc(id)}"><span class="kplus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><input id="addN" placeholder="Añadir producto" autocomplete="off" enterkeyhint="enter" aria-label="Añadir producto">${c.gastos&&!c.privada?`<input id="addP" inputmode="decimal" placeholder="€" aria-label="Precio (opcional)" autocomplete="off">`:''}<button class="kok" aria-label="Añadir"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></form><div class="ksug" id="addS" data-id="${esc(id)}" aria-live="polite"></div>${tocaHtml(c)}${prevAll.length||Object.keys(M.ocultos).length?(()=>{const tk=new Set(tocaDe(c).map(x=>x.k)),prev2=prev.filter(x=>!tk.has(norm(x.nombre)));const ch=`<div class="chips dos"><button class="chip todos" data-act="historial" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>${prevAll.length?'Ver todos ('+prevAll.length+')':'Gestionar productos de otras veces'}</button>${prev2.map(x=>`<button class="chip" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"><b>+</b> ${esc(x.nombre)}</button>`).join('')}</div>`;
+  return c.tipo==='puntual'?`<details class="prevb"><summary>Recuperar productos de otras cestas <span class="n">&nbsp;${prevAll.length}</span></summary>${ch}</details>`:`<div class="prevb"><h3 class="rch">Comprados otras veces</h3>${ch}</div>`})():''}`}</div>${!cerrada&&!V&&!pen.length&&filtro!=='mios'?'<p class="note khint">Escribe y pulsa Intro para ir añadiendo. Varios a la vez separados por comas; la cantidad, si quieres, en el texto («2 kg naranjas», «leche x3»).</p>':''}</section>
  ${hec.length?`<details class="sec carro" data-id="${esc(id)}"${doneOpen[id]===false?'':' open'}><summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><h2>En el carro <span class="n">${hec.length}${total?' · '+esc(money(total)):''}</span></h2></summary>${!cerrada&&(c.tipo!=='puntual'||!pen.length)?`<div class="row" style="justify-content:flex-end;margin:-4px 0 6px">${c.tipo!=='puntual'?`<button class="btn sm" data-act="limpiar" data-id="${esc(id)}">Quitar lo comprado</button>`:`<button class="btn sm pri" data-act="cerrar" data-id="${esc(id)}">Cerrar cesta</button>`}</div>`:''}
  <div class="list">${hec.map(i=>itemRow(i,c)).join('')}</div></details>`:''}</div>`}
  ${c.gastos&&!c.privada?vGastos(c):''}
@@ -1225,7 +1252,8 @@ function vGrupos(){const me=who(cfg.yo.id);
  <div class="f" style="flex:1 1 200px"><span style="font-size:13px;font-weight:600;color:var(--mut)">Tu color</span><div class="row" style="gap:6px">${COLS.map(c=>`<button class="av" data-act="color" data-c="${c}" style="background:${c};width:36px;height:36px;border:0;cursor:pointer;${me.color===c?'box-shadow:0 0 0 3px var(--pan),0 0 0 5px var(--yel)':''}" aria-label="Color ${c}"></button>`).join('')}</div></div></div></div>
  <div class="card stack"><h2>Sincronización</h2><p class="note">${cfg.sync?`Conectada${cfg.sync.url===CLOUD_DEF.url?' al servidor de ShopList360':''}. Última sincronización: ${lastSync?esc(when(lastSync)):'nunca'}.${syncErr?' Último error: '+esc(syncErr):''} Sin cobertura, los cambios se guardan aquí y se envían solos al volver la conexión.`:'Se configura una sola vez con los datos de tu proyecto de Supabase (mira el README). Los demás entran con el enlace de invitación.'}</p>
  <details${cfg.sync?'':' open'}><summary>${cfg.sync?'Avanzado: usar otro servidor':'Conectar'}</summary><div class="stack" style="margin-top:8px"><label class="f">URL del proyecto<input id="sUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.sync?.url||'')}" inputmode="url"></label><label class="f">Clave pública (publishable, empieza por sb_publishable_)<input id="sKey" value="${esc(cfg.sync?.key||'')}" autocomplete="off"></label><div class="row"><button class="btn pri" data-act="saveSync">Guardar y probar</button>${cfg.sync&&cfg.sync.url!==CLOUD_DEF.url?'<button class="btn" data-act="syncDef">Volver al servidor de ShopList360</button>':''}${cfg.sync?'<button class="btn" data-act="syncNow">Sincronizar ahora</button>':''}</div></div></details></div>
- <div class="card stack"><h2>Avisos en el móvil</h2><p class="note">${!('Notification' in window)?(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio para poder recibir avisos.':'Este navegador no permite avisos.'):Notification.permission==='granted'?(pushActivo()?'Activados, <b>también con la app cerrada</b>: te avisará de los recordatorios y cuando alguien cambie una lista. La campana de arriba muestra todas las novedades.':'Activados mientras la app está abierta o en segundo plano.'+(pushOK()?' Con la app cerrada se activan al tener conexión.':isIOS()?' Con la app cerrada solo funcionan en iPhone con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).':'')):Notification.permission==='denied'?'Bloqueados. Puedes activarlos en los ajustes del navegador o del móvil.':'Recibe un aviso cuando alguien añada, tache o cambie algo, o te invite.'}</p>${'Notification' in window&&Notification.permission==='default'?'<button class="btn pri" data-act="notifOn">Activar avisos</button>':''}${'Notification' in window&&Notification.permission==='granted'&&pushOK()&&!pushActivo()?'<button class="btn" data-act="notifOn">Activar avisos con la app cerrada</button>':''}</div>
+ <div class="card stack"><h2>Avisos en el móvil</h2><p class="note">${!('Notification' in window)?(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio para poder recibir avisos.':'Este navegador no permite avisos.'):Notification.permission==='granted'?(pushActivo()?'Activados, <b>también con la app cerrada</b>: te avisará de los recordatorios y cuando alguien cambie una lista. La campana de arriba muestra todas las novedades.':'Activados mientras la app está abierta o en segundo plano.'+(pushOK()?' Con la app cerrada se activan al tener conexión.':isIOS()?' Con la app cerrada solo funcionan en iPhone con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).':'')):Notification.permission==='denied'?'Bloqueados. Puedes activarlos en los ajustes del navegador o del móvil.':'Recibe un aviso cuando alguien añada, tache o cambie algo, o te invite.'}</p>${'Notification' in window&&Notification.permission==='default'?'<button class="btn pri" data-act="notifOn">Activar avisos</button>':''}${'Notification' in window&&Notification.permission==='granted'&&pushOK()&&!pushActivo()?'<button class="btn" data-act="notifOn">Activar avisos con la app cerrada</button>':''}
+ <label class="ck tgl"><input type="checkbox" data-act="avisoToca"${cfg.avisoToca===false?'':' checked'}><span><b>Avisarme cuando toque hacer la compra</b><small>Un aviso a la semana como mucho («Ya toca hacer la compra»), cuando en tus cestas semanales falte algo que soléis comprar. Sin detallar productos.${pushActivo()?'':' Necesita los avisos con la app cerrada activados.'}</small></span></label></div>
  <div class="card stack"><h2>Compartir la app</h2><p class="note">Envía ShopList360 a quien quieras. Solo recibe la app, no tus cestas.</p><button class="btn" data-act="shareApp">Compartir la app</button></div>
  <div class="card stack"><h2>Copias de seguridad</h2><p class="note">Guarda todas tus cestas e historial en un archivo, o recupéralo en otro móvil.</p><div class="row"><button class="btn" data-act="export">Guardar copia</button><label class="btn">Recuperar copia<input type="file" id="impF" accept="application/json,.json" hidden></label></div></div>
  <div class="card stack"><h2>Instalar en el móvil</h2><p class="note">${isStandalone()?'Ya la estás usando instalada.':'Instálala para abrirla desde un icono y usarla sin cobertura.'}</p>${isStandalone()?'':'<button class="btn pri" data-act="install">Descarga App</button>'}</div>
@@ -1273,13 +1301,13 @@ function shEditCesta(id){const c=M.cestas[id];sheet(`${shHead('Datos de la cesta
  ${tipoOpts(c.tipo)}<label class="f">Nombre de la cesta<input id="ecN" value="${esc(c.nombre)}"></label><div id="viajeF" class="stack" style="gap:8px"><div class="opts" data-seg="sub"><button type="button" class="opt" data-v="compra" aria-pressed="${(c.sub)!=='viaje'}"><b>Compra</b><span>Productos para comprar y tachar: regalos, una fiesta…</span></button><button type="button" class="opt" data-v="viaje" aria-pressed="${(c.sub)==='viaje'}"><b>Gastos de viaje</b><span>Solo concepto e importe, en cualquier moneda, pasado a €.</span></button></div><label class="f" id="monF">Moneda habitual del viaje<select id="ecMon">${monOpts(c.moneda||'EUR')}</select></label></div>
  <div class="row" id="puntualF"><label class="f" style="flex:1 1 140px">Fecha<input id="ecF" type="date" value="${esc(c.fecha)}"></label><label class="f" style="flex:2 1 180px">Ocasión<input id="ecO" value="${esc(c.ocasion)}"></label></div>
  <button class="btn pri wide" data-act="saveCesta">Guardar</button>`);tipoUI()}
-function shHistorial(id){const inList=new Set(items(id).filter(i=>!i.hecho).map(i=>norm(i.nombre)));const all=catalogo();
- sheet(`${shHead('Productos de otras veces')}<input id="hQ" placeholder="Buscar…" autocomplete="off"><input type="hidden" id="hId" value="${esc(id)}">
- <p class="note" style="margin:0">Marca los que quieras añadir. Con la <b>✕</b> eliminas un producto de las sugerencias (queda anotado y se puede recuperar).</p>
- <div class="stack" id="hList" style="gap:0">${all.map(x=>`<div class="hrow" data-k="${esc(norm(x.nombre))}"><label class="ck" style="flex:1"><input type="checkbox" value="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"${inList.has(norm(x.nombre))?' disabled':''}><span style="flex:1">${esc(x.nombre)}${inList.has(norm(x.nombre))?' <span class="tag">ya en la lista</span>':''}</span><span class="note">${x.veces}×</span></label><button class="xb" data-act="ocultar" data-n="${esc(x.nombre)}" aria-label="Eliminar ${esc(x.nombre)} de las sugerencias">✕</button></div>`).join('')||'<p class="note">Todavía no hay productos de otras veces.</p>'}</div>
+function shHistorial(id){
+ sheet(`${shHead('Productos de otras veces')}<input id="hQ" type="search" placeholder="Buscar producto…" autocomplete="off" aria-label="Buscar producto"><input type="hidden" id="hId" value="${esc(id)}">
+ ${seg('hord',[['mas','Más comprados'],['toca','Toca ya'],['az','A-Z']],HORD)}
+ <div class="stack hlist" id="hList" style="gap:0">${histFilas(id)}</div>
+ <p class="note" style="margin:0">Con la <b>✕</b> quitas un producto de las sugerencias (se puede recuperar abajo).</p>
  ${Object.keys(M.ocultos).length?`<details><summary>Eliminados de las sugerencias <span class="n">&nbsp;${Object.keys(M.ocultos).length}</span></summary><div class="stack" style="gap:0">${Object.values(M.ocultos).sort((a,b)=>b.t-a.t).map(o=>`<div class="hrow"><span style="flex:1;padding:10px 0">${esc(o.nombre)} <span class="note">· ${esc(when(o.t))}</span></span><button class="btn sm" data-act="mostrar" data-n="${esc(o.nombre)}">Recuperar</button></div>`).join('')}</div></details>`:''}
- <button class="btn pri wide" data-act="addMany" style="position:sticky;bottom:0">Añadir seleccionados</button>`)}
-async function offlineReady(){try{if(!('caches' in window)||!navigator.serviceWorker?.controller)return false;const ks=await caches.keys();for(const k of ks){if(k.startsWith('shoplist360-')){const c=await caches.open(k);if(await c.match('index.html'))return true}}}catch(e){}return false}
+ <div class="hpie"><button class="btn pri wide" id="hAdd" data-act="addMany" disabled>Marca lo que quieras añadir</button></div>`)}
 function shInstall(){const ios=isIOS(),and=/android/i.test(navigator.userAgent),web=(/^https:/.test(location.protocol)||location.hostname==='localhost')&&!/claude\.ai|claudeusercontent/.test(location.hostname);
  sheet(`${shHead('Descarga App')}
  <p class="note">Hazlo una vez, con Wi-Fi. Después la abres desde el icono, como cualquier app, y funciona sin cobertura.</p>
@@ -1471,7 +1499,8 @@ const MANUAL=[
  ['Empezar','Al abrir la app por primera vez escribe tu nombre y el de tu primer grupo, o pulsa el enlace de invitación que te hayan enviado. La conexión al servidor ya viene puesta: no hay que configurar nada. Si quieres ver cómo funciona antes, pulsa «Ver un ejemplo antes».'],
  ['Instalar en el móvil','Pulsa el botón amarillo con la <b>flecha hacia abajo</b> de la cabecera. <b>Paso 1</b> comprueba que la app está guardada y que no falta ningún archivo. <b>Paso 2</b>: en Android (Chrome) pulsa «Instalar app» o menú ⋮ → «Instalar aplicación»; en iPhone (Safari) Compartir → «Añadir a pantalla de inicio». Ábrela siempre desde el icono de la bolsa amarilla.'],
  ['Crear una cesta','Pulsa <b>+ Nueva cesta</b>. Elige <b>Compra semanal</b> (la lista de siempre) o <b>Cesta especial</b> (con fecha y ocasión; se cierra al acabar). Ponle nombre y elige <b>quién la ve</b>. Puedes empezar con los productos de otra cesta.'],
- ['Añadir productos','Como en Google Keep: al final de <b>Por comprar</b> está la línea <b>+ Añadir producto</b>. Escribe y pulsa <b>Intro</b> (o ✓): se añade y puedes seguir escribiendo el siguiente. Puedes poner varios separados por comas («leche, pan, huevos») y la cantidad dentro del texto si quieres («2 kg naranjas», «leche x3»). La cantidad, la nota o quién lo compra se cambian después tocando el producto. Arriba salen los <b>comprados otras veces</b>: tócalos para añadirlos al momento.'],
+ ['Añadir productos','Como en Google Keep: al final de <b>Por comprar</b> está la línea <b>+ Añadir producto</b>. Escribe y pulsa <b>Intro</b> (o ✓): se añade y puedes seguir escribiendo el siguiente. Puedes poner varios separados por comas («leche, pan, huevos») y la cantidad dentro del texto si quieres («2 kg naranjas», «leche x3»). La cantidad, la nota o quién lo compra se cambian después tocando el producto. Justo debajo salen los <b>comprados otras veces</b>: tócalos para añadirlos al momento, o pulsa <b>Ver todos</b> para buscarlos y marcar varios a la vez (por más comprados, lo que toca ya o de la A a la Z).'],
+ ['Toca comprar','En las cestas de <b>compra semanal</b>, ShopList360 aprende cada cuánto compráis cada producto (a partir de 3 compras, las haga quien las haga). Cuando ya ha pasado ese tiempo y no está en la lista, sale en el recuadro verde <b>Toca comprar</b>, debajo de «Añadir producto»: pulsa <b>+</b> para añadirlo, <b>Añadir los N</b> para todos, o <b>Ahora no</b> para esconderlo hasta el siguiente ciclo. Con los avisos activados, el móvil te avisa como mucho <b>una vez a la semana</b> con un mensaje general («Ya toca hacer la compra»), sin decir qué productos. Se puede quitar en <b>Grupos → Avisos en el móvil</b>.'],
  ['Dictar la compra','Dentro de una cesta pulsa el <b>micrófono</b> de arriba (junto a ⋯) y ve diciendo lo que necesitas: «leche, dos docenas de huevos y un kilo de tomates». <b>Se va añadiendo mientras hablas</b>; abajo ves lo añadido y puedes quitar algo con su ✕. Pulsa <b>Terminar</b> al acabar (se para solo tras un rato en silencio). Necesita internet. Si tu móvil no permite dictar dentro de la app, toca el cuadro «Añadir producto…» y usa el micrófono del teclado.'],
  ['Tachar y saber quién lo compró','Toca el <b>círculo amarillo</b> de un producto al comprarlo. Se pone verde, pasa a «En el carro» y queda anotado quién y cuándo. Si te equivocas, pulsa «Deshacer» o vuelve a tocar el círculo. En la Compra semanal, «Quitar lo comprado» limpia la lista sin perder el historial.'],
  ['Editar o asignar un producto','Toca el nombre del producto para cambiar nombre, cantidad, nota, precio o <b>quién lo compra</b> (encargo). En las cestas con encargos, el filtro «Lo mío» muestra solo lo que te toca.'],
@@ -1601,7 +1630,9 @@ async function pushAlta(force){if(pushBusy||!cfg||!cfg.sync?.url||!pushOK()||Not
   await rpc('sl360_push_alta',{sub:j,uid:cfg.yo.id,grupos:gs});cfg.pushEp=j.endpoint;cfg.pushSig=sig;cfg.pushT=Date.now();cfg.pushKey=cfg.vapid;save();return true}
  catch(e){console.warn('push',e);return false}finally{pushBusy=false}}
 function pushProg(fn,body){if(!cfg.sync?.url)return;cfg.pushQ=cfg.pushQ||[];cfg.pushQ.push({k:uid(),fn,body});save();pushQ()}
-async function pushQ(){if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine||!cfg.pushEp)return;cfg.pushQ=cfg.pushQ.filter(x=>/^sl360_push_prog_ep(_del)?$/.test(x.fn));for(const it of [...cfg.pushQ]){try{await rpc(it.fn,{...it.body,ep:cfg.pushEp});cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){if(!navigator.onLine)break;cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}}}
+let pushQBusy=false;// la cola de avisos programados se envía de uno en uno, sin duplicados
+async function pushQ(){if(pushQBusy){pushQBusy=2;return}if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine||!cfg.pushEp)return;pushQBusy=true;try{await pushQ1()}finally{const otra=pushQBusy===2;pushQBusy=false;if(otra&&cfg?.pushQ?.length)setTimeout(pushQ,50)}}
+async function pushQ1(){cfg.pushQ=cfg.pushQ.filter(x=>/^sl360_push_prog_ep(_del)?$/.test(x.fn));for(const it of [...cfg.pushQ]){try{await rpc(it.fn,{...it.body,ep:cfg.pushEp});cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){if(!navigator.onLine)break;cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}}}
 const pushActivo=()=>!!(cfg?.pushSig&&pushOK()&&Notification.permission==='granted');
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const t=e.data?.t;if(t==='push'){try{sync()}catch(x){}}if(t==='resub'){cfg.pushSig='';pushAlta(true)}});
 setInterval(()=>{pushQ();pushAlta()},60000);setTimeout(()=>{pushQ();pushAlta()},3000);window.addEventListener('online',()=>setTimeout(()=>{pushQ();pushAlta()},1500));
@@ -1854,6 +1885,58 @@ function pintaSug(){const d=$('addS'),a=$('addN');if(!d||!a)return;const ls=suge
 // tocar una sugerencia no cierra el teclado
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.ksug button'))e.preventDefault()});
 
+/* ===== v30: frecuencia de compra en las cestas semanales («Toca comprar») y aviso semanal ===== */
+const UN_DIA=864e5;
+const esSemanal=c=>!!c&&c.tipo!=='puntual'&&!isViaje(c)&&!c.borrada;
+// cada cuánto se compra cada producto en una cesta semanal (lo compre quien lo compre)
+function frecuencias(cid){const c=M.cestas[cid];const out=new Map();if(!esSemanal(c))return out;const por=new Map();
+ for(const i of Object.values(M.items)){if(i.c!==cid||i.gasto||!i.en||!(i.hecho||i.arch))continue;const k=norm(i.nombre);if(!por.has(k))por.set(k,{nombre:i.nombre,ts:[]});const x=por.get(k);x.ts.push(i.en);if(i.en>=Math.max(...x.ts))x.nombre=i.nombre}
+ for(const[k,x]of por){const ts=x.ts.sort((a,b)=>a-b).filter((t,j,a)=>j===0||t-a[j-1]>1.5*UN_DIA);const n=ts.length,ult=ts[n-1];
+  if(n<3){out.set(k,{nombre:x.nombre,veces:n,ult,cada:0});continue}
+  const iv=ts.slice(1).map((t,j)=>(t-ts[j])/UN_DIA).slice(-6).sort((a,b)=>a-b);const m=iv.length%2?iv[(iv.length-1)/2]:(iv[iv.length/2-1]+iv[iv.length/2])/2;
+  out.set(k,{nombre:x.nombre,veces:n,ult,cada:Math.min(90,Math.max(2,m))})}
+ return out}
+const txtCada=d=>d<11.5?'cada ~'+Math.round(d)+' días':d<18?'cada ~2 semanas':d<25?'cada ~3 semanas':d<46?'cada ~mes':'cada ~'+Math.round(d/7)+' semanas';
+const txtHace=ms=>{const d=Math.round(ms/UN_DIA);return d<=0?'hoy':d===1?'ayer':d<15?'hace '+d+' días':'hace '+Math.round(d/7)+' semanas'};
+const snoozes=()=>{const o=store.get('tocaNo',{});return o&&typeof o==='object'?o:{}};
+// productos a los que ya les toca y no están en la lista
+function tocaDe(c,ahora=Date.now()){if(!esSemanal(c))return [];const f=frecuencias(c.id),pend=new Set(items(c.id).filter(i=>!i.hecho).map(i=>norm(i.nombre))),sn=snoozes(),r=[];
+ for(const[k,x]of f){if(!x.cada||pend.has(k)||M.ocultos[k])continue;const vence=x.ult+x.cada*UN_DIA-12*36e5;if(ahora<vence)continue;if((sn[c.id+'|'+k]||0)>ahora)continue;r.push({...x,k,retraso:(ahora-x.ult)/UN_DIA/x.cada})}
+ return r.sort((a,b)=>b.retraso-a.retraso).slice(0,8)}
+function tocaHtml(c){const t=tocaDe(c);if(!t.length)return '';const ahora=Date.now();
+ return `<div class="toca" role="region" aria-label="Toca comprar"><div class="tocah"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2.5h6"/></svg><span>Toca comprar · ${t.length}</span>${t.length>1?`<button class="lnk" data-act="tocaTodos" data-id="${esc(c.id)}">Añadir ${t.length===2?'los 2':'los '+t.length}</button>`:''}</div>
+ ${t.map(x=>`<div class="tocar"><div><b>${esc(x.nombre)}</b><span>${txtCada(x.cada)} · ${txtHace(ahora-x.ult)}</span></div><button class="btn sm ghost" data-act="tocaNo" data-id="${esc(c.id)}" data-k="${esc(x.k)}">Ahora no</button><button class="tocab" data-act="addPrev" data-n="${esc(x.nombre)}" data-q="" aria-label="Añadir ${esc(x.nombre)}">+</button></div>`).join('')}</div>`}
+// aviso semanal genérico con la app cerrada (lo programa cada móvil para sí mismo)
+const AV_HORA=10;
+function proximaHora(t){const d=new Date(t);d.setHours(AV_HORA,0,0,0);if(d.getTime()<t)d.setDate(d.getDate()+1);return d.getTime()}
+let planTocaT=0;
+function planToca(forzar){if(!cfg||cfg.demo||!cfg.sync?.url)return;const ahora=Date.now();if(!forzar&&ahora-planTocaT<5*60e3)return;planTocaT=ahora;
+ cfg.tocaId=cfg.tocaId||('t'+uid().replace(/[^A-Za-z0-9]/g,'').slice(0,12));const ids=[0,1,2,3].map(n=>cfg.tocaId+'-'+n);
+ const quitar=()=>{if(cfg.tocaPlan){ids.forEach(id=>pushProg('sl360_push_prog_ep_del',{id}));cfg.tocaPlan=null;save()}};
+ if(cfg.avisoToca===false||!cfg.pushEp)return quitar();
+ // el próximo momento en que a algo de una cesta semanal le tocará comprarse
+ let prox=Infinity,dest='';const sn=snoozes();
+ for(const c of Object.values(M.cestas)){if(!esSemanal(c)||c.estado==='cerrada'||!isMine(c))continue;const f=frecuencias(c.id),pend=new Set(items(c.id).filter(i=>!i.hecho).map(i=>norm(i.nombre)));
+  for(const[k,x]of f){if(!x.cada||pend.has(k)||M.ocultos[k])continue;const v=Math.max(x.ult+x.cada*UN_DIA-12*36e5,sn[c.id+'|'+k]||0);if(v<prox){prox=v;dest=c.id}}}
+ if(!isFinite(prox))return quitar();
+ // como mucho un aviso por semana
+ const p=cfg.tocaPlan;if(p&&p.t0<ahora){const enviados=p.ts.filter(t=>t<ahora);cfg.tocaUlt=Math.max(cfg.tocaUlt||0,...enviados)}
+ let base=Math.max(prox,ahora+10*60e3);if(cfg.tocaUlt&&base<cfg.tocaUlt+7*UN_DIA-36e5)base=cfg.tocaUlt+7*UN_DIA-36e5;
+ const t0=proximaHora(base),ts=[0,7,14,21].map(n=>t0+n*UN_DIA);
+ if(p&&p.t0===t0&&p.dest===dest)return;
+ const cuerpo='🛒 Ya toca hacer la compra: hay cosas que soléis comprar y aún no están en la lista.';
+ ts.forEach((t,n)=>pushProg('sl360_push_prog_ep',{id:ids[n],t,cuerpo,url:'#cesta-'+dest}));
+ cfg.tocaPlan={t0,ts,dest};save()}
+// «Ver todos»: lista para elegir
+let HORD='mas';
+function histFilas(id){const c=M.cestas[id],inList=new Set(items(id).filter(i=>!i.hecho).map(i=>norm(i.nombre))),f=frecuencias(id),ahora=Date.now(),toca=new Set(c?tocaDe(c).map(x=>x.k):[]);
+ let all=catalogo().map(x=>{const k=norm(x.nombre),fr=f.get(k);return{...x,k,fr,toca:toca.has(k),ya:inList.has(k)}});
+ if(HORD==='az')all.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+ else if(HORD==='toca')all.sort((a,b)=>(a.ya-b.ya)||(b.toca-a.toca)||((b.fr&&b.fr.cada?(ahora-b.fr.ult)/UN_DIA/b.fr.cada:0)-(a.fr&&a.fr.cada?(ahora-a.fr.ult)/UN_DIA/a.fr.cada:0))||b.veces-a.veces);
+ return all.map(x=>{const info=x.ya?'ya en la lista':x.toca?'toca ya · '+txtCada(x.fr.cada):x.fr&&x.fr.cada?txtCada(x.fr.cada)+' · '+txtHace(ahora-x.fr.ult):x.fr?'aún aprendiendo ('+x.fr.veces+(x.fr.veces===1?' compra':' compras')+')':'';
+  return `<div class="hrow${x.toca?' tc':''}" data-k="${esc(x.k)}"><label class="ck" style="flex:1"><input type="checkbox" value="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"${x.ya?' disabled':''}><span class="hn"><b>${esc(x.nombre)}</b>${info?`<small>${esc(info)}</small>`:''}</span><span class="hx">${x.veces}×</span></label><button class="xb" data-act="ocultar" data-n="${esc(x.nombre)}" aria-label="Eliminar ${esc(x.nombre)} de las sugerencias">✕</button></div>`}).join('')||'<p class="note">Todavía no hay productos de otras veces.</p>'}
+function cuentaHist(){const n=$('hList')?$('hList').querySelectorAll('input:checked:not(:disabled)').length:0,b=$('hAdd');if(b){b.textContent=n?'Añadir '+n+(n>1?' productos':' producto'):'Marca lo que quieras añadir';b.disabled=!n}}
+
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
  const d=new J({unit:'mm',format:'a4'}),W=210,NV=[46,107,85],YE=[255,204,0],GR=[95,105,99],OK=[46,107,85];let y=0,page=1;
@@ -1992,6 +2075,9 @@ const A={
  gastosOff(b){commit(()=>emit('cesta.editar',b.dataset.id,null,{gastos:false}));toast('Gastos y reparto desactivados. Los precios se conservan.',()=>commit(()=>emit('cesta.editar',b.dataset.id,null,{gastos:true})))},
  addPrev(b){const cid=route().id;commit(()=>addItem(cid,b.dataset.n,b.dataset.q))},
  historial(b){shHistorial(b.dataset.id)},
+ tocaTodos(b){const c=M.cestas[b.dataset.id];if(!c)return;const t=tocaDe(c);let n=0;commit(()=>t.forEach(x=>{if(addItem(c.id,x.nombre,''))n++}));toast(n+' añadidos');planToca(true)},
+ tocaNo(b){const c=M.cestas[b.dataset.id],k=b.dataset.k;if(!c)return;const x=frecuencias(c.id).get(k);const o=snoozes();const ahora=Date.now();for(const kk in o)if(o[kk]<ahora)delete o[kk];o[c.id+'|'+k]=ahora+Math.max(3,(x&&x.cada)||7)*UN_DIA;store.set('tocaNo',o);render();planToca(true)},
+ avisoToca(){cfg.avisoToca=cfg.avisoToca===false;save();planToca(true);render();toast(cfg.avisoToca===false?'Ya no te avisaremos de la compra':'Te avisaremos cuando toque hacer la compra')},
  addMany(){const cid=$('hId').value,ch=[...$('hList').querySelectorAll('input:checked:not(:disabled)')];if(!ch.length){toast('Marca algún producto');return}
   commit(()=>ch.forEach(x=>addItem(cid,x.value,x.dataset.q)));closeSheet();toast(ch.length+' añadidos')},
  fxNow(){fxPend(true)},
@@ -2128,7 +2214,7 @@ const A={
  wipe(){sheet(`${shHead('Borrar datos de este móvil')}<p>Se borra todo lo guardado en este móvil, también tus cestas privadas. No se puede deshacer.</p><button class="btn red wide" data-act="doWipe">Sí, borrar</button>`)},
  doWipe(){['cfg','ev','pend','last'].forEach(store.del);cfg=null;EV=[];pend=[];closeSheet();location.hash='';render()},
 };
-document.addEventListener('click',e=>{const s=e.target.closest('[data-seg] button');if(s){s.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===s));const k=s.parentElement.dataset.seg;if(k==='tipo'||k==='sub')tipoUI();if(k==='vis')visUI();if(k==='filtro'){filtro=s.dataset.v;render()}if(k==='base'){const id=route().id;if(id)commit(()=>emit('cesta.editar',id,null,{base:s.dataset.v}))}return}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-seg] button');if(s){s.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===s));const k=s.parentElement.dataset.seg;if(k==='tipo'||k==='sub')tipoUI();if(k==='vis')visUI();if(k==='filtro'){filtro=s.dataset.v;render()}if(k==='hord'){HORD=s.dataset.v;const l=$('hList'),id=$('hId')?.value;if(l&&id){const sel=new Set([...l.querySelectorAll('input:checked')].map(x=>x.value));l.innerHTML=histFilas(id);l.querySelectorAll('input[type=checkbox]').forEach(x=>{if(sel.has(x.value)&&!x.disabled)x.checked=true});const q=norm($('hQ').value);l.querySelectorAll('[data-k]').forEach(r=>r.hidden=q&&!r.dataset.k.includes(q));cuentaHist()}}if(k==='base'){const id=route().id;if(id)commit(()=>emit('cesta.editar',id,null,{base:s.dataset.v}))}return}
  const b=e.target.closest('[data-act],[data-open]');if(!b)return;const k=b.dataset.act||'open';if(A[k]){e.preventDefault();A[k](b)}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='gastoF')return;e.preventDefault();const cid=e.target.dataset.id,n=$('gN').value.trim(),imp=precioOk($('gI').value),mon=$('gM').value,fe=$('gD').value||hoy(),por=$('gP').value;
  if(!n){toast('Escribe el concepto');$('gN').focus();return}if(imp===null||imp===''){toast('Importe: escribe solo el número, por ejemplo 12,50');$('gI').focus();return}
@@ -2145,6 +2231,7 @@ document.addEventListener('input',e=>{if(e.target.id==='addN'){pintaSug();return
  if(e.target.id==='hQ'){const q=norm(e.target.value);$('hList').querySelectorAll('[data-k]').forEach(l=>l.hidden=q&&!l.dataset.k.includes(q))}
  });
 document.addEventListener('change',e=>{const id=e.target.id;
+ if(e.target.closest&&e.target.closest('#hList')){cuentaHist();return}
  if(id==='rcP'){recPersonas(+e.target.value||4);return}
  if(id==='rcD'){const nw=$('rcNew');if(nw)nw.hidden=!!e.target.value;const r=RC.res;if(r){const ya=new Set(e.target.value?items(e.target.value).filter(i=>!i.hecho).map(i=>norm(i.nombre)):[]);document.querySelectorAll('#rcL .vzrow').forEach((row,k)=>{const x=r.items[k],t=row.querySelector('.tag,span:last-child');if(!x)return;const y=ya.has(norm(row.querySelector('.vzn').value));row.querySelector('input[type=checkbox]').checked=!(x.basico||y);if(t)t.outerHTML=y?'<span class="tag">ya está</span>':x.basico?'<span class="tag">en casa</span>':'<span></span>'})}return}
  if(id==='fWho'){fWho=e.target.value;render()}else if(id==='fCesta'){fCesta=e.target.value;render()}
