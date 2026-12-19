@@ -9,11 +9,22 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v30 (18/12/2026).** Aparece en el pie de la app.
+**Versión actual: v32 (19/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v32 · 19/12/2026 · Arreglo de sincronización
+- **Arreglado «Error al sincronizar»**: en algún móvil el registro local tenía cambios repetidos (el mismo cambio dos veces, por ejemplo al recuperar una copia de seguridad). Al enviar, una tanda de 200 cambios llevaba más de 200 filas y el servidor la rechazaba entera («demasiadas filas, máx. 200 por envío»); la app reintentaba lo mismo cada 15 s y se quedaba atascada.
+  - Al abrir la app se quitan los cambios repetidos del registro local.
+  - «Recuperar copia» ya no mete dos veces el mismo cambio.
+  - Los envíos van en tandas de 150 como máximo y sin repetidos.
+- No hay que hacer nada: al abrir la v32 con conexión, el móvil afectado envía lo pendiente solo y vuelve a «Al día».
+
+### v31 · 18/12/2026
+- **Nuevo mensaje al compartir la app** (botón de compartir de la cabecera o Grupos → Compartir la app). Explica para qué sirve: listas compartidas al momento, cestas para todo (cada una la ve solo quien elijas), gastos repartidos, añadir escribiendo o por voz, de una receta a la lista, avisos y sin cobertura. Añade «Gratis, sin anuncios y sin registrarse» y cómo instalarla (Chrome en Android, Safari en iPhone, botón «Descarga App»).
+- Con formato de WhatsApp (negritas y ✅). En el ordenador se ve el mensaje antes de enviarlo, y «Copiar mensaje» copia el texto entero con el enlace.
 
 ### v30 · 18/12/2026 · Sugerencias y «Toca comprar»
 - **«Comprados otras veces» baja a justo debajo de «Añadir producto»**, en dos líneas como mucho (sin deslizar a la derecha). El botón **Ver todos** va el primero y destacado.
@@ -532,7 +543,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v31`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v33`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

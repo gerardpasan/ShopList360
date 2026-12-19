@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-kQBSR1g1v9//lGBwhBy7FQ5s0FpjmgLa4ZXFsgUw+fM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-7Jd660g+lPTgebbqxFxAYM7NVwEuKSCnP3MBllhI4nQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -490,6 +490,7 @@ label.tgl{align-items:flex-start;border-top:1px dotted var(--dot);padding-top:10
 .hlist .xb{border:0;background:transparent;color:#8E9791;width:40px;height:40px;font-size:16px}
 .hlist .xb:hover{color:var(--red)}
 .sheet .seg[data-seg=hord] button{font-size:13px;padding:0 4px}
+.msgprev{white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:var(--tint);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -924,7 +925,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v30',APP_DATE='18/12/2026';
+const APP_VERSION='v32',APP_DATE='19/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -948,6 +949,8 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1
    so a phone only ever downloads the groups it belongs to. */
 let cfg=store.get('cfg',null);
 let EV=store.get('ev',[]);
+// v32: quita cambios repetidos (mismo id) que pudieran haberse colado, p. ej. al recuperar una copia
+{const vis=new Set(),antes=Array.isArray(EV)?EV.length:0;EV=(Array.isArray(EV)?EV:[]).filter(e=>e&&e.id&&!vis.has(e.id)&&vis.add(e.id));if(EV.length!==antes){try{store.set('ev',EV)}catch(e){}}}
 let pend=store.get('pend',[]);
 /* Servidor de ShopList360 incluido en la app (clave pública: puede ir en el código) */
 const CLOUD_DEF={url:'https://tvfcohlmputcscmqyllw.supabase.co',key:'sb_publishable_QvPHDQ6dEvkTzUUj3Rru7Q_FiFBjKiL'};
@@ -1057,11 +1060,12 @@ async function rpc(fn,body){const r=await fetch(cfg.sync.url.replace(/\/+$/,'')+
  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error((r.status===404?'Falta instalar supabase.sql':'Error '+r.status)+(m?': '+m:''))}return r.json()}
 async function sync(){if(soloApp())return;
  if(!cfg||cfg.demo||!cfg.sync||syncing)return;if(!navigator.onLine){status();return}
- syncing=true;status();let changed=false;const fresh=[];
+ syncing=true;status();let changed=false;const fresh=[];pend=[...new Set(pend)];
  try{
   while(pend.length){const chunk=new Set(pend.slice(0,200));const by={};
-   EV.forEach(e=>{if(chunk.has(e.id)&&e.g!=='priv'&&inG(e.g))(by[e.g]=by[e.g]||[]).push({id:e.id,datos:e})});
-   for(const g in by)await rpc('sl360_push',{g,filas:by[g]});
+   const vistos=new Set();
+   EV.forEach(e=>{if(chunk.has(e.id)&&!vistos.has(e.id)&&e.g!=='priv'&&inG(e.g)){vistos.add(e.id);(by[e.g]=by[e.g]||[]).push({id:e.id,datos:e})}});
+   for(const g in by)for(let i=0;i<by[g].length;i+=150)await rpc('sl360_push',{g,filas:by[g].slice(i,i+150)});
    pend=pend.filter(id=>!chunk.has(id));save()}
   const have=new Set(EV.map(e=>e.id));
   for(const gr of cfg.grupos){const first=!gr.cur;
@@ -1937,6 +1941,20 @@ function histFilas(id){const c=M.cestas[id],inList=new Set(items(id).filter(i=>!
   return `<div class="hrow${x.toca?' tc':''}" data-k="${esc(x.k)}"><label class="ck" style="flex:1"><input type="checkbox" value="${esc(x.nombre)}" data-q="${esc(x.cant||'')}"${x.ya?' disabled':''}><span class="hn"><b>${esc(x.nombre)}</b>${info?`<small>${esc(info)}</small>`:''}</span><span class="hx">${x.veces}×</span></label><button class="xb" data-act="ocultar" data-n="${esc(x.nombre)}" aria-label="Eliminar ${esc(x.nombre)} de las sugerencias">✕</button></div>`}).join('')||'<p class="note">Todavía no hay productos de otras veces.</p>'}
 function cuentaHist(){const n=$('hList')?$('hList').querySelectorAll('input:checked:not(:disabled)').length:0,b=$('hAdd');if(b){b.textContent=n?'Añadir '+n+(n>1?' productos':' producto'):'Marca lo que quieras añadir';b.disabled=!n}}
 
+/* v31: mensaje para recomendar la app */
+const MSG_APP=`🛒 Te recomiendo *ShopList360*, una app para hacer la compra en familia, en pareja o con amigos.
+
+✅ *Listas compartidas*: todos veis lo mismo al momento y se tacha lo que se va comprando.
+✅ *Cestas para todo*: la compra de la semana, regalos, una cena o un viaje. Cada una la ve solo quien tú elijas.
+✅ *Gastos repartidos*: quién pagó qué y cuánto le toca a cada uno, también en otras monedas.
+✅ *Fácil y rápido*: añade escribiendo o por voz, y te recuerda lo que soléis comprar.
+✅ *De una receta a la lista*: elige una receta de Internet y te prepara los ingredientes.
+✅ *Avisos en el móvil* y funciona sin cobertura.
+
+Gratis, sin anuncios y sin registrarse.
+
+📲 Para instalarla: abre el enlace en el móvil (Chrome en Android o Safari en iPhone) y pulsa «Descarga App», el botón de la flecha de arriba.`;
+
 function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){toast('No se ha podido preparar el PDF en este navegador. Prueba a recargar la app.');return null}
  const c=M.cestas[id],its=items(id),pen=its.filter(i=>!i.hecho).sort((a,b)=>a.addEn-b.addEn),hec=its.filter(i=>i.hecho).sort((a,b)=>a.en-b.en);
  const d=new J({unit:'mm',format:'a4'}),W=210,NV=[46,107,85],YE=[255,204,0],GR=[95,105,99],OK=[46,107,85];let y=0,page=1;
@@ -2143,10 +2161,10 @@ const A={
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:f.name}).then(()=>closeSheet()).catch(e=>{if(e&&e.name!=='AbortError')dlFile(f)})}
   else{dlFile(f);toast('PDF descargado: adjúntalo en WhatsApp con el clip')}},
  dlPdf(b){const f=pdfFile(b.dataset.id);if(f){dlFile(f);toast('PDF descargado')}},
- shareApp(){const url=location.origin+location.pathname,txt='ShopList360: la lista de la compra compartida. Funciona sin cobertura y se instala en el móvil.';
+ shareApp(){const url=location.origin+location.pathname,txt=MSG_APP;
   if(navigator.share){navigator.share({title:'ShopList360',text:txt,url}).catch(()=>{});return}
-  sheet(`${shHead('Compartir la app')}<p class="note">Envía la app a quien quieras. Solo recibe la app, sin acceso a tus cestas. Para que entre en un grupo usa «Invitar» en Grupos.</p><a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}">Enviar por WhatsApp</a><pre class="code">${esc(url)}</pre><button class="btn wide" data-act="copyApp">Copiar enlace</button>`);A._app=url},
- async copyApp(){try{await navigator.clipboard.writeText(A._app);toast('Enlace copiado')}catch(e){toast('Selecciona el enlace y cópialo')}},
+  sheet(`${shHead('Compartir la app')}<p class="note">Envía la app a quien quieras. Solo recibe la app, sin acceso a tus cestas. Para que entre en un grupo usa «Invitar» en Grupos.</p><div class="msgprev">${esc(txt+'\n'+url).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}</div><a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+'\n'+url)}">Enviar por WhatsApp</a><button class="btn wide" data-act="copyApp">Copiar mensaje</button>`);A._app=txt+'\n'+url},
+ async copyApp(){try{await navigator.clipboard.writeText(A._app);toast('Mensaje copiado')}catch(e){toast('Selecciona el enlace y cópialo')}},
  bell(){shBell()},
  async notifOn(){if(!('Notification' in window)){toast(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio':'Este navegador no permite avisos');return}
   const r=await Notification.requestPermission();let srv=false;if(r==='granted')srv=await pushAlta(true);toast(r==='granted'?(srv?'Avisos activados, también con la app cerrada':'Avisos activados en este móvil'):'No se han activado los avisos');render();if($('scrim').classList.contains('on'))shBell()},
@@ -2239,7 +2257,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
  else if(id==='impF'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(o.app!=='shoplist360'||!Array.isArray(o.ev))throw 0;const have=new Set(EV.map(x=>x.id));let n=0;
   const gs=o.cfg?.grupos||(o.cfg?.grupo?[{id:o.cfg.grupo.id,nombre:o.cfg.grupo.nombre}]:[]);
   gs.forEach(g=>{if(!inG(g.id))cfg.grupos.push({id:g.id,nombre:g.nombre,cur:0})});
-  o.ev.forEach(x=>{if(!x.g)x.g=x.priv?'priv':gs[0]?.id;if(!have.has(x.id)){EV.push(x);if(x.g!=='priv'&&cfg.sync)pend.push(x.id);n++}});if(!cfg.sync&&o.cfg?.sync)cfg.sync=o.cfg.sync;save();build();render();syncSoon();toast(n+' movimientos recuperados')}).catch(()=>toast('Ese archivo no es una copia de ShopList360'))}});
+  o.ev.forEach(x=>{if(!x||typeof x!=='object'||!x.id)return;if(!x.g)x.g=x.priv?'priv':gs[0]?.id;if(!have.has(x.id)){have.add(x.id);EV.push(x);if(x.g!=='priv'&&cfg.sync)pend.push(x.id);n++}});if(!cfg.sync&&o.cfg?.sync)cfg.sync=o.cfg.sync;save();build();render();syncSoon();toast(n+' movimientos recuperados')}).catch(()=>toast('Ese archivo no es una copia de ShopList360'))}});
 
 /* ---------- start ---------- */
 function goPending(){const c=A._goC;A._goC=null;if(c)setTimeout(()=>{build();if(M.cestas[c])location.hash='cesta-'+c;else{A._goC=c;sync().then(()=>{build();if(M.cestas[c]){A._goC=null;location.hash='cesta-'+c}})}},50)}
