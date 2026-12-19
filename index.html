@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-CUVlPZcDcKT4HQ2k0YZc0AePKUjGG+sWVWttc61J7QY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-kQBSR1g1v9//lGBwhBy7FQ5s0FpjmgLa4ZXFsgUw+fM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -1258,7 +1258,7 @@ function vGrupos(){const me=who(cfg.yo.id);
  <div class="card stack"><h2>Copias de seguridad</h2><p class="note">Guarda todas tus cestas e historial en un archivo, o recupéralo en otro móvil.</p><div class="row"><button class="btn" data-act="export">Guardar copia</button><label class="btn">Recuperar copia<input type="file" id="impF" accept="application/json,.json" hidden></label></div></div>
  <div class="card stack"><h2>Instalar en el móvil</h2><p class="note">${isStandalone()?'Ya la estás usando instalada.':'Instálala para abrirla desde un icono y usarla sin cobertura.'}</p>${isStandalone()?'':'<button class="btn pri" data-act="install">Descarga App</button>'}</div>
  <details class="zone"><summary>Borrar datos de este móvil</summary><p class="note">Quita todas las cestas e historial de este móvil. Lo compartido sigue en la nube para los demás; tus cestas privadas se pierden.</p><button class="btn red" data-act="wipe" style="margin-top:8px">Borrar datos de este móvil</button></details>
- <p class="note" style="padding:12px 0">ShopList360 ${APP_VERSION} · ${APP_DATE} · by GpM1978 · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a></p></div>`}
+ <p class="note" style="padding:12px 0">ShopList360 ${APP_VERSION} · ${APP_DATE} · by GpM1978 · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a> · <a href="https://appsis360.com/apps/shoplist360/manual/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Manual</a></p></div>`}
 
 /* ---------- sheets ---------- */
 const tipoOpts=t=>`<div class="opts" data-seg="tipo"><button type="button" class="opt" data-v="abierta" aria-pressed="${t!=='puntual'}"><b>Compra semanal</b><span>La lista de siempre: se añade y se tacha sin cerrarla nunca.</span></button><button type="button" class="opt" data-v="puntual" aria-pressed="${t==='puntual'}"><b>Cesta especial</b><span>Para algo concreto: regalos, una fiesta, un viaje. Se cierra al acabar.</span></button></div>`;
@@ -1529,7 +1529,7 @@ function vAyuda(){const q=norm(qAyuda);const strip=h=>h.replace(/<[^>]+>/g,' ');
  <button class="btn pri wide" data-act="tourGo" data-i="0">Ver el recorrido inicial</button>
  <input id="qAyuda" placeholder="Buscar en el manual: invitar, PDF, reparto…" value="${esc(qAyuda)}" autocomplete="off">
  <div class="manual">${list.map(([t,x])=>`<details${q?' open':''}><summary>${esc(t)}</summary><p>${x}</p></details>`).join('')||'<p class="note">No hay nada con esa palabra.</p>'}</div>
- <p class="note">ShopList360 ${APP_VERSION} · ${APP_DATE} · by GpM1978 · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a></p></div>`}
+ <p class="note">ShopList360 ${APP_VERSION} · ${APP_DATE} · by GpM1978 · <a href="https://appsis360.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">appsis360.com</a> · <a href="https://appsis360.com/apps/shoplist360/manual/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Manual</a></p></div>`}
 
 /* ---------- PDF ---------- */
 /* ===== v17: gastos de viaje, monedas y cambio a € ===== */
