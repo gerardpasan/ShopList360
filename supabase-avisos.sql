@@ -299,3 +299,118 @@ revoke execute on function public.sl360_push_grupo(text) from public, anon, auth
 --            cuerpo '<nombre> se ha unido a «<grupo>» [desde la cesta «<cesta>»]', url '#cesta-<via>' o '#familia'
 --   end loop;
 -- (La definición completa instalada se puede ver en Supabase: Database → Functions → sl360_push_trabajo.)
+
+
+-- ============ v33 (19/12/2026): avisos personales («Avisar a alguien del grupo») ============
+-- Apartado 3b: el aviso de una cesta (cesta.invitar) llega solo a las personas avisadas, como «📣 Aviso de X».
+-- Y ya no cuenta como «cambio» general para el resto del grupo. Esta definición sustituye a las anteriores.
+CREATE OR REPLACE FUNCTION public.sl360_push_trabajo(token text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  ahora bigint := (extract(epoch from now())*1000)::bigint;
+  cur bigint; maxn bigint; out jsonb := '[]'::jsonb; r record;
+begin
+  if not sl360_push_ok(token) then raise exception 'no autorizado'; end if;
+
+  -- 1) Recordatorios de grupo vencidos
+  for r in
+    select e.grupo g, e.datos->'d'->>'id' aid,
+           case when e.datos->>'c' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->>'c' end c,
+           left(e.datos->'d'->>'txt',120) txt
+    from sl360_eventos e
+    where e.datos->>'k'='aviso.crear'
+      and e.datos->'d'->>'id' ~ '^[A-Za-z0-9_-]{1,64}$'
+      and e.datos->'d'->>'t' ~ '^[0-9]{10,15}$'
+      and (e.datos->'d'->>'t')::bigint <= ahora and (e.datos->'d'->>'t')::bigint > ahora - 6*3600*1000
+      and not exists (select 1 from sl360_push_enviados x where x.id = e.datos->'d'->>'id')
+      and not exists (select 1 from sl360_eventos b where b.grupo=e.grupo and b.datos->>'k'='aviso.borrar' and b.datos->'d'->>'id' = e.datos->'d'->>'id')
+  loop
+    insert into sl360_push_enviados(id) values (r.aid) on conflict do nothing;
+    out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+      'title','⏰ ShopList360','body', left(coalesce(r.txt,'Recordatorio') || coalesce(' · '||sl360_push_cesta(r.g,r.c),''),200),
+      'url',coalesce('#cesta-'||r.c,'#cestas'),'tag','sl360-av-'||r.aid,'tipo','aviso'))
+      from sl360_push_subs s where s.activo and r.g = any(s.grupos)),'[]'::jsonb);
+  end loop;
+
+  -- 2) Recordatorios «solo a mí» (por endpoint)
+  for r in select * from sl360_push_prog p where not p.borrado and p.enviado is null and p.endpoint is not null and p.t <= now() and p.t > now() - interval '6 hours' loop
+    update sl360_push_prog set enviado=now() where id=r.id;
+    out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+      'title','⏰ ShopList360','body', left(coalesce(r.cuerpo,'Recordatorio'),200),'url',coalesce(r.url,'#cestas'),'tag','sl360-av-'||r.id,'tipo','aviso'))
+      from sl360_push_subs s where s.activo and s.endpoint = r.endpoint),'[]'::jsonb);
+  end loop;
+
+  select (v->>'n')::bigint into cur from sl360_push_cfg where k='cursor';
+  select coalesce(max(n),cur) into maxn from sl360_eventos;
+  if maxn > cur then
+    -- 3) Alguien NUEVO se ha unido a un grupo (no cuenta volver a entrar desde otro móvil con «Soy …»)
+    for r in
+      select e.n, e.grupo g, left(coalesce(e.datos->>'an','Alguien'),40) an, e.datos->>'a' a,
+             case when e.datos->'d'->>'via' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->'d'->>'via' end via
+      from sl360_eventos e
+      where e.n > cur and e.n <= maxn and e.datos->>'k'='miembro.unir'
+        and not exists (
+          select 1 from sl360_eventos x
+          where x.grupo=e.grupo and x.n<e.n and x.datos->>'k'='miembro.unir' and x.datos->>'a'=e.datos->>'a'
+            and x.n > coalesce((select max(y.n) from sl360_eventos y where y.grupo=e.grupo and y.n<e.n
+                and ((y.datos->>'k'='miembro.salir' and y.datos->>'a'=e.datos->>'a') or (y.datos->>'k'='miembro.quitar' and y.datos->'d'->>'quien'=e.datos->>'a'))),0))
+    loop
+      out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+        'title','👋 Nuevo en el grupo',
+        'body', left(r.an || ' se ha unido a «' || coalesce(sl360_push_grupo(r.g),'tu grupo') || '»'
+                || coalesce(' desde la cesta «' || left(sl360_push_cesta(r.g,r.via),60) || '»',''),200),
+        'url', coalesce('#cesta-'||r.via,'#familia'),'tag','sl360-nuevo-'||r.n,'tipo','nuevo'))
+        from sl360_push_subs s where s.activo and r.g = any(s.grupos) and s.uid is distinct from r.a),'[]'::jsonb);
+    end loop;
+
+    -- 3b) Avisos a personas concretas («Invitar → Avisar a alguien del grupo»): solo a quien se ha avisado
+    for r in
+      select e.n, e.grupo g, left(coalesce(e.datos->>'an','Alguien'),40) an, e.datos->>'a' a, e.datos->>'id' eid,
+             case when e.datos->>'c' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->>'c' end c,
+             e.datos->'d'->'para' para
+      from sl360_eventos e
+      where e.n > cur and e.n <= maxn and e.datos->>'k'='cesta.invitar' and jsonb_typeof(e.datos->'d'->'para')='array'
+    loop
+      out := out || coalesce((select jsonb_agg(jsonb_build_object('endpoint',s.endpoint,'p256dh',s.p256dh,'auth',s.auth,
+        'title','📣 Aviso de ' || r.an,
+        'body', left('Te avisa de la cesta «' || coalesce(left(sl360_push_cesta(r.g,r.c),60),'compartida') || '». Toca para abrirla.',200),
+        'url', coalesce('#cesta-'||r.c,'#cestas'),
+        'tag','sl360-inv-'||coalesce(substring(r.eid from '^[A-Za-z0-9_-]{1,64}$'),r.n::text),'tipo','invita'))
+        from sl360_push_subs s
+        where s.activo and r.g = any(s.grupos) and s.uid is distinct from r.a
+          and s.uid in (select jsonb_array_elements_text(r.para))),'[]'::jsonb);
+    end loop;
+
+    -- 4) Resto de cambios de otras personas (uno por móvil y grupo)
+    out := out || coalesce((
+      with ev as (
+        select e.grupo g, e.datos->>'a' a, left(e.datos->>'an',40) an,
+               case when e.datos->>'c' ~ '^[A-Za-z0-9_-]{1,64}$' then e.datos->>'c' end c
+        from sl360_eventos e
+        where e.n > cur and e.n <= maxn
+          and coalesce(e.datos->>'k','') not in ('miembro.clave','miembro.unir','aviso.crear','aviso.borrar','producto.ocultar','producto.mostrar','cesta.invitar')
+      ), porsub as (
+        select s.endpoint, s.p256dh, s.auth, ev.g,
+               count(*) n, array_agg(distinct coalesce(ev.an,'Alguien')) quien, count(distinct ev.c) ncestas, max(ev.c) unac
+        from sl360_push_subs s join ev on ev.g = any(s.grupos) and ev.a is distinct from s.uid
+        where s.activo
+        group by s.endpoint, s.p256dh, s.auth, ev.g
+      )
+      select jsonb_agg(jsonb_build_object('endpoint',endpoint,'p256dh',p256dh,'auth',auth,
+        'title','ShopList360',
+        'body', left(array_to_string(quien[1:3], ', ') || case when array_length(quien,1)>3 then ' y más' else '' end
+                || case when array_length(quien,1)=1 then ' ha hecho ' else ' han hecho ' end
+                || case when n=1 then 'un cambio' else n||' cambios' end
+                || case when ncestas=1 and unac is not null and sl360_push_cesta(g,unac) is not null then ' en «'||left(sl360_push_cesta(g,unac),60)||'»' else '' end, 200),
+        'url', case when ncestas=1 and unac is not null then '#cesta-'||unac else '#cestas' end,
+        'tag','sl360-cambios','tipo','cambios'))
+      from porsub),'[]'::jsonb);
+    update sl360_push_cfg set v=jsonb_build_object('n',maxn) where k='cursor';
+  end if;
+  return out;
+end $function$
+;

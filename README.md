@@ -9,11 +9,18 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v32 (19/12/2026).** Aparece en el pie de la app.
+**Versión actual: v33 (19/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v33 · 19/12/2026 · Aviso personal al «Avisar a alguien del grupo»
+- Al usar **Invitar → Avisar a alguien del grupo**, a esa persona le llega al móvil un aviso propio, **también con la app cerrada**: «📣 Aviso de Marta · Te avisa de la cesta «Cena viernes». Toca para abrirla.» Al tocarlo se abre esa cesta.
+- **Solo le llega a quien marcas.** El resto del grupo ya no recibe el aviso genérico «Marta ha hecho un cambio» por ese aviso.
+- Si la app está en segundo plano, el aviso que muestra la propia app tiene el mismo texto y la misma etiqueta que el del servidor, así que no sale repetido.
+- En Supabase se actualizó la función `sl360_push_trabajo` (apartado 3b). Ya está aplicada; la copia está en `supabase-avisos.sql`.
+- Quien recibe el aviso tiene que tener activados los avisos en el móvil (Grupos → Avisos en el móvil).
 
 ### v32 · 19/12/2026 · Arreglo de sincronización
 - **Arreglado «Error al sincronizar»**: en algún móvil el registro local tenía cambios repetidos (el mismo cambio dos veces, por ejemplo al recuperar una copia de seguridad). Al enviar, una tanda de 200 cambios llevaba más de 200 filas y el servidor la rechazaba entera («demasiadas filas, máx. 200 por envío»); la app reintentaba lo mismo cada 15 s y se quedaba atascada.
@@ -474,7 +481,7 @@ Limitación: un enlace no puede abrir directamente una app instalada desde la pa
 ## 6. Invitar a una cesta
 
 Dentro de una cesta compartida, pulsa **Invitar**:
-- **Avisar a alguien del grupo:** le sale un aviso dentro de la app para abrir la cesta, sube su campana y, si tiene los avisos activados, le llega un aviso al móvil.
+- **Avisar a alguien del grupo:** le sale un aviso dentro de la app para abrir la cesta y sube su campana. Si tiene los avisos activados, le llega además un aviso al móvil, aunque tenga la app cerrada: «📣 Aviso de Marta · Te avisa de la cesta «…». Toca para abrirla.» Solo le llega a las personas que marques (desde la v33).
 - **Añadir al grupo a alguien que conoces** (de otro de tus grupos): le llega una invitación privada; al aceptarla entra en el grupo y ve esta cesta y las demás cestas de ese grupo.
 - **Alguien que aún no usa ShopList360:** «Invitar por WhatsApp». Al abrir el enlace entra en el grupo y va directo a la cesta.
 
@@ -502,6 +509,7 @@ Lo que hay que saber:
 - **Avisos en el móvil**: se activan en la campana o en Grupos → Avisos en el móvil. El móvil pide permiso una vez.
   - Llegan cuando la app está abierta o en segundo plano (la has usado hace poco y no la has cerrado del todo). Con la app abierta y en pantalla, el aviso sale como mensaje dentro de la app.
   - Desde la v18 llegan **también con la app cerrada** (recordatorios y cambios de los demás), si el móvil tiene conexión. Un aviso por grupo que se va actualizando, no uno por producto.
+  - Desde la v33, cuando alguien te **avisa de una cesta** te llega un aviso aparte («📣 Aviso de …») que abre esa cesta; al resto del grupo no le llega nada por ese aviso.
   - Cómo funciona: cada minuto Supabase (tarea `sl360-push-cada-minuto`) llama a la función `sl360-push`, que mira qué recordatorios han vencido y qué ha cambiado y envía los avisos cifrados a los móviles apuntados. Las claves de firma (VAPID) se generaron dentro de Supabase y la privada no sale de allí.
   - Comprobar que funciona: en Supabase, **Edge Functions → sl360-push → Logs** (una llamada por minuto) o **Integrations → Cron → Jobs**.
   - Para pararlo: **Integrations → Cron** y desactivar `sl360-push-cada-minuto`. La app sigue avisando con la app abierta.
@@ -543,7 +551,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v33`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v34`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
