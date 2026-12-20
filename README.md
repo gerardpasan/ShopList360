@@ -9,11 +9,15 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v33 (19/12/2026).** Aparece en el pie de la app.
+**Versión actual: v34 (20/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v34 · 20/12/2026
+- **El micrófono para dictar pasa a la línea «+ Añadir producto»**, entre el texto y el ✓. Antes estaba en la cabecera de la cesta y, con la lista larga, había que subir para usarlo. Mientras escucha se pone oscuro y late suavemente; se vuelve a tocar (o **Terminar**) para parar.
+- Se descartó fijar la cabecera de la cesta: en el móvil quitaría espacio a la lista, que ya tiene la cabecera de la app y las pestañas fijas.
 
 ### v33 · 19/12/2026 · Aviso personal al «Avisar a alguien del grupo»
 - Al usar **Invitar → Avisar a alguien del grupo**, a esa persona le llega al móvil un aviso propio, **también con la app cerrada**: «📣 Aviso de Marta · Te avisa de la cesta «Cena viernes». Toca para abrirla.» Al tocarlo se abre esa cesta.
@@ -400,7 +404,7 @@ La vista previa de Claude no se puede instalar; solo la dirección de GitHub Pag
 ## 4a. Añadir y dictar
 
 - **Escribiendo** (v25, como Google Keep): al final de «Por comprar», **+ Añadir producto**. Escribe y pulsa Intro; puedes poner varios separados por comas y la cantidad en el texto («2 kg naranjas», «leche x3»).
-- **Dictando**: pulsa el **micrófono** de arriba de la cesta (junto a ⋯). La primera vez el móvil pide permiso. Di lo que necesitas, seguido o con pausas: «leche, dos docenas de huevos, un kilo de tomates y papel de cocina». Se va añadiendo al momento; en la barra de abajo puedes quitar algo con ✕. Pulsa **Terminar** al acabar.
+- **Dictando**: pulsa el **micrófono** de la línea **+ Añadir producto** (junto al ✓; desde la v34). La primera vez el móvil pide permiso. Di lo que necesitas, seguido o con pausas: «leche, dos docenas de huevos, un kilo de tomates y papel de cocina». Se va añadiendo al momento; en la barra de abajo puedes quitar algo con ✕. Pulsa **Terminar** al acabar.
 
 Separa por comas o por «y», «también», «además»… Entiende cantidades en número o en palabras, «media docena», «un par de», «medio kilo», y unidades como kilos, gramos, litros, latas, paquetes, botellas o bolsas.
 
@@ -551,7 +555,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v34`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v35`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
