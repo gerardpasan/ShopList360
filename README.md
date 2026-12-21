@@ -1,5 +1,9 @@
 # ShopList360 by GpM1978
 
+**ShopList360** forma parte de **[Appsis360](https://appsis360.com)**, el catálogo de apps de Gerard Pasan Mora.
+
+Usar la app: [shoplist360.appsis360.com](https://shoplist360.appsis360.com) · Ficha y capturas: [appsis360.com/apps/shoplist360/](https://appsis360.com/apps/shoplist360/) · Manual: [appsis360.com/apps/shoplist360/manual/](https://appsis360.com/apps/shoplist360/manual/)
+
 La lista de la compra compartida de la familia. Hermana de StatBench360 y Time360.
 
 - **Compra semanal**: la lista de siempre. Se añaden productos, se tachan al comprarlos y lo comprado se puede retirar de la lista sin perderlo.
