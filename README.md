@@ -13,11 +13,21 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v34 (20/12/2026).** Aparece en el pie de la app.
+**Versión actual: v36 (22/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v36 · 22/12/2026 · Los avisos abren la cesta en la app
+- Incluye el **contador de uso anónimo** que añadió Gerard (visitas, instalaciones y aperturas, función `uso360_sumar`). `recalcular-csp.py` ahora también cuenta los scripts con atributos, como el del contador (`<script data-app="…">`); antes se habría quedado fuera de la CSP y el navegador lo habría bloqueado.
+- **Arreglo:** al tocar un aviso del móvil (por ejemplo «Marina ha hecho un cambio en «Compra casa»»), a veces se abría una pestaña vieja del navegador con la pantalla «Instala la app / compartir», en lugar de la app con la cesta.
+  - Causa: si en Chrome quedaba abierta alguna pestaña de ShopList360 (por ejemplo, de una invitación de WhatsApp), el aviso la traía al frente a ella, aunque la app estuviera instalada.
+  - Ahora cada ventana le dice al service worker si es la app instalada o una pestaña del navegador, y el aviso **solo usa la app instalada**: si está abierta, va a la cesta; si no, la abre directamente en esa cesta.
+- Si aun así un aviso acaba en el navegador del móvil, la pantalla dice «Ábrelo desde la app» y, al abrir ShopList360 desde su icono (en las 24 horas siguientes), **va directa a la cesta del aviso**.
+
+### v35 · 21/12/2026
+- **Arreglo:** la tarjeta de cada cesta (en la lista de Cestas) mostraba también a personas que ya no están en el grupo, si habían añadido o comprado productos. Pasaba, por ejemplo, con quien entró de nuevo al cambiar a la dirección appsis360.com y después quitó su identidad antigua: salían dos veces. Ahora solo salen las personas que siguen en el grupo. Los productos y la Actividad no cambian.
 
 ### v34 · 20/12/2026
 - **El micrófono para dictar pasa a la línea «+ Añadir producto»**, entre el texto y el ✓. Antes estaba en la cabecera de la cesta y, con la lista larga, había que subir para usarlo. Mientras escucha se pone oscuro y late suavemente; se vuelve a tocar (o **Terminar**) para parar.
@@ -559,7 +569,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v35`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v37`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

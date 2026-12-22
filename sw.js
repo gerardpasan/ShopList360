@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v35'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v36'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar
@@ -20,8 +20,22 @@ self.addEventListener('fetch',e=>{
 // Al tocar un aviso: abre la app (o la trae al frente si ya está abierta)
 // Solo se abren direcciones de la propia app (nunca una web externa que venga en un aviso)
 const urlSegura=u=>{try{const x=new URL(u||'./',self.location.href);return x.origin===self.location.origin?x.href:'./'}catch(err){return './'}};
+// v36: cada ventana de la app dice si es la app instalada o una pestaña del navegador.
+// Al tocar un aviso se usa la app instalada; nunca se trae al frente una pestaña vieja del navegador
+// (en el móvil esa pestaña solo enseña «Instala la app»).
+const MODO='sl360-modo',modoKey=id=>'/__modo/'+encodeURIComponent(id);
+self.addEventListener('message',e=>{const d=e.data||{};if(d.t!=='modo'||!e.source||!e.source.id)return;
+  e.waitUntil(caches.open(MODO).then(async c=>{await c.put(modoKey(e.source.id),new Response(d.sa?'1':'0'));
+    // limpia las ventanas que ya no existen
+    const vivas=new Set((await self.clients.matchAll({type:'window',includeUncontrolled:true})).map(x=>modoKey(x.id)));
+    for(const k of await c.keys()){const p=new URL(k.url).pathname;if(!vivas.has(p))await c.delete(k)}}))});
+async function modoDe(id){try{const c=await caches.open(MODO);const r=await c.match(modoKey(id));return r?await r.text():''}catch(err){return ''}}
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=urlSegura(e.notification.data&&e.notification.data.url);
-  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){c.navigate&&c.navigate(url).catch(()=>{});return c.focus()}}return self.clients.openWindow(url)}))});
+  e.waitUntil((async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    let app=null;for(const c of cs){if(await modoDe(c.id)==='1'){app=c;break}}
+    if(app){try{app.navigate&&await app.navigate(url)}catch(err){}try{return await app.focus()}catch(err){}}
+    // Sin la app abierta: se abre de nuevo (Android la abre en la app instalada). Las pestañas del navegador se dejan como están.
+    return self.clients.openWindow(url)})())});
 
 // Avisos que llegan del servidor (v18): recordatorios y cambios, aunque la app esté cerrada
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data&&e.data.text()}}
