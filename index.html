@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-umOsVPN6xtkDY8DTwbPWZ2W7gjO7UvpWY5hZmw647gc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9QAKCxogDUZMRyYRj9yFBGN4OL1azLSLZvLzUq09yhY=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-oYVl06DLfeivuZznJ7+dvuv1HzS7K+5x5swUZA6v4EI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -497,6 +497,54 @@ label.tgl{align-items:flex-start;border-top:1px dotted var(--dot);padding-top:10
 .sheet .seg[data-seg=hord] button{font-size:13px;padding:0 4px}
 .msgprev{white-space:pre-wrap;font-size:13.5px;line-height:1.45;background:var(--tint);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;color:var(--ink)}
 </style>
+<script data-app="shoplist360">/* Contador de uso de las apps 360. No contar este navegador: ?nocontar=1 */
+(function () {
+  'use strict';
+  var URL_RPC = 'https://tvfcohlmputcscmqyllw.supabase.co/rest/v1/rpc/uso360_sumar';
+  var CLAVE = 'sb_publishable_QvPHDQ6dEvkTzUUj3Rru7Q_FiFBjKiL'; // clave pública
+  try {
+    var app = document.currentScript && document.currentScript.dataset.app;
+    if (!app || !/^https?:$/.test(location.protocol) ||
+        /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+
+    var ls = window.localStorage, pre = 'uso360:' + app + ':';
+    var q = new URLSearchParams(location.search).get('nocontar');
+    if (q === '1') ls.setItem('uso360:nocontar', '1');
+    if (q === '0') ls.removeItem('uso360:nocontar');
+
+    var sumar = function (tipo) {
+      if (ls.getItem('uso360:nocontar')) return Promise.resolve(false);
+      return fetch(URL_RPC, {
+        method: 'POST', keepalive: true,
+        headers: { apikey: CLAVE, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_app: app, p_tipo: tipo })
+      }).then(function (r) { return r.ok; }, function () { return false; });
+    };
+    // Suma una vez por valor de la marca; si falla (sin conexión), se reintenta otro día o al reabrir.
+    var unaVez = function (tipo, valor) {
+      if (ls.getItem(pre + tipo) === valor) return;
+      ls.setItem(pre + tipo, valor);
+      sumar(tipo).then(function (ok) { if (!ok) ls.removeItem(pre + tipo); });
+    };
+
+    var d = new Date();
+    var hoy = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    var instalada = navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches;
+
+    if (instalada) {
+      unaVez('instalacion', '1');
+      if (!sessionStorage.getItem(pre + 'apertura')) {
+        sessionStorage.setItem(pre + 'apertura', '1');
+        sumar('apertura');
+      }
+    } else {
+      unaVez('visita', hoy);
+    }
+    window.addEventListener('appinstalled', function () { unaVez('instalacion', '1'); });
+  } catch (e) { /* el contador nunca debe romper la app */ }
+})();
+</script>
 </head>
 <body>
 
@@ -930,7 +978,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v34',APP_DATE='20/12/2026';
+const APP_VERSION='v35',APP_DATE='22/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
