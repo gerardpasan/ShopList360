@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9QAKCxogDUZMRyYRj9yFBGN4OL1azLSLZvLzUq09yhY=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-LnH2jXeInecfZJEofosE2AEmulTvmYyYgOSBo0yYKpI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-YZ2cF9zFH5vl5BlmBAgo9aAC7oB1QwuuhKfb6VzeGhs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -527,6 +527,24 @@ label.tgl{align-items:flex-start;border-top:1px dotted var(--dot);padding-top:10
       sumar(tipo).then(function (ok) { if (!ok) ls.removeItem(pre + tipo); });
     };
 
+    // Gesto: 5 toques seguidos sobre el número de versión activan o desactivan el contador en este dispositivo
+    var toques = [];
+    document.addEventListener('pointerup', function (e) {
+      try {
+        var x = e.target;
+        var esVer = function (el) { var s = el && el.textContent || ''; return s.length <= 220 && /\bv\d+|v\d+\.\d+/.test(s); };
+        var cerca = function (dy) { return esVer(document.elementFromPoint(e.clientX, e.clientY + dy)); };
+        if (!x || (x.closest && x.closest('a,button,input,textarea,select')) || !(esVer(x) || cerca(-14) || cerca(14))) { toques = []; return; }
+        var t = Date.now();
+        toques = toques.filter(function (z) { return t - z < 4000; }); toques.push(t);
+        if (toques.length < 5) return;
+        toques = [];
+        var off = !ls.getItem('uso360:nocontar');
+        if (off) ls.setItem('uso360:nocontar', '1'); else ls.removeItem('uso360:nocontar');
+        setTimeout(function () { alert(off ? 'Este dispositivo ya no cuenta en las estadísticas de uso.' : 'Este dispositivo vuelve a contar en las estadísticas de uso.'); }, 50);
+      } catch (err) { /* nada */ }
+    }, true);
+
     var d = new Date();
     var hoy = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
     var instalada = navigator.standalone === true ||
@@ -978,7 +996,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v37',APP_DATE='23/12/2026';
+const APP_VERSION='v38',APP_DATE='23/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};

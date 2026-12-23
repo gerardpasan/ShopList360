@@ -13,11 +13,14 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v37 (23/12/2026).** Aparece en el pie de la app.
+**Versión actual: v38 (23/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v38 · 23/12/2026 · No contar este dispositivo
+- Cinco toques seguidos en el número de versión activan o desactivan el contador de uso en ese dispositivo.
 
 ### v37 · 23/12/2026 · Aviso de «icono de la dirección antigua»
 - Quien instaló la app cuando estaba en github.io tiene un icono que abre la dirección nueva con una barra arriba (con una ✕). Para el móvil, la app de **shoplist360.appsis360.com** no está instalada, así que **los avisos se abren en Chrome** y salía «Ábrelo desde la app» sin abrir la cesta.
