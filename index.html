@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9QAKCxogDUZMRyYRj9yFBGN4OL1azLSLZvLzUq09yhY=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-VViFPYTduTNePCnDSGHDmBOuedQQ8DaRTyudjJWvN94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9QAKCxogDUZMRyYRj9yFBGN4OL1azLSLZvLzUq09yhY=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-LnH2jXeInecfZJEofosE2AEmulTvmYyYgOSBo0yYKpI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -978,7 +978,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v36',APP_DATE='22/12/2026';
+const APP_VERSION='v37',APP_DATE='23/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1742,20 +1742,26 @@ const INV_PEND='sl360_inv_pend';
 const IR_PEND='sl360_ir_pend';let irDesde=null;
 {const h=location.hash;if(/^#cesta-[A-Za-z0-9_-]{1,64}$/.test(h)){if(soloApp()){irDesde=h;try{localStorage.setItem(IR_PEND,JSON.stringify({h,t:Date.now()}))}catch(e){}}}
  else if(!soloApp()){try{const p=JSON.parse(localStorage.getItem(IR_PEND)||'null');localStorage.removeItem(IR_PEND);if(p&&/^#cesta-[A-Za-z0-9_-]{1,64}$/.test(p.h)&&Date.now()-p.t<864e5&&(!h||h==='#cestas'))history.replaceState(null,'',location.pathname+location.search+p.h)}catch(e){}}}
+let recienInstalada=false;
 function vSoloApp(){const inv=invite,ios=isIOS(),datos=!!(cfg&&!cfg.demo&&(EV.length>0));
+ // v37: hay datos de la app en este navegador pero el móvil ofrece instalarla → su icono es de la dirección antigua (github.io)
+ const iconoViejo=!inv&&datos&&!!deferredInstall;
  return `<div class="stack solo" style="padding:22px 0 30px">
  <h1>${inv?`Te han invitado a «${esc(inv.g.nombre)}»`:irDesde?'Ábrelo desde la app':'Usa ShopList360 desde la app'}</h1>
- ${!inv&&irDesde?`<div class="zone" style="border-color:var(--yel)"><b>El aviso se ha abierto en el navegador.</b> Abre <b>ShopList360 desde su icono</b> en la pantalla de inicio: irá directamente a la cesta del aviso. Puedes cerrar esta pestaña.</div>`:''}
+ ${recienInstalada?`<div class="zone" style="border-color:var(--yel)"><b>¡Instalada!</b> Ábrela desde el <b>icono nuevo</b> de la pantalla de inicio: verás tus cestas${irDesde?' y se abrirá la del aviso':''}. Cuando funcione, quita el icono antiguo (mantenlo pulsado → <b>Desinstalar</b>). Revisa también <b>Grupos → Avisos en el móvil</b>.</div>`
+ :iconoViejo?`<div class="zone" style="border-color:var(--yel)"><b>Tu icono de ShopList360 es de la dirección antigua.</b> Desde que la app está en <b>shoplist360.appsis360.com</b>, ese icono abre la app con una barra arriba (con una ✕) y los avisos acaban aquí, en el navegador, en lugar de abrir la cesta.<br><b>Solución (una vez):</b> instala la app aquí. Tus cestas y tu nombre siguen igual.
+  <button class="btn pri wide" data-act="doInstall" style="margin-top:10px">Instalar ShopList360</button></div>`
+ :!inv&&irDesde?`<div class="zone" style="border-color:var(--yel)"><b>El aviso se ha abierto en el navegador.</b> Abre <b>ShopList360 desde su icono</b> en la pantalla de inicio: irá directamente a la cesta del aviso. Puedes cerrar esta pestaña.</div>`:''}
  ${inv&&inv.cn?`<p style="margin:0">Cesta: <b>${esc(inv.cn)}</b></p>`:''}
  <p class="note" style="margin:0">En el móvil, ShopList360 funciona solo desde la <b>app instalada</b>, no desde el navegador. Así todo queda en un solo sitio y no apareces dos veces en el grupo.</p>
  ${enWhatsApp()?`<div class="zone" style="border-color:var(--yel)"><b>Estás dentro de WhatsApp.</b> Ábrelo en el navegador: ${ios?'botón Compartir → «Abrir en Safari»':'menú ⋮ → «Abrir en Chrome»'} y sigue allí.</div>`:''}
- <div class="card stack"><h2>1 · ¿No tienes la app? Instálala</h2>
-  ${deferredInstall?`<button class="btn pri wide" data-act="doInstall">Instalar ShopList360</button>`:ios?`<ol class="pasos"><li>En Safari, pulsa <b>Compartir</b> (el cuadrado con la flecha).</li><li><b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</li></ol>`:`<ol class="pasos"><li>En Chrome, pulsa el menú <b>⋮</b>.</li><li><b>Instalar aplicación</b> (o «Añadir a pantalla de inicio») → <b>Instalar</b>.</li></ol>`}</div>
+${iconoViejo||recienInstalada?'':` <div class="card stack"><h2>1 · ¿No tienes la app? Instálala</h2>
+  ${deferredInstall?`<button class="btn pri wide" data-act="doInstall">Instalar ShopList360</button>`:ios?`<ol class="pasos"><li>En Safari, pulsa <b>Compartir</b> (el cuadrado con la flecha).</li><li><b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</li></ol>`:`<ol class="pasos"><li>En Chrome, pulsa el menú <b>⋮</b>.</li><li><b>Instalar aplicación</b> (o «Añadir a pantalla de inicio») → <b>Instalar</b>.</li></ol>`}</div>`}
  <div class="card stack"><h2>2 · Ábrela desde su icono</h2>
   ${inv?`${ios?'':'<p style="margin:0">La invitación aparecerá sola al abrir la app.</p>'}<p class="note" style="margin:0">${ios?'Pulsa antes este botón y, en la app, ve a <b>Grupos → Tengo una invitación → Pegar invitación</b>:':'Si no aparece, pulsa este botón y en la app ve a <b>Grupos → Tengo una invitación → Pegar invitación</b>:'}</p><button class="btn${ios?' pri':''} wide" data-act="copyRaw">Copiar invitación</button>`:'<p style="margin:0">Busca la bolsa amarilla de ShopList360 en tu pantalla de inicio.</p>'}</div>
  ${datos?`<div class="zone stack" style="gap:8px"><p style="margin:0"><b>Tienes datos guardados en este navegador.</b> Si al abrir la app no ves tus cestas, guarda aquí una copia y en la app ve a <b>Grupos → Copias de seguridad → Recuperar copia</b>.</p><button class="btn wide" data-act="export">Guardar copia de mis datos</button></div>`:''}
  </div>`}
-addEventListener('appinstalled',()=>{deferredInstall=null;render();toast('App instalada. Ábrela desde tu pantalla de inicio.')});
+addEventListener('appinstalled',()=>{deferredInstall=null;recienInstalada=true;render();toast('App instalada. Ábrela desde tu pantalla de inicio.')});
 /* ===== v25: añadir escribiendo (como Keep), por comas y con la cantidad dentro del texto ===== */
 const UNI_TXT={kg:'kg',kilo:'kg',kilos:'kg',g:'g',gr:'g',gramos:'g',l:'l',litro:'l',litros:'l',ml:'ml',ud:'',uds:'',unidades:'',docena:'docena',docenas:'docenas',paquete:'paquete',paquetes:'paquetes',lata:'lata',latas:'latas',botella:'botella',botellas:'botellas',bote:'bote',botes:'botes',bolsa:'bolsa',bolsas:'bolsas',caja:'caja',cajas:'cajas',pack:'pack',packs:'packs'};
 function piezaTxt(p){let s=String(p||'').replace(/\s+/g,' ').trim();if(!s)return null;let cant='';

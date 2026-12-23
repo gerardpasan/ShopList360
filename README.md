@@ -13,11 +13,16 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v36 (22/12/2026).** Aparece en el pie de la app.
+**Versión actual: v37 (23/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v37 · 23/12/2026 · Aviso de «icono de la dirección antigua»
+- Quien instaló la app cuando estaba en github.io tiene un icono que abre la dirección nueva con una barra arriba (con una ✕). Para el móvil, la app de **shoplist360.appsis360.com** no está instalada, así que **los avisos se abren en Chrome** y salía «Ábrelo desde la app» sin abrir la cesta.
+- Ahora, si en esa pantalla del navegador hay datos tuyos y el móvil ofrece instalar la app, se explica: «Tu icono de ShopList360 es de la dirección antigua», con el botón **Instalar ShopList360**. Al instalar dice que abras el icono nuevo, quites el antiguo y revises los avisos. Las cestas y el nombre se conservan (Chrome guarda los datos de la dirección, no del icono).
+- A una persona nueva (sin datos) se le sigue enseñando la pantalla normal de instalar.
 
 ### v36 · 22/12/2026 · Los avisos abren la cesta en la app
 - Incluye el **contador de uso anónimo** que añadió Gerard (visitas, instalaciones y aperturas, función `uso360_sumar`). `recalcular-csp.py` ahora también cuenta los scripts con atributos, como el del contador (`<script data-app="…">`); antes se habría quedado fuera de la CSP y el navegador lo habría bloqueado.
@@ -569,7 +574,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v37`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v38`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
