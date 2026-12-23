@@ -1,5 +1,5 @@
 // ShopList360 service worker. Sube VERSION cada vez que cambies index.html.
-const VERSION='v38'; // debe coincidir con APP_VERSION de index.html
+const VERSION='v39'; // debe coincidir con APP_VERSION de index.html
 const CACHE='shoplist360-'+VERSION;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','apple-touch-icon.png'];
 // Guarda cada archivo por separado: si falta alguno en el servidor, el resto se guarda igual y la app se puede instalar
@@ -33,9 +33,13 @@ async function modoDe(id){try{const c=await caches.open(MODO);const r=await c.ma
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=urlSegura(e.notification.data&&e.notification.data.url);
   e.waitUntil((async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
     let app=null;for(const c of cs){if(await modoDe(c.id)==='1'){app=c;break}}
-    if(app){try{app.navigate&&await app.navigate(url)}catch(err){}try{return await app.focus()}catch(err){}}
+    // v38: primero se trae la app al frente y después se le dice a qué cesta ir (sin recargarla).
+    // Si algo falla, se abre la app de nuevo: tocar el aviso siempre abre algo.
+    if(app){try{const w=await app.focus();const h=new URL(url).hash;
+        if(w){w.postMessage({t:'ir',h});return w}}catch(err){}}
     // Sin la app abierta: se abre de nuevo (Android la abre en la app instalada). Las pestañas del navegador se dejan como están.
-    return self.clients.openWindow(url)})())});
+    try{const w=await self.clients.openWindow(url);if(w)return w}catch(err){}
+    for(const c of cs){try{return await c.focus()}catch(err){}}})())});
 
 // Avisos que llegan del servidor (v18): recordatorios y cambios, aunque la app esté cerrada
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={body:e.data&&e.data.text()}}

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-YZ2cF9zFH5vl5BlmBAgo9aAC7oB1QwuuhKfb6VzeGhs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-fB49NCLbf27czDrQJKUqpMmNQ2DfuxzpbHbhi84Eo+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -996,7 +996,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v38',APP_DATE='23/12/2026';
+const APP_VERSION='v39',APP_DATE='23/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1712,7 +1712,7 @@ let pushQBusy=false;// la cola de avisos programados se envía de uno en uno, si
 async function pushQ(){if(pushQBusy){pushQBusy=2;return}if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine||!cfg.pushEp)return;pushQBusy=true;try{await pushQ1()}finally{const otra=pushQBusy===2;pushQBusy=false;if(otra&&cfg?.pushQ?.length)setTimeout(pushQ,50)}}
 async function pushQ1(){cfg.pushQ=cfg.pushQ.filter(x=>/^sl360_push_prog_ep(_del)?$/.test(x.fn));for(const it of [...cfg.pushQ]){try{await rpc(it.fn,{...it.body,ep:cfg.pushEp});cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){if(!navigator.onLine)break;cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}}}
 const pushActivo=()=>!!(cfg?.pushSig&&pushOK()&&Notification.permission==='granted');
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const t=e.data?.t;if(t==='push'){try{sync()}catch(x){}}if(t==='resub'){cfg.pushSig='';pushAlta(true)}});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const t=e.data?.t;if(t==='push'){try{sync()}catch(x){}}if(t==='resub'){cfg.pushSig='';pushAlta(true)}if(t==='ir'){const h=e.data.h;if(/^#[A-Za-z0-9_=-]{1,80}$/.test(h||'')){if(location.hash===h)render();else location.hash=h;try{sync()}catch(x){}}}});
 setInterval(()=>{pushQ();pushAlta()},60000);setTimeout(()=>{pushQ();pushAlta()},3000);window.addEventListener('online',()=>setTimeout(()=>{pushQ();pushAlta()},1500));
 
 

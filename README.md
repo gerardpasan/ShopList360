@@ -13,11 +13,15 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v38 (23/12/2026).** Aparece en el pie de la app.
+**Versión actual: v39 (23/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v39 · 23/12/2026 · Arreglo: tocar un aviso no abría la app
+- Fallo de la v36: con la app abierta en segundo plano, al tocar un aviso se intentaba primero llevarla a la cesta y después traerla al frente; ese segundo paso podía fallar y entonces no se abría nada.
+- Ahora se trae la app al frente primero y después se le dice a qué cesta ir, sin recargarla (y sincroniza al momento). Si la app no está abierta, se abre directamente en la cesta. Si algo falla, se abre igualmente: tocar un aviso siempre abre algo.
 
 ### v38 · 23/12/2026 · No contar este dispositivo
 - Cinco toques seguidos en el número de versión activan o desactivan el contador de uso en ese dispositivo.
@@ -577,7 +581,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v38`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v40`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
