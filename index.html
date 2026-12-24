@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-fB49NCLbf27czDrQJKUqpMmNQ2DfuxzpbHbhi84Eo+w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-4o3hRvAzepsTnmQuE0e3anlgjdxBCZrsDawe7aiypgg=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360</title>
@@ -996,7 +996,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v39',APP_DATE='23/12/2026';
+const APP_VERSION='v40',APP_DATE='24/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -2355,5 +2355,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v40" defer></script>
 </body>
 </html>

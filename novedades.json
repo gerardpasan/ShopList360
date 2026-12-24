@@ -1,0 +1,44 @@
+[
+ {
+  "version": "v40",
+  "fecha": "24/12/2026",
+  "titulo": "Avisos de actualización y novedades",
+  "cambios": [
+   "Al entrar después de una actualización, la app te dice que se ha actualizado y puedes ver qué ha cambiado con «Ver novedades».",
+   "Si sale una versión nueva mientras la usas, te avisa sin cortar lo que estés haciendo y actualizas cuando quieras."
+  ]
+ },
+ {
+  "version": "v39",
+  "fecha": "23/12/2026",
+  "titulo": "Tocar un aviso abre siempre la app",
+  "cambios": [
+   "Al tocar un aviso con la app en segundo plano, se trae al frente y luego va a la cesta, sin recargarla.",
+   "Si la app no está abierta, se abre directamente en la cesta."
+  ]
+ },
+ {
+  "version": "v38",
+  "fecha": "23/12/2026",
+  "titulo": "No contar este dispositivo",
+  "cambios": [
+   "Cinco toques seguidos en el número de versión activan o desactivan el contador de uso en ese dispositivo."
+  ]
+ },
+ {
+  "version": "v37",
+  "fecha": "23/12/2026",
+  "titulo": "Icono de la dirección antigua",
+  "cambios": [
+   "Si tu icono es de la dirección antigua, la app te explica cómo instalar el nuevo para que los avisos se abran bien."
+  ]
+ },
+ {
+  "version": "v36",
+  "fecha": "22/12/2026",
+  "titulo": "Los avisos abren la cesta",
+  "cambios": [
+   "Al tocar un aviso se abre la cesta correspondiente en la app."
+  ]
+ }
+]

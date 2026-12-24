@@ -19,6 +19,10 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v40 · 24/12/2026 · Avisos de actualización y novedades
+- Al entrar después de una actualización, la app lo dice y enseña las novedades con «Ver novedades» (archivo `novedades.json`).
+- Si sale una versión nueva con la app abierta, avisa sin recargar; se actualiza al tocar «Actualizar».
+
 ### v39 · 23/12/2026 · Arreglo: tocar un aviso no abría la app
 - Fallo de la v36: con la app abierta en segundo plano, al tocar un aviso se intentaba primero llevarla a la cesta y después traerla al frente; ese segundo paso podía fallar y entonces no se abría nada.
 - Ahora se trae la app al frente primero y después se le dice a qué cesta ir, sin recargarla (y sincroniza al momento). Si la app no está abierta, se abre directamente en la cesta. Si algo falla, se abre igualmente: tocar un aviso siempre abre algo.
