@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v42 · 25/12/2026 · Privacidad a la vista
+- Enlace «Privacidad» en el pie con el compromiso de privacidad y lo que guarda la app (`privacidad360.js`).
+
 ### v41 · 25/12/2026 · Añadir con Siri (Apple Watch, iPhone, CarPlay, HomePod)
 - **«Oye Siri, a la compra»** → dictas «leche, dos docenas de huevos y tomates» → se añade a la cesta para todo el grupo, con el aviso al móvil de siempre. Funciona en el Apple Watch, el iPhone, CarPlay y HomePod.
 - Dentro de una cesta compartida: **⋯ → Añadir con Siri / reloj → Crear mi código**, y los pasos para crear el atajo «A la compra» en la app Atajos (una vez): Dictar texto → Obtener contenido de URL (POST, JSON con `codigo` y `texto`) → Mostrar resultado. Siri responde «Añadido a «Compra casa»: Leche, Huevos (2 docenas).»
