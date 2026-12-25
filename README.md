@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v45 · 25/12/2026 · Paletas de colores
+- Botón 🎨 en la cabecera para elegir paleta: Original, Mercado, Lavanda y Noche (`colores360.js`). Los colores fijos del CSS pasan a variables `--kN` para que cada paleta los controle.
+
 ### v44 · 25/12/2026 · Siri: un código por persona, también en cestas privadas
 - **El atajo se configura una sola vez.** El código ya no va unido a una cesta: es tuyo en ese grupo y vale para todas sus cestas.
 - En **⋯ → Añadir con Siri / reloj** eliges **a qué cesta van los productos de Siri** (por defecto, la compra semanal). Se cambia con un toque, sin tocar el atajo.

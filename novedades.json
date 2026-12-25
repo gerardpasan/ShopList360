@@ -1,5 +1,14 @@
 [
  {
+  "version": "v45",
+  "fecha": "25/12/2026",
+  "titulo": "Elige tus colores",
+  "cambios": [
+   "Nuevo botón 🎨 arriba: elige entre el verde de siempre, Mercado (naranja), Lavanda y Noche (oscura).",
+   "Tu elección se guarda en este dispositivo."
+  ]
+ },
+ {
   "version": "v44",
   "fecha": "25/12/2026",
   "titulo": "Siri: configúralo una sola vez",
