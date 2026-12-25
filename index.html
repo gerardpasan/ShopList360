@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-4o3hRvAzepsTnmQuE0e3anlgjdxBCZrsDawe7aiypgg=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-6nqv8qz0vvrZBkshTJqb9cYCMcXUVKwjDaRAOcU55Io=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360 · Lista de la compra compartida en familia</title>
@@ -1006,7 +1006,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v40',APP_DATE='24/12/2026';
+const APP_VERSION='v41',APP_DATE='25/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1268,6 +1268,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
   <button role="menuitem" data-act="invitar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>${c.privada?'Compartir con un grupo':'Invitar'}</button>
   <button role="menuitem" data-act="enviar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Enviar (PDF o WhatsApp)</button>
   ${V?'':`<button role="menuitem" data-act="recDesde" data-id="${esc(id)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7.5c0-1.2 1.2-1.3 1.2-2.5M13.8 7.5c0-1.2 1.2-1.3 1.2-2.5"/></svg>Añadir desde una receta</button>`}
+  ${V||c.privada?'':`<button role="menuitem" data-act="siri" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10 8.5a3 3 0 0 1 4 0M9 6.2a5.5 5.5 0 0 1 6 0"/></svg>Añadir con Siri / reloj</button>`}
   <button role="menuitem" data-act="aviso" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>Recordatorio</button>
   <button role="menuitem" data-act="copiar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Hacer copia</button>
   <button role="menuitem" data-act="mas" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Más opciones…</button>
@@ -1284,7 +1285,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
  <section class="sec"><details><summary><h2>Qué ha pasado aquí <span class="n">${acts.length}</span></h2></summary><div class="feed">${acts.map(evLine).join('')||'<p class="note">Sin movimientos.</p>'}</div></details></section>`}
 
 const VERB={'cesta.crear':'creó la cesta','cesta.editar':'cambió los datos de','cesta.cerrar':'cerró','cesta.reabrir':'reabrió','cesta.borrar':'eliminó','item.add':'añadió','item.edit':'editó','item.check':'compró','item.uncheck':'desmarcó','item.del':'eliminó','item.restore':'recuperó','item.arch':'retiró de la lista','grupo.nombre':'puso al grupo el nombre'};
-function evLine(e){const it=e.p&&M.items[e.p],c=e.c&&M.cestas[e.c];if(c&&!isMine(c))return '';let obj='';const L=t=>`<div class="ev">${av(e.a)}<p><b>${esc(e.an)}</b> ${t}</p><time>${hhmm(e.t)}</time></div>`;
+function evLine(e){const it=e.p&&M.items[e.p],c=e.c&&M.cestas[e.c];if(c&&!isMine(c))return '';let obj='';const L=t=>`<div class="ev">${av(e.a)}<p><b>${esc(e.an)}</b>${e.d?.via==='siri'?' con Siri':''} ${t}</p><time>${hhmm(e.t)}</time></div>`;
  if(e.k.startsWith('item.'))obj=`<b>${esc(it?.nombre||e.d?.nombre||'un producto')}</b>${e.k==='item.add'&&e.d?.cant?' × '+esc(e.d.cant):''}${c?` en <a href="#cesta-${esc(c.id)}">${esc(c.nombre)}</a>`:''}`;
  else if(e.k.startsWith('cesta.')||e.k.startsWith('aviso.'))obj=c?`<a href="#cesta-${esc(c.id)}"><b>${esc(e.k==='cesta.crear'?e.d.nombre:c.nombre)}</b></a>${e.k==='cesta.crear'&&e.d.origen&&M.cestas[e.d.origen]?' como copia de '+esc(M.cestas[e.d.origen].nombre):''}`:'';
  else if(e.k==='grupo.nombre')obj=`<b>${esc(e.d.nombre)}</b>`;
@@ -1508,6 +1509,33 @@ function revisarFuera(){if(!cfg||!M?.fuera)return false;const gs=Object.keys(M.f
   setTimeout(()=>sheet(`${shHead('Ya no estás en '+nom)}<p style="margin:0"><b>${esc(x.por)}</b> te ha quitado del grupo <b>${esc(nom)}</b>.</p><p class="note">Sus cestas ya no aparecen en este móvil. Si crees que es un error, pide que te vuelvan a invitar.</p><button class="btn pri wide" data-act="close">Entendido</button>`),300)}
  save();build();if(route().v==='cesta'&&!M.cestas[route().id])location.hash='cestas';render();return true}
 
+/* ---------- v40: añadir productos con Siri (Apple Watch, iPhone, CarPlay, HomePod) ---------- */
+// El atajo de Siri dicta el texto y lo envía a la función sl360-voz con un código que solo sirve para AÑADIR a esta cesta.
+const SIRI_URL='https://tvfcohlmputcscmqyllw.supabase.co/functions/v1/sl360-voz';
+const SIRI_ATAJO=''; // enlace de iCloud al atajo ya hecho (si se publica uno); vacío = pasos para crearlo
+function siriSheet(cid){const c=M.cestas[cid];if(!c)return;const codigo=(cfg.siri||{})[cid];
+ if(cfg.demo||c.privada||isViaje(c))return sheet(`${shHead('Añadir con Siri')}<p>${cfg.demo?'En el modo de ejemplo no se puede: usa una cesta de un grupo real.':c.privada?'Solo funciona en cestas compartidas con un grupo (las privadas no salen de tu móvil).':'No está disponible en las cestas de gastos de viaje.'}</p><button class="btn pri wide" data-act="close">Entendido</button>`);
+ const ios=isIOS();
+ sheet(`${shHead('Añadir con Siri / reloj')}
+ <p style="margin:0">Di <b>«Oye Siri, a la compra»</b> en el Apple Watch, el iPhone, el coche o un HomePod, dicta lo que falta y se añade a <b>${esc(c.nombre)}</b> para todo el grupo.</p>
+ ${codigo?`<div class="zone stack" style="gap:8px"><p style="margin:0"><b>Tu código para esta cesta</b> (solo sirve para añadir productos aquí; no deja ver ni borrar nada):</p>
+  <code style="font:600 13px var(--mono);word-break:break-all;background:#fff;border:1px dashed var(--secb);border-radius:8px;padding:8px;user-select:all">${esc(codigo)}</code>
+  <div class="row"><button class="btn sm pri" data-act="siriCopia" data-id="${esc(cid)}">Copiar código</button><button class="btn sm" data-act="siriCopia" data-k="url">Copiar dirección</button></div></div>
+  ${SIRI_ATAJO?`<a class="btn pri wide" href="${esc(SIRI_ATAJO)}" target="_blank" rel="noopener">Añadir el atajo a mi iPhone</a><p class="note" style="margin:0">Al añadirlo te pedirá el código: pégalo.</p>`:''}
+  <details ${SIRI_ATAJO?'':'open'} class="stack"><summary><b>${ios?'Crear el atajo (una vez, 2 minutos)':'Crear el atajo en el iPhone (una vez, 2 minutos)'}</b></summary>
+  <ol style="margin:6px 0 0;padding-left:20px;line-height:1.5">
+   <li>Abre la app <b>Atajos</b> → <b>+</b> → <b>Añadir acción</b> → busca <b>Dictar texto</b> (idioma: Español).</li>
+   <li>Añade <b>Obtener contenido de URL</b>. En URL pega la <b>dirección</b> (botón «Copiar dirección»). Toca la flecha: <b>Método: POST</b>, <b>Cuerpo: JSON</b>, y añade dos campos de texto:<br><b>codigo</b> → pega tu código · <b>texto</b> → elige la variable <b>Texto dictado</b>.</li>
+   <li>Añade <b>Mostrar resultado</b> (Siri te dirá «Añadido a … »).</li>
+   <li>Ponle de nombre <b>A la compra</b>. En los detalles del atajo activa <b>Mostrar en el Apple Watch</b>.</li></ol>
+  <p class="note" style="margin:6px 0 0">Ya está: «Oye Siri, a la compra» → «leche, dos docenas de huevos y tomates». Separa por comas o «y», como en el dictado de la app. Necesita conexión.</p></details>
+  <details><summary><b>Android y relojes Wear OS</b></summary><p class="note" style="margin:6px 0 0">Con una app de atajos web (por ejemplo «HTTP Shortcuts»): petición <b>POST</b> a la dirección, cuerpo <b>JSON</b> con <b>codigo</b> y <b>texto</b>, y el texto dictado como variable.</p></details>
+  <p class="note" style="margin:0">En la Actividad saldrá como «${esc(cfg.yo.nombre)} con Siri añadió …». Si pierdes el móvil o compartiste el código sin querer, anúlalo y crea otro.</p>
+  <button class="btn ghost wide" data-act="siriAnular" data-id="${esc(cid)}" style="color:var(--red)">Anular este código</button>`
+ :`<p class="note" style="margin:0">Primero crea tu código para esta cesta. Es como una llave que solo sirve para <b>añadir productos aquí</b>: no deja ver la lista ni borrar nada, y la puedes anular cuando quieras. Necesita conexión.</p>
+  <button class="btn pri wide" data-act="siriCrear" data-id="${esc(cid)}">Crear mi código</button>`}
+ <button class="btn wide" data-act="close">Cerrar</button>`)}
+
 /* ---------- añadir por voz: de una frase a productos ---------- */
 const NUMS={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,cien:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,setecientos:700,mil:1000};
 const UNI={kilo:'kg',kilos:'kg',kg:'kg',kilogramo:'kg',kilogramos:'kg',gramo:'g',gramos:'g',g:'g',litro:'l',litros:'l',l:'l',docena:'docena',docenas:'docenas',paquete:'paquete',paquetes:'paquetes',botella:'botella',botellas:'botellas',lata:'lata',latas:'latas',bolsa:'bolsa',bolsas:'bolsas',caja:'caja',cajas:'cajas',bote:'bote',botes:'botes',barra:'barra',barras:'barras',pack:'pack',packs:'packs',sobre:'sobre',sobres:'sobres',tarrina:'tarrina',tarrinas:'tarrinas',rollo:'rollo',rollos:'rollos',brik:'brik',briks:'briks',bandeja:'bandeja',bandejas:'bandejas',unidad:'',unidades:''};
@@ -1593,6 +1621,7 @@ const MANUAL=[
  ['Tachar y saber quién lo compró','Toca el <b>círculo amarillo</b> de un producto al comprarlo. Se pone verde, pasa a «En el carro» y queda anotado quién y cuándo. Si te equivocas, pulsa «Deshacer» o vuelve a tocar el círculo. En la Compra semanal, «Quitar lo comprado» limpia la lista sin perder el historial.'],
  ['Editar o asignar un producto','Toca el nombre del producto para cambiar nombre, cantidad, nota, precio o <b>quién lo compra</b> (encargo). En las cestas con encargos, el filtro «Lo mío» muestra solo lo que te toca.'],
  ['Eliminar productos','Toca el producto y pulsa <b>Eliminar</b>: desaparece de la lista, pero queda anotado en la Actividad y puedes deshacerlo. Si marcas «no volver a sugerirlo», tampoco saldrá en «Comprados otras veces».<br>Para limpiar las sugerencias: en la cesta, «Ver todos» → la <b>✕</b> de cada producto. Los eliminados quedan en «Eliminados de las sugerencias», desde donde se pueden <b>recuperar</b>.'],
+ ['Añadir con Siri o el Apple Watch','Dentro de una cesta compartida: <b>⋯ → Añadir con Siri / reloj</b> → <b>Crear mi código</b>. Sigue los pasos para crear el atajo <b>«A la compra»</b> en la app Atajos del iPhone (una vez) y actívalo en el Apple Watch. Después di <b>«Oye Siri, a la compra»</b> y dicta: «leche, dos docenas de huevos y tomates». Se añade para todo el grupo y les llega el aviso. El código solo sirve para añadir a esa cesta (no deja ver ni borrar) y se puede <b>anular</b> cuando quieras. Necesita conexión. En Android se puede hacer con una app de atajos web (petición POST con <b>codigo</b> y <b>texto</b>).'],
  ['Recetas: la compra de un plato','En la pestaña <b>Recetas</b>: 1) escribe el plato y pulsa <b>Buscar</b>: se abre Google. Elige la receta y, en Android, pulsa <b>Compartir → ShopList360</b>; en iPhone, copia el enlace y vuelve. 2) Pega el enlace y pulsa <b>Leer ingredientes</b>. La app lee los ingredientes de la web, ajusta las cantidades a las personas que digas y desmarca lo que suele haber en casa (sal, aceite…). Eliges si va a una <b>cesta nueva</b> o a una que ya tengas, y cada producto lleva la nota «Para …». Sin conexión puedes usar el <b>recetario</b> (38 platos habituales). Desde una cesta: ⋯ → <b>Añadir desde una receta</b>. Algunas webs (blogs pequeños, vídeos) no traen la lista de ingredientes en un formato que se pueda leer: prueba con otra.'],
  ['Copiar, cerrar y eliminar cestas','Con <b>Hacer copia</b> repites una cesta (también en otro grupo). En <b>Más…</b> puedes cambiar nombre o fecha, cerrar o reabrir. <b>Eliminar</b> siempre pide confirmación y se puede deshacer justo después.'],
  ['Grupos y quién ve cada cesta','Cada cesta pertenece a <b>un grupo</b> o es <b>Solo yo</b>. Solo las personas de ese grupo la ven: los demás no reciben nada en su móvil. Para compartir una cesta con algunas personas concretas, créala con <b>+ Nuevo grupo…</b> y márcalas. En la pestaña <b>Grupos</b> ves los miembros, renombras o sales de un grupo.'],
@@ -2291,6 +2320,16 @@ const A={
  addSug(b){const d=$('addS'),a=$('addN');if(!d||!a)return;const cid=d.dataset.id;let id='';commit(()=>{id=addItem(cid,b.dataset.n,b.dataset.q||'','','')});
   const a2=$('addN');if(a2){const p=a2.value.split(/[,;]/);p.pop();a2.value=p.length?p.join(',').trim()+', ':'';a2.focus()}pintaSug()},
  recDesde(b){RC.dest=b.dataset.id;location.hash='#recetas'},
+ siri(b){siriSheet(b.dataset.id)},
+ async siriCrear(b){const cid=b.dataset.id,c=M.cestas[cid];if(!c||cfg.demo)return;b.disabled=true;b.textContent='Creando…';
+  try{if(pend.length)await sync();const codigo=uid(26);
+   await rpc('sl360_voz_alta',{g:c.g,codigo,cesta:cid,uid:cfg.yo.id,nombre:cfg.yo.nombre});
+   cfg.siri=cfg.siri||{};cfg.siri[cid]=codigo;save();siriSheet(cid)}
+  catch(e){b.disabled=false;b.textContent='Crear mi código';toast(/cesta no encontrada/.test(e.message||'')?'La cesta aún no está en el servidor: espera a ver «Al día» y prueba otra vez':'Necesitas conexión para crear el código. Prueba otra vez')}},
+ async siriCopia(b){const v=b.dataset.k==='url'?SIRI_URL:(cfg.siri||{})[b.dataset.id]||'';try{await navigator.clipboard.writeText(v);toast(b.dataset.k==='url'?'Dirección copiada':'Código copiado')}catch(e){toast('Mantén pulsado el texto para copiarlo')}},
+ siriAnular(b){const cid=b.dataset.id;sheet(`${shHead('¿Anular este código?')}<p style="margin:0">El atajo de Siri que lo usa dejará de funcionar, también si alguien más tiene el código. Después puedes crear otro.</p><div class="row"><button class="btn wide" data-act="siri" data-id="${esc(cid)}" style="flex:1">Cancelar</button><button class="btn pri wide" data-act="siriAnularOk" data-id="${esc(cid)}" style="flex:1">Anular</button></div>`)},
+ async siriAnularOk(b){const cid=b.dataset.id,c=M.cestas[cid],codigo=(cfg.siri||{})[cid];if(!codigo||!c)return;
+  try{await rpc('sl360_voz_baja',{g:c.g,codigo});delete cfg.siri[cid];save();toast('Código anulado');siriSheet(cid)}catch(e){toast('Necesitas conexión para anularlo')}},
  recSinDest(){RC.dest='';render()},
  recLocal(b){recetaDelRecetario(b.dataset.id)},
  recTodas(){RC.todas=1;const d=$('rcLoc');if(d)d.innerHTML=recLocHtml(RC.q)},
@@ -2365,6 +2404,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
-<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v40" defer></script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v41" defer></script>
 </body>
 </html>

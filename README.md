@@ -13,11 +13,22 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v39 (23/12/2026).** Aparece en el pie de la app.
+**Versión actual: v41 (25/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v41 · 25/12/2026 · Añadir con Siri (Apple Watch, iPhone, CarPlay, HomePod)
+- **«Oye Siri, a la compra»** → dictas «leche, dos docenas de huevos y tomates» → se añade a la cesta para todo el grupo, con el aviso al móvil de siempre. Funciona en el Apple Watch, el iPhone, CarPlay y HomePod.
+- Dentro de una cesta compartida: **⋯ → Añadir con Siri / reloj → Crear mi código**, y los pasos para crear el atajo «A la compra» en la app Atajos (una vez): Dictar texto → Obtener contenido de URL (POST, JSON con `codigo` y `texto`) → Mostrar resultado. Siri responde «Añadido a «Compra casa»: Leche, Huevos (2 docenas).»
+- **El código solo sirve para añadir productos a esa cesta**: no deja ver la lista ni borrar nada. Se puede **anular** desde la misma pantalla. Deja de valer solo si se elimina la cesta o si quien lo creó sale del grupo o lo quitan.
+- Separa los productos igual que el dictado de la app (comas, «y», cantidades en número o en palabras, docenas, kilos…).
+- En la Actividad sale «Gerard con Siri añadió …».
+- No disponible en cestas privadas (no están en el servidor), en viajes ni en el modo de ejemplo. Necesita conexión.
+- Android / Wear OS: se puede hacer con una app de atajos web (POST con `codigo` y `texto`).
+- **Servidor (ya aplicado en GpMTracker):** tabla `sl360_voz` (guarda solo la **huella SHA-256** del código, RLS sin acceso directo), funciones `sl360_voz_alta` y `sl360_voz_baja` (comprueban el código del grupo), `sl360_voz_add` (solo con la clave de servicio) y función `sl360-voz` (sin JWT; valida tamaño y formato y responde en texto para Siri). Límites: 20 productos por vez, 80 por código y día, 30 códigos activos por grupo y los mismos topes por grupo y totales que `sl360_push`. Sin guardar la IP. Copias en `supabase-voz.sql` y `sl360-voz-index.ts`.
+- Probado contra el servidor real (en una transacción deshecha): código falso, más de 20 productos, persona quitada del grupo, anular con otro grupo, y que la clave pública no pueda leer la tabla ni añadir directamente.
 
 ### v40 · 24/12/2026 · Avisos de actualización y novedades
 - Al entrar después de una actualización, la app lo dice y enseña las novedades con «Ver novedades» (archivo `novedades.json`).
@@ -325,6 +336,7 @@ Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
 | `supabase-avisos.sql` | Avisos con la app cerrada: tablas, funciones y tarea cada minuto (ya instalado en GpMTracker; solo para reinstalar). |
 | `sl360-push-index.ts`, `sl360-push-webpush.ts` | Código de la función de Supabase que envía los avisos (ya desplegada; solo como copia). La app no los necesita. |
 | `sl360-receta-url-index.ts`, `supabase-recetas.sql` | Recetas de Internet: función de Supabase que lee los ingredientes y cupo diario (ya instalados en GpMTracker; solo como copia). |
+| `supabase-voz.sql`, `sl360-voz-index.ts` | Añadir con Siri: tabla de códigos y funciones (ya instalados en GpMTracker; solo como copia). |
 | `recalcular-csp.py` | Recalcula la política de seguridad (CSP) de `index.html` tras cualquier cambio. La app no lo usa. |
 | `README.md` | Este documento. |
 
@@ -585,7 +597,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v40`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v42`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

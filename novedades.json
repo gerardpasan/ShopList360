@@ -1,5 +1,15 @@
 [
  {
+  "version": "v41",
+  "fecha": "25/12/2026",
+  "titulo": "Añadir con Siri y el Apple Watch",
+  "cambios": [
+   "Di «Oye Siri, a la compra» en el Apple Watch, el iPhone, el coche o un HomePod y dicta lo que falta: se añade a la cesta para todo el grupo.",
+   "Se configura una vez desde la cesta: ⋯ → Añadir con Siri / reloj.",
+   "El código solo sirve para añadir productos a esa cesta y se puede anular cuando quieras."
+  ]
+ },
+ {
   "version": "v40",
   "fecha": "24/12/2026",
   "titulo": "Avisos de actualización y novedades",
