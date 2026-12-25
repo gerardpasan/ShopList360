@@ -1,5 +1,14 @@
 [
  {
+  "version": "v43",
+  "fecha": "25/12/2026",
+  "titulo": "Tus cestas antiguas se conservan",
+  "cambios": [
+   "Mientras uses el grupo, se guardan todas sus cestas, también las antiguas, para que puedas reutilizarlas.",
+   "Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Está explicado en «Privacidad», en el pie."
+  ]
+ },
+ {
   "version": "v42",
   "fecha": "25/12/2026",
   "titulo": "Tu privacidad, a la vista",

@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v43 · 25/12/2026 · Borrado de grupos inactivos
+- Un grupo se borra del servidor tras 18 meses sin ningún cambio (tarea diaria `sl360-inactivos`, función `sl360_limpiar_inactivos`). Mientras se use, se conservan todas sus cestas.
+
 ### v42 · 25/12/2026 · Privacidad a la vista
 - Enlace «Privacidad» en el pie con el compromiso de privacidad y lo que guarda la app (`privacidad360.js`).
 
