@@ -1,5 +1,15 @@
 [
  {
+  "version": "v44",
+  "fecha": "25/12/2026",
+  "titulo": "Siri: configúralo una sola vez",
+  "cambios": [
+   "El código de Siri ya no va unido a una cesta: lo creas una vez y vale para todas las cestas del grupo.",
+   "En ⋯ → Añadir con Siri / reloj eliges a qué cesta van los productos (por defecto, la compra semanal) y lo cambias cuando quieras, sin tocar el atajo.",
+   "También funciona en tus cestas privadas: lo que dictas llega cifrado a tu móvil y se añade al abrir la app."
+  ]
+ },
+ {
   "version": "v43",
   "fecha": "25/12/2026",
   "titulo": "Tus cestas antiguas se conservan",

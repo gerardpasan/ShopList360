@@ -13,11 +13,22 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v41 (25/12/2026).** Aparece en el pie de la app.
+**Versión actual: v44 (25/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v44 · 25/12/2026 · Siri: un código por persona, también en cestas privadas
+- **El atajo se configura una sola vez.** El código ya no va unido a una cesta: es tuyo en ese grupo y vale para todas sus cestas.
+- En **⋯ → Añadir con Siri / reloj** eliges **a qué cesta van los productos de Siri** (por defecto, la compra semanal). Se cambia con un toque, sin tocar el atajo.
+- Si esa cesta se elimina o se cierra, los productos van a la compra semanal más reciente del grupo y el código sigue valiendo. Si no hay ninguna cesta abierta, Siri lo dice.
+- Preparado el botón **«Añadir el atajo a mi iPhone»**: copia tu código y abre el atajo compartido (iCloud), que lo pide al instalarse. Aparecerá cuando se ponga el enlace del atajo en `SIRI_ATAJO`. Mientras, salen los pasos para crearlo a mano.
+- Los códigos de la v41 (uno por cesta) se convierten solos.
+- **Siri también en las cestas privadas.** Como no salen del móvil, el código privado guarda solo la clave pública de tu móvil: lo que dictas se **cifra para tu móvil** (ECDH P-256 + AES-GCM, como las invitaciones), espera en un buzón del servidor sin que nadie pueda leerlo y, al abrir la app, se añade a la cesta privada elegida y se borra del servidor. Lo no recogido en 14 días se borra. Siri responde «Apuntado para tu lista privada: …».
+- Para grupo y privadas hay códigos distintos: si quieres las dos, se añade el atajo dos veces con nombres distintos («A la compra» y «A lo mío»).
+- Sigue sin estar en los viajes (cada gasto necesita importe, moneda y quién pagó).
+- Servidor (ya aplicado en GpMTracker): tabla `sl360_voz_buzon` y funciones `sl360_voz_alta_priv`, `sl360_voz_recoger`, `sl360_voz_borrar`, `sl360_voz_baja_priv` (públicas, con el código) y `sl360_voz_priv_pub`, `sl360_voz_buzon_add` (solo servicio); nuevas `sl360_voz_cesta` (cambiar la cesta, comprueba el código del grupo) y `sl360_voz_cesta_ok` (interna); `sl360_voz_add` elige la cesta y ya no anula el código si se elimina la cesta. Probado en una transacción deshecha; lo privado, de punta a punta contra el servidor real (cifrado, buzón, descifrado con la clave del móvil y borrado).
 
 ### v43 · 25/12/2026 · Borrado de grupos inactivos
 - Un grupo se borra del servidor tras 18 meses sin ningún cambio (tarea diaria `sl360-inactivos`, función `sl360_limpiar_inactivos`). Mientras se use, se conservan todas sus cestas.
@@ -603,7 +614,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v42`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v45`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

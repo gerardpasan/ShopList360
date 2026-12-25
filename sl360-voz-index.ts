@@ -1,6 +1,8 @@
-// ShopList360 · v40 · Añadir productos con Siri (Apple Watch, iPhone, CarPlay, HomePod).
+// ShopList360 · v40-v42 · Añadir productos con Siri (Apple Watch, iPhone, CarPlay, HomePod).
+// v42: también cestas privadas. Lo dictado se cifra para el móvil de su dueño (ECDH P-256 + AES-GCM, como las
+// invitaciones de la app) y espera en un buzón hasta que la app lo recoge y lo borra. El servidor no puede leerlo.
 // El atajo de Siri envía {"codigo": "...", "texto": "leche, dos docenas de huevos y tomates"}.
-// El código solo sirve para añadir productos a una cesta (ver supabase-voz.sql). Se responde en texto para que Siri lo lea.
+// El código es de una persona en un grupo y solo sirve para añadir productos (ver supabase-voz.sql). Se responde en texto para que Siri lo lea.
 // Sin guardar la IP. Límites en la base de datos (por código, por grupo y en total).
 // @ts-nocheck
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -44,16 +46,31 @@ function parseVoz(txt){
   out.push({nombre,cant})}
  return out}
 
+// --- cifrar para un móvil: igual que seal() de la app (index.html) ---
+const EC = { name: "ECDH", namedCurve: "P-256" };
+const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+async function seal(obj, pub) {
+  const eph = await crypto.subtle.generateKey(EC, true, ["deriveKey"]);
+  const e = await crypto.subtle.exportKey("jwk", eph.publicKey);
+  const epk = { kty: e.kty, crv: e.crv, x: e.x, y: e.y };
+  const pk = await crypto.subtle.importKey("jwk", { kty: "EC", crv: "P-256", x: pub.x, y: pub.y }, EC, false, []);
+  const k = await crypto.subtle.deriveKey({ name: "ECDH", public: pk }, eph.privateKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
+  return { epk, cajas: [{ kid: String(pub.x).slice(0, 16), iv: b64(iv), ct: b64(ct) }] };
+}
+
 const TXT = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const r = (t, status = 200) => new Response(t, { status, headers: TXT });
 const ERR = {
-  codigo: "Este atajo ya no vale: el código se ha anulado o no existe. En ShopList360, abre la cesta → ⋯ → Añadir con Siri y copia el código nuevo en el atajo.",
-  cesta: "La cesta de este atajo se ha eliminado. Crea un código nuevo desde otra cesta en ShopList360.",
+  codigo: "Este atajo ya no vale: el código se ha anulado o no existe. En ShopList360, abre una cesta → ⋯ → Añadir con Siri, crea un código nuevo y vuelve a añadir el atajo.",
+  cesta: "No hay ninguna cesta abierta donde añadir. En ShopList360, abre una cesta → ⋯ → Añadir con Siri y elige a qué cesta van los productos.",
   fuera: "Ya no estás en el grupo de esta cesta, así que el atajo ya no vale.",
   cupo: "Hoy ya se han añadido muchos productos con este atajo. Mañana vuelve a funcionar; mientras, usa la app.",
   ritmo: "Hay muchos cambios ahora mismo. Prueba en unos minutos.",
   lleno: "El servidor está lleno. Usa la app.",
   muchos: "Son demasiados productos de una vez (máximo 20). Dilo en dos veces.",
+  buzon: "Tienes muchos productos de Siri sin recoger. Abre ShopList360 con conexión para que se añadan a tu lista.",
   vacio: "No he entendido ningún producto. Prueba otra vez, por ejemplo: «leche, pan y dos docenas de huevos».",
 };
 
@@ -70,9 +87,22 @@ Deno.serve(async (req) => {
   if (!/^[A-Za-z0-9_-]{22,64}$/.test(codigo)) return r(ERR.codigo, 200);
   const items = parseVoz(texto).slice(0, 21).map((x) => ({ nombre: String(x.nombre).slice(0, 60), cant: String(x.cant || "").slice(0, 20) }));
   if (!items.length) return r(ERR.vacio, 200);
+  if (items.length > 20) return r(ERR.muchos, 200);
   try {
     const h = { apikey: KEY, "Content-Type": "application/json" };
     if (KEY.startsWith("eyJ")) h.Authorization = "Bearer " + KEY;
+    const rpc = (f, b) => fetch(`${SB_URL}/rest/v1/rpc/${f}`, { method: "POST", headers: h, body: JSON.stringify(b) });
+    // ¿código de cestas privadas? → cifrar y dejar en el buzón
+    const rp = await rpc("sl360_voz_priv_pub", { codigo });
+    const pub = rp.ok ? await rp.json() : null;
+    if (pub && pub.x && pub.y) {
+      const blob = await seal({ items: items, t: Date.now() }, pub);
+      const rb = await rpc("sl360_voz_buzon_add", { codigo, blob, n: items.length });
+      if (!rb.ok) return r("Ahora no se puede añadir. Prueba en un rato.", 200);
+      const ob = await rb.json();
+      if (ob?.error) return r(ERR[ob.error] || "Ahora no se puede añadir. Prueba en un rato.", 200);
+      return r(`Apuntado para tu lista privada: ${items.map((x) => x.nombre + (x.cant ? " (" + x.cant + ")" : "")).join(", ")}. Se añade al abrir ShopList360.`, 200);
+    }
     const res = await fetch(`${SB_URL}/rest/v1/rpc/sl360_voz_add`, { method: "POST", headers: h, body: JSON.stringify({ codigo, items }) });
     if (!res.ok) return r("Ahora no se puede añadir. Prueba en un rato.", 200);
     const o = await res.json();
