@@ -1,5 +1,14 @@
 [
  {
+  "version": "v49",
+  "fecha": "27/12/2026",
+  "titulo": "Viajes: antes y durante",
+  "cambios": [
+   "Desde PayList360 se abre la cesta de Gastos de viaje con el nombre y la fecha ya puestos.",
+   "En una cesta de viaje vacía tienes un enlace a PayList360, por si hay que reunir dinero antes de salir."
+  ]
+ },
+ {
   "version": "v48",
   "fecha": "27/12/2026",
   "titulo": "Más fácil de usar",
