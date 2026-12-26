@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v47 · 27/12/2026 · Letra grande
+- Tamaño de letra (normal, grande o muy grande) en la ventana 🎨 y en el enlace «Letra grande» del pie.
+
 ### v46 · 26/12/2026 · Categorías de cestas
 - **Cada cesta especial tiene una categoría:** Recetas, Regalos, Fiestas y celebraciones, Viajes, Casa u Otras, o una propia con **+ Nueva…** (máx. 24 letras). Se elige al crear la cesta o en **Datos de la cesta**, y se comparte con el grupo (campo `cat` en `cesta.crear` / `cesta.editar`).
 - **Pantalla Cestas agrupada:** «Compra semanal» y después una sección por categoría (en ese orden, las propias por orden alfabético y «Otras» al final). Cada sección **se pliega y despliega** tocando su título; se recuerda en cada móvil.

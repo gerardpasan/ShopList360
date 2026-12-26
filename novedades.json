@@ -1,5 +1,13 @@
 [
  {
+  "version": "v47",
+  "fecha": "27/12/2026",
+  "titulo": "Más fácil de usar",
+  "cambios": [
+   "En la ventana 🎨 ahora también eliges el tamaño de letra (normal, grande o muy grande). También desde «Letra grande» en el pie."
+  ]
+ },
+ {
   "version": "v46",
   "fecha": "26/12/2026",
   "titulo": "Cestas ordenadas por categorías",
