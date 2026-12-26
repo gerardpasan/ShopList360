@@ -1,5 +1,15 @@
 [
  {
+  "version": "v46",
+  "fecha": "26/12/2026",
+  "titulo": "Cestas ordenadas por categorías",
+  "cambios": [
+   "Las cestas especiales tienen categoría: Recetas, Regalos, Fiestas, Viajes, Casa… o una tuya.",
+   "En la pantalla de Cestas se agrupan por categoría; toca el título de un grupo para plegarlo o desplegarlo.",
+   "Con el botón de filtro de arriba (junto a la campana) puedes ver solo una categoría o un grupo. Las cestas que ya tenías se han colocado solas; si alguna no cuadra, cámbiala en Datos de la cesta."
+  ]
+ },
+ {
   "version": "v45",
   "fecha": "25/12/2026",
   "titulo": "Elige tus colores",

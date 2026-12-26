@@ -13,11 +13,19 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v44 (25/12/2026).** Aparece en el pie de la app.
+**Versión actual: v46 (26/12/2026).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v46 · 26/12/2026 · Categorías de cestas
+- **Cada cesta especial tiene una categoría:** Recetas, Regalos, Fiestas y celebraciones, Viajes, Casa u Otras, o una propia con **+ Nueva…** (máx. 24 letras). Se elige al crear la cesta o en **Datos de la cesta**, y se comparte con el grupo (campo `cat` en `cesta.crear` / `cesta.editar`).
+- **Pantalla Cestas agrupada:** «Compra semanal» y después una sección por categoría (en ese orden, las propias por orden alfabético y «Otras» al final). Cada sección **se pliega y despliega** tocando su título; se recuerda en cada móvil.
+- **Botón de filtro en la cabecera** (el embudo, junto a la campana; solo en Cestas y si hay algo que filtrar): abre un panel con **Tipo** (compra semanal y cada categoría, con su número) y **Grupo**. Con un filtro puesto, el botón lleva un punto y bajo «+ Nueva cesta» sale una línea «Viendo: Regalos · Hermanos» con **Ver todas**. Así los filtros no ocupan sitio en la pantalla.
+- Las cestas creadas antes se colocan solas según su nombre u ocasión (viajes → Viajes, recetas → Recetas, Navidad o cumpleaños → Regalos, barbacoa o cena → Fiestas…). Al elegir una categoría a mano, se guarda para todos.
+- Las cestas que se crean desde **Recetas** van a «Recetas»; los viajes, a «Viajes» si no eliges otra.
+- Incluye la v45 de Gerard (paletas de colores). Con cinco botones en la cabecera (colores, filtro, campana, compartir y descargar), en móviles estrechos los botones se hacen un poco más pequeños para que quepan.
 
 ### v45 · 25/12/2026 · Paletas de colores
 - Botón 🎨 en la cabecera para elegir paleta: Original, Mercado, Lavanda y Noche (`colores360.js`). Los colores fijos del CSS pasan a variables `--kN` para que cada paleta los controle.
@@ -617,7 +625,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v45`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v47`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
