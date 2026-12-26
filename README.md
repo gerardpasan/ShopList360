@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v50 · 27/12/2026 · Saludo del inicio
+- Saludo que cambia según la hora, el día y las fechas señaladas (`saludo360.js`, frases en `saludos.js`).
+
 ### v49 · 27/12/2026 · Viajes con PayList360
 - `#viaje=Nombre&f=AAAA-MM-DD` abre el formulario de una cesta de Gastos de viaje con el nombre, la fecha y un grupo ya puestos. No crea nada sin que la persona pulse «Crear cesta». Si ya existe esa cesta, la abre. El texto se limpia y se limita a 60 caracteres.
 - En una cesta de viaje sin gastos, una línea con enlace a PayList360 para reunir dinero antes de salir. Desaparece con el primer gasto.
