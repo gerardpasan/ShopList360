@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v48 · 27/12/2026 · Pie más corto
+- Se retira «Letra grande» y el pie se acorta para que quepa en móviles pequeños.
+
 ### v47 · 27/12/2026 · Letra grande
 - Tamaño de letra (normal, grande o muy grande) en la ventana 🎨 y en el enlace «Letra grande» del pie.
 
