@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-0do4n+ldBrzfhj3fdQnz5t8nxyb76QcArqq9EBNuWJg=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-4rKRKZPmKdu9cYEWqGuvTvqM0xmCI/8xw7o1r+VEz88=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360 · Lista de la compra compartida en familia</title>
@@ -19,6 +19,7 @@
 <meta name="claude:search" content="Aplicación de cestas de la compra compartidas para familias y grupos. Se crean cestas siempre abiertas o de un solo uso, se añaden productos, se tachan al comprarlos y queda registrado quién compró cada cosa. Funciona sin conexión y se instala en el móvil. Lista de la compra colaborativa en verde y rojo.">
 <meta name="theme-color" content="#E9ECE6">
 <link rel="stylesheet" href="saludo360.css">
+<script src="platos.js"></script>
 <script src="saludos.js"></script>
 <script src="saludo360.js"></script>
 <script src="colores360.js" data-app="shoplist360" data-paletas="[[&quot;original&quot;, &quot;Original&quot;, [&quot;#2E6B55&quot;, &quot;#FFCC00&quot;, &quot;#E9ECE6&quot;], &quot;#E9ECE6&quot;], [&quot;mercado&quot;, &quot;Mercado&quot;, [&quot;#954205&quot;, &quot;#FFCC00&quot;, &quot;#E9ECE6&quot;], &quot;#E9ECE6&quot;], [&quot;lavanda&quot;, &quot;Lavanda&quot;, [&quot;#664D95&quot;, &quot;#FFCC00&quot;, &quot;#E9ECE6&quot;], &quot;#E9ECE6&quot;], [&quot;noche&quot;, &quot;Noche&quot;, [&quot;#6ECAA4&quot;, &quot;#1C1C1C&quot;, &quot;#0D0F0C&quot;], &quot;#0D0F0C&quot;]]"></script>
@@ -1034,7 +1035,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v51',APP_DATE='27/12/2026';
+const APP_VERSION='v52',APP_DATE='27/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1242,7 +1243,8 @@ function snapCampos(){const v=$('view');if(!v)return null;const r={h:location.ha
 function restCampos(r){if(!r||r.h!==location.hash)return;const v=$('view');
  for(const id in r.f){const el=document.getElementById(id);if(!el||!v.contains(el))continue;const x=r.f[id];if('c' in x)el.checked=x.c;else if(el.value!==x.v&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===x.v)))el.value=x.v}
  if(r.act){const el=document.getElementById(r.act);if(el&&v.contains(el)){try{el.focus({preventScroll:true});if(r.sel&&el.setSelectionRange)el.setSelectionRange(r.sel[0],r.sel[1])}catch(e){}}}}
-function render(){if(location.hash==='#nueva'&&cfg&&!soloApp()){history.replaceState(null,'',location.pathname+'#cestas');setTimeout(()=>shNueva(null),60)}if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$('demoBar').hidden=true;$('installBtn').hidden=true;$('view').innerHTML=vSoloApp();$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';return}status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';FILT=null;
+function render(){if(location.hash==='#nueva'&&cfg&&!soloApp()){history.replaceState(null,'',location.pathname+'#cestas');setTimeout(()=>shNueva(null),60)}
+ if(location.hash.startsWith('#plato=')&&cfg&&!soloApp()){let n='';try{n=decodeURIComponent(location.hash.slice(7)).slice(0,80)}catch(e){}history.replaceState(null,'',location.pathname+'#recetas');if(n){RC.q=n;if(RECETAS.some(x=>x[1]===n))setTimeout(()=>recetaDelRecetario(n),60);else setTimeout(()=>{const q=$('rcQ');if(q){q.scrollIntoView({block:'center'});q.focus()}toast('Pulsa «Buscar» para ver recetas de '+n)},120)}}if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$('demoBar').hidden=true;$('installBtn').hidden=true;$('view').innerHTML=vSoloApp();$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';return}status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';FILT=null;
  if(!cfg){$('tabs').hidden=true;$('grpName').textContent='';$('view').innerHTML=vWelcome();if(VIAJE&&$('w_grupo'))$('w_grupo').value=VIAJE.n.slice(0,40);return}
  $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
@@ -2063,6 +2065,7 @@ function vRecetas(){const d=RC.dest&&M.cestas[RC.dest];const us=recetasUsadas();
  <div><h1 style="margin:0">Recetas</h1><p class="note" style="margin:4px 0 0">Elige una receta y ShopList360 te prepara la lista de la compra con sus ingredientes.</p></div>
  ${recAyuda(!us.length&&!store.get('rcAyudaVista',0))}
  ${d?`<div class="zone row" style="align-items:center;gap:8px;padding:10px 12px"><span style="flex:1">Se añadirá a <b>${esc(d.nombre)}</b></span><button class="btn sm" data-act="recSinDest">Cambiar</button></div>`:''}
+ ${recTipicos()}
  <div class="card stack" style="gap:10px"><h2 class="rch">1 · Busca en Internet</h2>
   <form id="rcF" class="row" style="gap:8px" role="search"><input id="rcQ" value="${esc(RC.q)}" placeholder="¿Qué quieres cocinar? Ej. paella, lentejas" autocomplete="off" enterkeyhint="search" aria-label="Receta que buscas" style="flex:1;min-width:0"><button class="btn pri">Buscar</button></form>
   <p class="note" style="margin:0">Se abre Google. Cuando elijas la receta, ${/android/i.test(navigator.userAgent)?'pulsa <b>Compartir → ShopList360</b> (o copia el enlace y pégalo abajo).':'copia su enlace y pégalo abajo.'}</p></div>
@@ -2073,6 +2076,11 @@ function vRecetas(){const d=RC.dest&&M.cestas[RC.dest];const us=recetasUsadas();
  <div class="card stack" style="gap:10px"><h2 class="rch">Recetario sin conexión</h2><div class="rcloc" id="rcLoc">${recLocHtml(RC.q)}</div></div>
  ${us.length?`<div class="card stack" style="gap:4px"><h2 class="rch">Usadas hace poco</h2>${us.map((x,k)=>`<div class="row rcus"><button class="rcusb" data-act="recUsada" data-id="${k}"><b>${esc(x.n)}</b><span>${esc(x.h||'Recetario')} · ${new Date(x.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></button><button class="iconb sm" data-act="recBorra" data-id="${k}" aria-label="Quitar ${esc(x.n)} de la lista">✕</button></div>`).join('')}</div>`:''}
  </section>`}
+function recTipicos(){const P=window.PLATOS360;if(!P)return '';const z=P.zona(),l=P.hoy().slice(0,8);
+ return `<div class="card stack" style="gap:10px"><h2 class="rch">Típico estos días</h2>
+  <label class="f">Platos típicos de<select id="rcZona">${P.zonas.map(([k,n])=>`<option value="${esc(k)}"${k===z?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  <div class="row" style="gap:6px;flex-wrap:wrap">${l.map(p=>`<a class="chip" style="text-decoration:none;color:inherit;border-style:solid" href="#plato=${encodeURIComponent(p[0]).replace(/'/g,'%27')}">${esc(p[4]||'')} ${esc(p[0])}</a>`).join('')}</div>
+  <p class="note" style="margin:0">Toca uno: si está en el recetario, te preparamos la lista con sus ingredientes; si no, lo buscas en Internet y pegas el enlace. Tu zona se guarda solo en este móvil.</p></div>`}
 function grupoWeb(){const c=RC.dest&&M.cestas[RC.dest];if(c&&c.g&&c.g!=='priv')return c.g;return myG()[0]||''}
 async function leerReceta(raw){const m=String(raw||'').match(/https?:\/\/[^\s<>"'«»]+/i);
  if(!m){toast('Pega el enlace de una receta (empieza por https://)');return}
@@ -2505,7 +2513,7 @@ document.addEventListener('input',e=>{if(e.target.id==='addN'){pintaSug();return
  if(e.target.id==='qAyuda'){qAyuda=e.target.value;const pos=e.target.selectionStart;render();const n=$('qAyuda');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}
  if(e.target.id==='hQ'){const q=norm(e.target.value);$('hList').querySelectorAll('[data-k]').forEach(l=>l.hidden=q&&!l.dataset.k.includes(q))}
  });
-document.addEventListener('change',e=>{const id=e.target.id;
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='rcZona'){try{localStorage.setItem('shoplist360-zona',e.target.value)}catch(x){}render();return}
  if(e.target.closest&&e.target.closest('#hList')){cuentaHist();return}
  if(id==='rcP'){recPersonas(+e.target.value||4);return}
  if(id==='rcD'){const nw=$('rcNew');if(nw)nw.hidden=!!e.target.value;const r=RC.res;if(r){const ya=new Set(e.target.value?items(e.target.value).filter(i=>!i.hecho).map(i=>norm(i.nombre)):[]);document.querySelectorAll('#rcL .vzrow').forEach((row,k)=>{const x=r.items[k],t=row.querySelector('.tag,span:last-child');if(!x)return;const y=ya.has(norm(row.querySelector('.vzn').value));row.querySelector('input[type=checkbox]').checked=!(x.basico||y);if(t)t.outerHTML=y?'<span class="tag">ya está</span>':x.basico?'<span class="tag">en casa</span>':'<span></span>'})}return}
@@ -2527,7 +2535,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
-<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v51" defer></script>
-<script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días)." defer></script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v52" defer></script>
+<script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días). Si enciendes los recordatorios de temporada, se guarda que los quieres y el último día de uso. La zona de los platos típicos se guarda solo en tu móvil." defer></script>
 </body>
 </html>

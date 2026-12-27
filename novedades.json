@@ -1,5 +1,15 @@
 [
  {
+  "version": "v52",
+  "fecha": "27/12/2026",
+  "titulo": "Platos típicos de cada época",
+  "cambios": [
+   "El saludo del inicio te propone un plato típico de estos días y, si eliges tu zona, el de tu tierra: escudella, sopes mallorquines, fabada, calçots… Con «Buscar la receta» vas directo a Recetas.",
+   "En Recetas, nuevo apartado «Típico estos días» para elegir tu zona y ver los platos de temporada. La zona se guarda solo en tu móvil.",
+   "El saludo ya no lleva botón: el de «Ver mis cestas» no hacía nada porque ya estabas en tus cestas."
+  ]
+ },
+ {
   "version": "v51",
   "fecha": "27/12/2026",
   "titulo": "Recordatorios de temporada",

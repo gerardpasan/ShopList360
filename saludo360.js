@@ -5,7 +5,9 @@
      boton: 'clase de botón de la app',
      frases: [ { cuando: { franja: ['manana'], dias: [1,2,3,4,5], desde: '12-15', hasta: '01-06' },
                  e: '☕', t: 'Título', s: 'Frase. {n} se cambia por los días que faltan a «cuenta»', cuenta: '01-06',
-                 b: { txt: 'Empezar', click: '#go' } | { txt: 'Ver', href: '#proyectos' } } ]
+                 b: { txt: 'Empezar', click: '#go' } | { txt: 'Ver', href: '#proyectos' },   (botón; mejor no usarlo)
+                 l: { txt: 'Buscar la receta', href: '#plato=…' } } ],                       (enlace discreto)
+     extra: function (ahora) { return [ …frases calculadas al momento… ]; }                (opcional)
    }
    Uso: un hueco <div data-saludo360></div> (se rellena solo) o window.saludo360() dentro de una plantilla.
    La frase se mantiene durante la franja del día y rota cada día. Sin internet, sin datos, sin código en línea. */
@@ -26,6 +28,7 @@
 
   function elegir(ahora) {
     var C = window.SALUDOS360 || {}, L = Array.isArray(C.frases) ? C.frases : [];
+    if (typeof C.extra === 'function') { try { L = L.concat(C.extra(ahora) || []); } catch (e) {} } // frases que cada app calcula al momento
     var f = franja(ahora.getHours()), md = mmdd(ahora), dow = ahora.getDay();
     // Frases de temporada (con fechas) y frases del día. Para que cambie durante el día, la de temporada
     // sale por la mañana y por la tarde; al mediodía, por la noche y de madrugada sale la de la hora.
@@ -58,6 +61,8 @@
       if (x.b.href) boton = '<a class="s360-b ' + cls + '" href="' + esc(x.b.href) + '">' + txt(x.b.txt) + '</a>';
       else if (x.b.click) boton = '<button type="button" class="s360-b ' + cls + '" data-s360-click="' + esc(x.b.click) + '">' + txt(x.b.txt) + '</button>';
     }
+    // Enlace discreto (sin botón): p. ej. «Buscar la receta»
+    if (x.l && x.l.txt && /^#[A-Za-z0-9_=%.-]{1,120}$/.test(x.l.href || '')) boton += '<a class="s360-l" href="' + esc(x.l.href) + '">' + txt(x.l.txt) + ' ›</a>';
     return '<div class="s360" data-franja="' + r.f + '">' +
       '<span class="s360-e" aria-hidden="true">' + esc(x.e || '👋') + '</span>' +
       '<div class="s360-c"><div class="s360-h">' + HOLA[r.f] + '</div>' +

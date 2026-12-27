@@ -12,3 +12,6 @@
 .s360-b{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none}
 @keyframes s360b{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-8deg) translateY(-2px)}40%{transform:rotate(6deg) translateY(0)}60%{transform:rotate(0) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){.s360-e{animation:none}}
+
+.s360-l{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.s360-l:hover,.s360-l:focus-visible{opacity:1}

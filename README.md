@@ -19,6 +19,10 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v52 · 27/12/2026 · Platos típicos
+- `platos.js`: platos típicos por época y por zona (16 zonas, elegidas en Recetas y guardadas en el móvil; Canarias se detecta por la zona horaria). El saludo propone uno con un enlace discreto «Buscar la receta» (`#plato=`), que abre el recetario o deja la búsqueda preparada.
+- Saludo sin botones (el de «Ver mis cestas» no hacía nada en la propia pantalla de cestas). `saludo360.js` admite `extra` (frases calculadas) y `l` (enlace discreto).
+
 ### v51 · 27/12/2026 · Recordatorios de temporada
 - Interruptor «Recordatorios de temporada» en Grupos → Avisos en el móvil, apagado por defecto. Se ofrece una vez tras crear una cesta.
 - Hasta 10 avisos al año (dos por ocasión: uno con margen y otro de recordatorio), a las 11:00, separados 6 días como mínimo y nunca a quien ha usado la app en los 3 últimos días. Textos y fechas en la tabla `sl360_temporada`.
