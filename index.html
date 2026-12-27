@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-ncv8lwQUeNlaD4fj4fYzx15iJ0ryPdfgy4+8GhCH4ac=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-0Ct5lhC5/qDU5P+ZfzawdNVSjtjrA80ebavD5P/Uf44=' 'sha256-0do4n+ldBrzfhj3fdQnz5t8nxyb76QcArqq9EBNuWJg=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360 · Lista de la compra compartida en familia</title>
@@ -1034,7 +1034,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 </script>
 <script>
 {
-const APP_VERSION='v50',APP_DATE='27/12/2026';
+const APP_VERSION='v51',APP_DATE='27/12/2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -1242,7 +1242,7 @@ function snapCampos(){const v=$('view');if(!v)return null;const r={h:location.ha
 function restCampos(r){if(!r||r.h!==location.hash)return;const v=$('view');
  for(const id in r.f){const el=document.getElementById(id);if(!el||!v.contains(el))continue;const x=r.f[id];if('c' in x)el.checked=x.c;else if(el.value!==x.v&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===x.v)))el.value=x.v}
  if(r.act){const el=document.getElementById(r.act);if(el&&v.contains(el)){try{el.focus({preventScroll:true});if(r.sel&&el.setSelectionRange)el.setSelectionRange(r.sel[0],r.sel[1])}catch(e){}}}}
-function render(){if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$('demoBar').hidden=true;$('installBtn').hidden=true;$('view').innerHTML=vSoloApp();$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';return}status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';FILT=null;
+function render(){if(location.hash==='#nueva'&&cfg&&!soloApp()){history.replaceState(null,'',location.pathname+'#cestas');setTimeout(()=>shNueva(null),60)}if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$('demoBar').hidden=true;$('installBtn').hidden=true;$('view').innerHTML=vSoloApp();$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';return}status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';FILT=null;
  if(!cfg){$('tabs').hidden=true;$('grpName').textContent='';$('view').innerHTML=vWelcome();if(VIAJE&&$('w_grupo'))$('w_grupo').value=VIAJE.n.slice(0,40);return}
  $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
  const r=route();document.querySelectorAll('[data-tab]').forEach(a=>a.toggleAttribute('aria-current',false)||(a.dataset.tab===(r.v==='cesta'?'cestas':r.v)&&a.setAttribute('aria-current','page')));
@@ -1390,7 +1390,8 @@ function vGrupos(){const me=who(cfg.yo.id);
  <div class="card stack"><h2>Sincronización</h2><p class="note">${cfg.sync?`Conectada${cfg.sync.url===CLOUD_DEF.url?' al servidor de ShopList360':''}. Última sincronización: ${lastSync?esc(when(lastSync)):'nunca'}.${syncErr?' Último error: '+esc(syncErr):''} Sin cobertura, los cambios se guardan aquí y se envían solos al volver la conexión.`:'Se configura una sola vez con los datos de tu proyecto de Supabase (mira el README). Los demás entran con el enlace de invitación.'}</p>
  <details${cfg.sync?'':' open'}><summary>${cfg.sync?'Avanzado: usar otro servidor':'Conectar'}</summary><div class="stack" style="margin-top:8px"><label class="f">URL del proyecto<input id="sUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.sync?.url||'')}" inputmode="url"></label><label class="f">Clave pública (publishable, empieza por sb_publishable_)<input id="sKey" value="${esc(cfg.sync?.key||'')}" autocomplete="off"></label><div class="row"><button class="btn pri" data-act="saveSync">Guardar y probar</button>${cfg.sync&&cfg.sync.url!==CLOUD_DEF.url?'<button class="btn" data-act="syncDef">Volver al servidor de ShopList360</button>':''}${cfg.sync?'<button class="btn" data-act="syncNow">Sincronizar ahora</button>':''}</div></div></details></div>
  <div class="card stack"><h2>Avisos en el móvil</h2><p class="note">${!('Notification' in window)?(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio para poder recibir avisos.':'Este navegador no permite avisos.'):Notification.permission==='granted'?(pushActivo()?'Activados, <b>también con la app cerrada</b>: te avisará de los recordatorios y cuando alguien cambie una lista. La campana de arriba muestra todas las novedades.':'Activados mientras la app está abierta o en segundo plano.'+(pushOK()?' Con la app cerrada se activan al tener conexión.':isIOS()?' Con la app cerrada solo funcionan en iPhone con la app instalada en la pantalla de inicio (iOS 16.4 o posterior).':'')):Notification.permission==='denied'?'Bloqueados. Puedes activarlos en los ajustes del navegador o del móvil.':'Recibe un aviso cuando alguien añada, tache o cambie algo, o te invite.'}</p>${'Notification' in window&&Notification.permission==='default'?'<button class="btn pri" data-act="notifOn">Activar avisos</button>':''}${'Notification' in window&&Notification.permission==='granted'&&pushOK()&&!pushActivo()?'<button class="btn" data-act="notifOn">Activar avisos con la app cerrada</button>':''}
- <label class="ck tgl"><input type="checkbox" data-act="avisoToca"${cfg.avisoToca===false?'':' checked'}><span><b>Avisarme cuando toque hacer la compra</b><small>Un aviso a la semana como mucho («Ya toca hacer la compra»), cuando en tus cestas semanales falte algo que soléis comprar. Sin detallar productos.${pushActivo()?'':' Necesita los avisos con la app cerrada activados.'}</small></span></label></div>
+ <label class="ck tgl"><input type="checkbox" data-act="avisoToca"${cfg.avisoToca===false?'':' checked'}><span><b>Avisarme cuando toque hacer la compra</b><small>Un aviso a la semana como mucho («Ya toca hacer la compra»), cuando en tus cestas semanales falte algo que soléis comprar. Sin detallar productos.${pushActivo()?'':' Necesita los avisos con la app cerrada activados.'}</small></span></label>
+ <label class="ck tgl"><input type="checkbox" data-act="temporada"${cfg.temporada?' checked':''}><span><b>Recordatorios de temporada</b><small>Unos pocos avisos al año para preparar con tiempo la compra de Navidad, el verano, la vuelta al cole o Todos los Santos. Nunca de noche, y no te llegan si has usado la app esos días.</small></span></label></div>
  <div class="card stack"><h2>Compartir la app</h2><p class="note">Envía ShopList360 a quien quieras. Solo recibe la app, no tus cestas.</p><button class="btn" data-act="shareApp">Compartir la app</button></div>
  <div class="card stack"><h2>Copias de seguridad</h2><p class="note">Guarda todas tus cestas e historial en un archivo, o recupéralo en otro móvil.</p><div class="row"><button class="btn" data-act="export">Guardar copia</button><label class="btn">Recuperar copia<input type="file" id="impF" accept="application/json,.json" hidden></label></div></div>
  <div class="card stack"><h2>Instalar en el móvil</h2><p class="note">${isStandalone()?'Ya la estás usando instalada.':'Instálala para abrirla desde un icono y usarla sin cobertura.'}</p>${isStandalone()?'':'<button class="btn pri" data-act="install">Descarga App</button>'}</div>
@@ -1832,9 +1833,20 @@ function pushProg(fn,body){if(!cfg.sync?.url)return;cfg.pushQ=cfg.pushQ||[];cfg.
 let pushQBusy=false;// la cola de avisos programados se envía de uno en uno, sin duplicados
 async function pushQ(){if(pushQBusy){pushQBusy=2;return}if(!cfg?.pushQ?.length||!cfg.sync?.url||!navigator.onLine||!cfg.pushEp)return;pushQBusy=true;try{await pushQ1()}finally{const otra=pushQBusy===2;pushQBusy=false;if(otra&&cfg?.pushQ?.length)setTimeout(pushQ,50)}}
 async function pushQ1(){cfg.pushQ=cfg.pushQ.filter(x=>/^sl360_push_prog_ep(_del)?$/.test(x.fn));for(const it of [...cfg.pushQ]){try{await rpc(it.fn,{...it.body,ep:cfg.pushEp});cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}catch(e){if(!navigator.onLine)break;cfg.pushQ=cfg.pushQ.filter(x=>x.k!==it.k);save()}}}
+async function tempPon(on){cfg.temporada=!!on;cfg.tempOfr=1;save();
+ if(on&&!pushActivo()){if(!('Notification' in window)){cfg.temporada=false;save();toast(isIOS()?'En iPhone, instala primero la app en la pantalla de inicio':'Este navegador no permite avisos');return}
+  const r=await Notification.requestPermission();if(r!=='granted'){cfg.temporada=false;save();toast('Para recibirlos hay que permitir los avisos en este móvil');render();return}
+  if(!(await pushAlta(true))){cfg.temporada=false;save();toast('No se han podido activar ahora. Prueba de nuevo con conexión desde Grupos');render();return}}
+ cfg.tempT=0;await tempUso();toast(on?'Te avisaremos unas pocas veces al año, con tiempo':'Ya no recibirás recordatorios de temporada')}
+async function tempUso(){if(!cfg||cfg.demo||!cfg.pushEp||!navigator.onLine)return;const on=!!cfg.temporada;
+ if(cfg.tempEp===cfg.pushEp&&cfg.tempOn===on&&Date.now()-(cfg.tempT||0)<6*36e5)return;
+ if(!on&&cfg.tempOn===undefined&&cfg.tempEp===undefined)return;// nunca encendidos: no hace falta avisar al servidor
+ try{await rpc('sl360_push_temp',{ep:cfg.pushEp,on_:on});cfg.tempEp=cfg.pushEp;cfg.tempOn=on;cfg.tempT=Date.now();save()}catch(e){}}
+function tempOfrece(){if(!cfg||cfg.demo||cfg.tempOfr||cfg.temporada)return;cfg.tempOfr=1;save();
+ setTimeout(()=>{if($('scrim').classList.contains('on'))return;sheet(`${shHead('¿Te avisamos en fechas señaladas?')}<p style="margin:0">Unos pocos avisos al año para preparar <b>con tiempo</b> la compra de Navidad, el verano, la vuelta al cole o Todos los Santos.</p><p class="note" style="margin:0">Nunca de noche, y no te llegan si ya has usado la app esos días. Puedes quitarlos cuando quieras en Grupos → Avisos en el móvil.</p><button class="btn pri wide" data-act="tempSi">Sí, avísame</button><button class="btn wide" data-act="tempNo">No, gracias</button>`)},1800)}
 const pushActivo=()=>!!(cfg?.pushSig&&pushOK()&&Notification.permission==='granted');
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const t=e.data?.t;if(t==='push'){try{sync()}catch(x){}}if(t==='resub'){cfg.pushSig='';pushAlta(true)}if(t==='ir'){const h=e.data.h;if(/^#[A-Za-z0-9_=-]{1,80}$/.test(h||'')){if(location.hash===h)render();else location.hash=h;try{sync()}catch(x){}}}});
-setInterval(()=>{pushQ();pushAlta()},60000);setTimeout(()=>{pushQ();pushAlta()},3000);window.addEventListener('online',()=>setTimeout(()=>{pushQ();pushAlta()},1500));
+setInterval(()=>{pushQ();pushAlta().then(tempUso)},60000);setTimeout(()=>{pushQ();pushAlta().then(tempUso)},3000);window.addEventListener('online',()=>setTimeout(()=>{pushQ();pushAlta()},1500));
 
 
 /* ===== v20: seguridad — validar todo lo que llega de fuera ===== */
@@ -2288,7 +2300,7 @@ const A={
    const r=await crearGrupo(gn,ps,id,n);g=r.g;msg='Grupo «'+gn+'» creado'+(r.sent.length?' e invitación enviada a '+lista(r.sent.map(x=>who(x).nombre)):'')}
   commit(()=>{emit('cesta.crear',id,null,datos,g);
    if(from&&!viaje&&!isViaje(M.cestas[from])){const seen=new Set();for(const i of items(from).sort((a,b)=>a.addEn-b.addEn)){if(!inc&&i.hecho)continue;const k=norm(i.nombre);if(seen.has(k))continue;seen.add(k);emit('item.add',id,uid(),{nombre:i.nombre,cant:i.cant,nota:i.nota})}}
-   closeSheet();location.hash='cesta-'+id});toast(msg)},
+   closeSheet();location.hash='cesta-'+id});toast(msg);tempOfrece()},
  copiar(b){shNueva(M.cestas[b.dataset.id])},
  open(b){closeSheet();location.hash='cesta-'+b.dataset.open},
  tick(b){const i=M.items[b.dataset.id];if(!i)return;const was=i.hecho;if(b.dataset.close)closeSheet();
@@ -2315,6 +2327,9 @@ const A={
  historial(b){shHistorial(b.dataset.id)},
  tocaTodos(b){const c=M.cestas[b.dataset.id];if(!c)return;const t=tocaDe(c);let n=0;commit(()=>t.forEach(x=>{if(addItem(c.id,x.nombre,''))n++}));toast(n+' añadidos');planToca(true)},
  tocaNo(b){const c=M.cestas[b.dataset.id],k=b.dataset.k;if(!c)return;const x=frecuencias(c.id).get(k);const o=snoozes();const ahora=Date.now();for(const kk in o)if(o[kk]<ahora)delete o[kk];o[c.id+'|'+k]=ahora+Math.max(3,(x&&x.cada)||7)*UN_DIA;store.set('tocaNo',o);render();planToca(true)},
+ async temporada(b){await tempPon(!cfg.temporada);render()},
+ tempSi(){closeSheet();tempPon(true)},
+ tempNo(){closeSheet();toast('De acuerdo. Puedes encenderlos cuando quieras en Grupos → Avisos en el móvil')},
  avisoToca(){cfg.avisoToca=cfg.avisoToca===false;save();planToca(true);render();toast(cfg.avisoToca===false?'Ya no te avisaremos de la compra':'Te avisaremos cuando toque hacer la compra')},
  addMany(){const cid=$('hId').value,ch=[...$('hList').querySelectorAll('input:checked:not(:disabled)')];if(!ch.length){toast('Marca algún producto');return}
   commit(()=>ch.forEach(x=>addItem(cid,x.value,x.dataset.q)));closeSheet();toast(ch.length+' añadidos')},
@@ -2512,7 +2527,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
-<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v50" defer></script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v51" defer></script>
 <script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días)." defer></script>
 </body>
 </html>

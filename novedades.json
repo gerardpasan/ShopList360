@@ -1,5 +1,14 @@
 [
  {
+  "version": "v51",
+  "fecha": "27/12/2026",
+  "titulo": "Recordatorios de temporada",
+  "cambios": [
+   "Nuevo en Grupos → Avisos en el móvil: «Recordatorios de temporada». Si lo enciendes, la app te avisa unas pocas veces al año para preparar con tiempo la compra de Navidad, el verano, la vuelta al cole o Todos los Santos.",
+   "Viene apagado. Nunca avisa de noche y no te llega si ya has usado la app esos días."
+  ]
+ },
+ {
   "version": "v50",
   "fecha": "27/12/2026",
   "titulo": "Un saludo distinto cada rato",

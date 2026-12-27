@@ -19,6 +19,11 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v51 · 27/12/2026 · Recordatorios de temporada
+- Interruptor «Recordatorios de temporada» en Grupos → Avisos en el móvil, apagado por defecto. Se ofrece una vez tras crear una cesta.
+- Hasta 10 avisos al año (dos por ocasión: uno con margen y otro de recordatorio), a las 11:00, separados 6 días como mínimo y nunca a quien ha usado la app en los 3 últimos días. Textos y fechas en la tabla `sl360_temporada`.
+- `#nueva` abre directamente «Nueva cesta».
+
 ### v50 · 27/12/2026 · Saludo del inicio
 - Saludo que cambia según la hora, el día y las fechas señaladas (`saludo360.js`, frases en `saludos.js`).
 
