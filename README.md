@@ -19,6 +19,9 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v54 · 28/12/2026 · Recordatorios activados por defecto
+- `cfg.temporada` vale por defecto «sí» (`tempOn()`); solo se apaga si la persona lo desmarca o dice «No, gracias». La pregunta tras la primera cesta solo sale si aún no se han permitido los avisos.
+
 ### v53 · 27/12/2026 · Recetas típicas
 - 64 recetas regionales en `RECETAS` (todas las de `platos.js`). `#plato=` admite el nombre o su slug.
 - Recordatorios de temporada: 11 avisos de «plato del mes» (`sl360_temporada.plato`), elegidos en la base de datos según la zona (`sl360_push_subs.zona`, la que se elige en Recetas) con `sl360_plato_hoy` y la tabla `sl360_platos` (`supabase-platos.sql`).

@@ -1,5 +1,14 @@
 [
  {
+  "version": "v54",
+  "fecha": "28/12/2026",
+  "titulo": "Recordatorios de temporada activados",
+  "cambios": [
+   "Los recordatorios de temporada vienen activados, como en SecretGift360 y NextStop360. Solo llegan si has permitido los avisos de la app.",
+   "Para quitarlos, desmarca «Recordatorios de temporada» en Grupos → Avisos en el móvil."
+  ]
+ },
+ {
   "version": "v53",
   "fecha": "27/12/2026",
   "titulo": "Recetas típicas de cada zona",
