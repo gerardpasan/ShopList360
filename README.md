@@ -19,6 +19,11 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 
 ## Historial de versiones
 
+### v53 · 27/12/2026 · Recetas típicas
+- 64 recetas regionales en `RECETAS` (todas las de `platos.js`). `#plato=` admite el nombre o su slug.
+- Recordatorios de temporada: 11 avisos de «plato del mes» (`sl360_temporada.plato`), elegidos en la base de datos según la zona (`sl360_push_subs.zona`, la que se elige en Recetas) con `sl360_plato_hoy` y la tabla `sl360_platos` (`supabase-platos.sql`).
+- jsPDF sale de `index.html` a `jspdf.js` y se carga al abrir «Enviar» (la página pasa de 783 KB a 420 KB y Google deja de ver «/Popup», «/FontBBox»… como enlaces).
+
 ### v52 · 27/12/2026 · Platos típicos
 - `platos.js`: platos típicos por época y por zona (16 zonas, elegidas en Recetas y guardadas en el móvil; Canarias se detecta por la zona horaria). El saludo propone uno con un enlace discreto «Buscar la receta» (`#plato=`), que abre el recetario o deja la búsqueda preparada.
 - Saludo sin botones (el de «Ver mis cestas» no hacía nada en la propia pantalla de cestas). `saludo360.js` admite `extra` (frases calculadas) y `l` (enlace discreto).

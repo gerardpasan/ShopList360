@@ -1,5 +1,15 @@
 [
  {
+  "version": "v53",
+  "fecha": "27/12/2026",
+  "titulo": "Recetas típicas de cada zona",
+  "cambios": [
+   "64 recetas típicas nuevas en el recetario: escudella, calçots, sopes mallorquines, fabada, pulpo a la gallega, marmitako, papas arrugadas… Al tocar un plato típico te preparamos la lista con sus ingredientes.",
+   "Si tienes encendidos los recordatorios de temporada, una vez al mes te llega un plato típico de estos días de tu zona (la eliges en Recetas).",
+   "La app abre más rápido: lo necesario para crear los PDF solo se descarga cuando vas a enviar una lista."
+  ]
+ },
+ {
   "version": "v52",
   "fecha": "27/12/2026",
   "titulo": "Platos típicos de cada época",

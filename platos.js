@@ -121,5 +121,6 @@ window.PLATOS360 = {
     var vistos = {};
     return vale.sort(function (a, b) { return orden(a) - orden(b); }).filter(function (p) { if (vistos[p[0]]) return false; vistos[p[0]] = 1; return true; });
   },
+  slug: function (n) { return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); },
   nombreZona: function (z) { var x = this.zonas.filter(function (q) { return q[0] === z; })[0]; return x ? x[1] : ''; }
 };

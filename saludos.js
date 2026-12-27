@@ -16,7 +16,7 @@ window.SALUDOS360 = {
     { cuando: { desde: '09-01', hasta: '09-15' }, e: '🎒', t: 'Vuelta al cole', s: 'Material, almuerzos y meriendas: todo en una cesta compartida.' },
     { cuando: { desde: '10-25', hasta: '10-31' }, e: '🎃', t: 'Castañas y panellets', s: 'Llega Todos los Santos: ¿qué falta para la fiesta?' }
   ],
-  // Plato típico de hoy (cambia cada día y en cada franja): «Buscar la receta» abre Recetas con ese plato
+  // Plato típico de hoy (cambia cada día y en cada franja): «Ver la receta» abre Recetas con ese plato
   extra: function (ahora) {
     var P = window.PLATOS360; if (!P) return [];
     var todos = P.hoy(ahora), deZona = todos.filter(function (p) { return p[3]; });
@@ -25,8 +25,8 @@ window.SALUDOS360 = {
     var frase = function (p, franja, t) {
       var esZona = p[3] && z === p[3];
       return { cuando: { franja: [franja], dias: [0, 1, 2, 3, 4, 5, 6] }, e: p[4] || '🍽️', t: t.replace('{p}', p[0].charAt(0).toLowerCase() + p[0].slice(1)),
-        s: esZona ? 'Lo típico estos días en ' + P.nombreZona(z) + '. Busca la receta y apunta lo que falte.' : 'Muy de estos días. Busca la receta y apunta lo que falte.',
-        l: { txt: 'Buscar la receta', href: '#plato=' + encodeURIComponent(p[0]).replace(/'/g, '%27') } };
+        s: esZona ? 'Lo típico estos días en ' + P.nombreZona(z) + '. Te preparamos la lista con sus ingredientes.' : 'Muy de estos días. Te preparamos la lista con sus ingredientes.',
+        l: { txt: 'Ver la receta', href: '#plato=' + P.slug(p[0]) } };
     };
     var a = l[dia % l.length], b = l[(dia + 1) % l.length];
     return [frase(a, 'mediodia', '¿Y si hoy toca {p}?'), frase(b, 'tarde', 'Para cenar o para mañana: {p}'), frase(a, 'manana', 'Idea para hoy: {p}')];
