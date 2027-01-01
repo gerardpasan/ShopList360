@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-y7E95TgovP54w37ggCkSy99ExeewtqmgaQk/gQAfRVk=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-SAada4on+73KjuQrj8dkoi+aLchw2P8/R2MYo4BXOV8=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360 · Lista de la compra compartida en familia</title>
@@ -635,7 +635,7 @@ html[data-pal=noche]{color-scheme:dark;--k2:#111312;--k3:#0C110E;--k4:#90D1AC;--
 
 <script>
 {
-const APP_VERSION='v54',APP_DATE='28/12/2026';
+const APP_VERSION='v55',APP_DATE='01/01/2027';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -657,8 +657,11 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1
    cfg: {yo:{id,nombre}, grupos:[{id,nombre,cur}], sync:{url,key}|null, keys:{pub,priv}, visto, invOk, acc, demo}
    Each event carries g: the group it belongs to ('priv' = only this phone). Each group has its own secret id,
    so a phone only ever downloads the groups it belongs to. */
-let cfg=store.get('cfg',null);
-let EV=store.get('ev',[]);
+// v47: enlace para VER un viaje sin la app (#ver=CÓDIGO). En ese modo no se lee ni se escribe nada de este móvil.
+const VER=(location.hash.match(/^#ver=([A-Za-z0-9_-]{22,64})$/)||[])[1]||null;
+if(VER)store.set=()=>true;
+let cfg=VER?null:store.get('cfg',null);
+let EV=VER?[]:store.get('ev',[]);
 // v32: quita cambios repetidos (mismo id) que pudieran haberse colado, p. ej. al recuperar una copia
 {const vis=new Set(),antes=Array.isArray(EV)?EV.length:0;EV=(Array.isArray(EV)?EV:[]).filter(e=>e&&e.id&&!vis.has(e.id)&&vis.add(e.id));if(EV.length!==antes){try{store.set('ev',EV)}catch(e){}}}
 let pend=store.get('pend',[]);
@@ -843,7 +846,7 @@ function snapCampos(){const v=$('view');if(!v)return null;const r={h:location.ha
 function restCampos(r){if(!r||r.h!==location.hash)return;const v=$('view');
  for(const id in r.f){const el=document.getElementById(id);if(!el||!v.contains(el))continue;const x=r.f[id];if('c' in x)el.checked=x.c;else if(el.value!==x.v&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===x.v)))el.value=x.v}
  if(r.act){const el=document.getElementById(r.act);if(el&&v.contains(el)){try{el.focus({preventScroll:true});if(r.sel&&el.setSelectionRange)el.setSelectionRange(r.sel[0],r.sel[1])}catch(e){}}}}
-function render(){if(location.hash==='#nueva'&&cfg&&!soloApp()){history.replaceState(null,'',location.pathname+'#cestas');setTimeout(()=>shNueva(null),60)}
+function render(){if(VER)return verRender();if(location.hash==='#nueva'&&cfg&&!soloApp()){history.replaceState(null,'',location.pathname+'#cestas');setTimeout(()=>shNueva(null),60)}
  if(location.hash.startsWith('#plato=')&&cfg&&!soloApp()){let n='';try{n=decodeURIComponent(location.hash.slice(7)).slice(0,80)}catch(e){}history.replaceState(null,'',location.pathname+'#recetas');if(n){const sl=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!RECETAS.some(x=>x[1]===n)){const r=RECETAS.find(x=>sl(x[1])===sl(n));if(r)n=r[1]}RC.q=n;if(RECETAS.some(x=>x[1]===n))setTimeout(()=>recetaDelRecetario(n),60);else setTimeout(()=>{const q=$('rcQ');if(q){q.scrollIntoView({block:'center'});q.focus()}toast('Pulsa «Buscar» para ver recetas de '+n)},120)}}if(soloApp()){$('status').hidden=true;$('tabs').hidden=true;$('demoBar').hidden=true;$('installBtn').hidden=true;$('view').innerHTML=vSoloApp();$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';return}status();bellUI();$('ver').textContent='ShopList360 '+APP_VERSION+' · '+APP_DATE+' · by GpM1978';FILT=null;
  if(!cfg){$('tabs').hidden=true;$('grpName').textContent='';$('view').innerHTML=vWelcome();if(VIAJE&&$('w_grupo'))$('w_grupo').value=VIAJE.n.slice(0,40);return}
  $('tabs').hidden=false;$('demoBar').hidden=!cfg.demo;$('grpName').textContent=!cfg.grupos.length?'Sin grupo':cfg.grupos.length===1?GN(cfg.grupos[0].id):cfg.grupos.length+' grupos';
@@ -921,6 +924,7 @@ function vCesta(id){const c=M.cestas[id];if(c&&misInv().some(e=>e.c===id))okInv(
   <button role="menuitem" data-act="invitar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>${c.privada?'Compartir con un grupo':'Invitar'}</button>
   <button role="menuitem" data-act="enviar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Enviar (PDF o WhatsApp)</button>
   ${V?'':`<button role="menuitem" data-act="recDesde" data-id="${esc(id)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M9 7.5c0-1.2 1.2-1.3 1.2-2.5M13.8 7.5c0-1.2 1.2-1.3 1.2-2.5"/></svg>Añadir desde una receta</button>`}
+  ${V&&!c.privada&&c.g!=='priv'&&!cfg.demo?`<button role="menuitem" data-act="verShare" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Compartir para ver</button>`:''}
   ${V?'':`<button role="menuitem" data-act="siri" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10 8.5a3 3 0 0 1 4 0M9 6.2a5.5 5.5 0 0 1 6 0"/></svg>Añadir con Siri / reloj</button>`}
   <button role="menuitem" data-act="aviso" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3"/></svg>Recordatorio</button>
   <button role="menuitem" data-act="copiar" data-id="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Hacer copia</button>
@@ -1148,7 +1152,7 @@ function entreUI(i,c,sel0){const ms=cMembers(c),parts=partsDe(c),sel=new Set(sel
 function leerEntre(c){const ms=cMembers(c),parts=partsDe(c);const v=[...document.querySelectorAll('#sheet input[name=entre]:checked')].map(x=>x.value).filter(x=>ms.includes(x));
  if(!v.length)return null;return v.length===parts.length&&parts.every(x=>v.includes(x))?[]:v}
 document.addEventListener('change',e=>{if(e.target.name!=='entre')return;const n=document.querySelectorAll('#sheet input[name=entre]:checked').length,t=document.querySelectorAll('#sheet input[name=entre]').length;const el=$('entreN');if(el)el.textContent=n===t?'todos':n+' de '+t});
-const entreTag=(i,c)=>{if(!c.gastos||c.privada||!Array.isArray(i.entre)||!i.entre.length)return '';const es=entreDe(i,c,partsDe(c));return `<span class="ent" title="Solo entre: ${esc(lista(es.map(x=>x===cfg.yo.id?'yo':who(x).nombre)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>${es.length}</span>`};
+const entreTag=(i,c)=>{if(!c.gastos||c.privada||!Array.isArray(i.entre)||!i.entre.length)return '';const es=entreDe(i,c,partsDe(c));return `<span class="ent" title="Solo entre: ${esc(lista(es.map(x=>cfg&&x===cfg.yo.id?'yo':who(x).nombre)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>${es.length}</span>`};
 const eur=c=>money(c/100);
 function repartoTxt(c){const g=gastos(c),nm=id=>who(id).nombre;
  return ['*Reparto · '+c.nombre+'*',...(g.desigual?['Total: '+eur(g.total)+' (cada gasto entre sus personas)','','A cada uno le toca:',...g.ids.filter(id=>g.share[id]).map(id=>'· '+nm(id)+': '+eur(g.share[id]))]:['Total: '+eur(g.total)+' entre '+g.parts.length+' personas ('+(g.parts.length?eur(Math.round(g.total/g.parts.length)):'')+' cada una)']),'',
@@ -1219,6 +1223,48 @@ async function siriRecoger(){const s=cfg.siri?.priv;if(!s?.codigo||!cfg.keys)ret
    emit('item.add',dest.id,uid(),{nombre,cant:String(it?.cant||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,20),via:'siri'},'priv');n++}}
  save();try{await rpc('sl360_voz_borrar',{codigo:s.codigo,ids})}catch(e){}
  if(n){build();toast('Siri ha añadido '+n+(n===1?' producto':' productos')+' a «'+dest.nombre+'»')}return n>0}
+
+/* ---------- v47: compartir un viaje para verlo sin la app ---------- */
+const verLink=c=>location.origin+location.pathname+'#ver='+c;
+function verSheet(cid){const c=M.cestas[cid];if(!c)return;const codigo=cfg.ver?.[cid];
+ sheet(`${shHead('Compartir para ver')}
+ <p style="margin:0">Cualquiera con el enlace ve <b>${esc(c.nombre)}</b> al día: los gastos, quién pagó, el total y quién paga a quién. <b>Sin instalar nada y sin poder cambiar nada.</b></p>
+ ${codigo?`<code style="display:block;font:600 13px var(--mono);word-break:break-all;background:var(--k11);border:1px dashed var(--secb);border-radius:8px;padding:8px;user-select:all">${esc(verLink(codigo))}</code>
+  <div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Gastos del viaje «'+c.nombre+'» en ShopList360. Se actualiza solo; no hace falta instalar nada:\n'+verLink(codigo))}">Enviar por WhatsApp</a><button class="btn" data-act="verCopia" data-id="${esc(cid)}">Copiar enlace</button></div>
+  <p class="note" style="margin:0">Solo deja ver <b>este viaje</b> (ni tus otras cestas ni el grupo). Mándalo solo a quien toque. Deja de funcionar 2 meses después de cerrar el viaje, o antes si lo anulas.</p>
+  <button class="btn ghost wide" data-act="verAnular" data-id="${esc(cid)}" style="color:var(--red)">Anular el enlace</button>`
+ :`<p class="note" style="margin:0">Ideal para quien está en el viaje pero no tiene la app (las «personas sin app»). Necesita conexión.</p><button class="btn pri wide" data-act="verCrear" data-id="${esc(cid)}">Crear enlace</button>`}
+ <button class="btn wide" data-act="close">Cerrar</button>`)}
+let VST={cargando:true,error:'',t:0,c:null};
+async function verCargar(){if(!VER)return;
+ try{const r=await fetch(CLOUD_DEF.url+'/rest/v1/rpc/sl360_ver_datos',{method:'POST',headers:{apikey:CLOUD_DEF.key,'Content-Type':'application/json'},body:JSON.stringify({codigo:VER})});
+  if(!r.ok)throw new Error('http');const o=await r.json();
+  if(o?.error){VST={...VST,cargando:false,error:o.error};return verRender()}
+  const filas=(Array.isArray(o.filas)?o.filas:[]).map(x=>sano(x,'gver')).filter(Boolean);
+  cfg={yo:{id:'__ver',nombre:''},grupos:[{id:'gver',nombre:''}]};EV=filas;build();cfg=null; // modelo solo en memoria
+  VST={cargando:false,error:'',t:Date.now(),c:M.cestas[o.cesta]||null}}
+ catch(e){console.warn('ver',e&&e.message);VST={...VST,cargando:false,error:VST.c?'':'red'};if(VST.c)VST.sinRed=true}
+ verRender()}
+function verRender(){['tabs','status','bellBtn','filtBtn','installBtn','demoBar'].forEach(i=>{const x=$(i);if(x)x.hidden=true});document.querySelectorAll('[data-act=shareApp]').forEach(x=>x.hidden=true);
+ $('grpName').textContent='Solo para ver';$('ver').textContent='ShopList360 '+APP_VERSION+' · by GpM1978';
+ const promo=`<div class="zone stack" style="gap:8px;margin-top:18px"><p style="margin:0"><b>Hecho con ShopList360</b>: listas de la compra y gastos compartidos con tu familia o amigos. Gratis, sin anuncios y sin registrarse.</p><a class="btn wide" href="https://appsis360.com/apps/shoplist360/" target="_blank" rel="noopener">Conocer ShopList360</a></div>`;
+ if(VST.cargando&&!VST.c){$('view').innerHTML='<div class="empty"><h2>Cargando el viaje…</h2></div>';return}
+ if(VST.error){const m={codigo:'Este enlace ya no funciona: se ha anulado o no existe. Pide uno nuevo a quien te lo envió.',borrada:'Este viaje se ha eliminado.',caducado:'Este enlace ha caducado: el viaje se cerró hace más de 2 meses.',red:'No se puede cargar el viaje. Comprueba la conexión y vuelve a intentarlo.'}[VST.error]||'No se puede mostrar el viaje.';
+  $('view').innerHTML=`<div class="empty"><h2>No se puede ver el viaje</h2><p>${esc(m)}</p>${VST.error==='red'?'<button class="btn pri" data-act="verOtraVez">Reintentar</button>':''}</div>${promo}`;return}
+ const c=VST.c;if(!c){$('view').innerHTML='<div class="empty"><h2>No se puede ver el viaje</h2></div>'+promo;return}
+ const hec=items(c.id).filter(i=>i.hecho),g=gastos(c),np=cMembers(c).length,pend=hec.filter(i=>i.precio==='').length,tot=hec.reduce((s,i)=>s+(+i.precio||0),0);
+ const gs=[...hec].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||b.en-a.en),dK=i=>i.fecha||ymd(new Date(i.en)),dTot={};for(const i of gs)dTot[dK(i)]=(dTot[dK(i)]||0)+(+i.precio||0);
+ let last='',lista='';for(const i of gs){const d=dK(i);if(d!==last){lista+=`<div class="gday"><span>${esc(new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}))}</span><span>${esc(money(dTot[d]))}</span></div>`;last=d}
+  const ext=i.mon&&i.mon!=='EUR',p0=i.precio==='';lista+=`<div class="item gasto"><span class="gav">${av(i.por)}</span><div class="body"><span class="l1"><span class="nm">${esc(i.nombre)}</span>${entreTag(i,c)}</span><span class="nt">Pagó ${esc(who(i.por).nombre)}${i.nota?' · '+esc(i.nota):''}</span></div><span class="gimp${p0?' pend':''}"><b>${esc(p0?fmtMon(i.imp,i.mon):money(i.precio))}</b>${p0?'<small class="sp">cambio pendiente</small>':ext?`<small>${esc(fmtMon(i.imp,i.mon))}</small>`:''}</span></div>`}
+ const rep=g.total&&g.completo?`<div class="zone stack" style="gap:6px"><p style="margin:0"><b>A cada uno le toca:</b></p><div class="ltoca">${g.ids.filter(id=>g.share[id]).map(id=>`<span>${av(id)}${esc(who(id).nombre)} <b>${esc(eur(g.share[id]))}</b></span>`).join('')}</div>
+  ${g.tr.length?g.tr.map(t=>`<p class="trf" style="margin:0"><b>${esc(who(t.de).nombre)}</b> paga <b class="am">${esc(eur(t.v))}</b> a <b>${esc(who(t.a).nombre)}</b></p>`).join(''):'<p style="margin:0;color:var(--okl)"><b>Todo cuadrado.</b></p>'}</div>`
+  :hec.length?`<p class="note" style="margin:0">El reparto final saldrá cuando todos los gastos estén pasados a €.</p>`:'';
+ $('view').innerHTML=`<section class="sec"><p class="note" style="margin:0">Solo para ver · se actualiza solo${VST.sinRed?' · sin conexión, mostrando lo último':''}</p><h1 style="margin:4px 0 0">${esc(c.nombre)}</h1>${c.estado==='cerrada'?'<p class="note" style="margin:2px 0 0">Viaje cerrado</p>':''}
+ <div class="vsum" style="margin-top:12px"><div class="l"><span>${pend?'Total provisional':'Total del viaje'}</span><b>${esc(money(tot))}</b></div><div class="r"><span>${hec.length} gasto${hec.length===1?'':'s'} · ${np} persona${np===1?'':'s'}</span></div></div></section>
+ ${rep?`<section class="sec"><h2>Reparto</h2>${rep}</section>`:''}
+ <section class="sec"><h2>Gastos <span class="n">${gs.length}</span></h2><div class="list">${lista||'<div class="empty">Aún no hay gastos.</div>'}</div></section>
+ <p class="note" style="text-align:center">Actualizado a las ${esc(new Date(VST.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}. Lo apunta el grupo desde la app.</p>${promo}`}
+if(VER){setTimeout(verCargar,0);setInterval(()=>{if(document.visibilityState==='visible')verCargar()},30000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCargar()})}
 
 /* ---------- añadir por voz: de una frase a productos ---------- */
 const NUMS={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,cien:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,setecientos:700,mil:1000};
@@ -1306,6 +1352,7 @@ const MANUAL=[
  ['Editar o asignar un producto','Toca el nombre del producto para cambiar nombre, cantidad, nota, precio o <b>quién lo compra</b> (encargo). En las cestas con encargos, el filtro «Lo mío» muestra solo lo que te toca.'],
  ['Eliminar productos','Toca el producto y pulsa <b>Eliminar</b>: desaparece de la lista, pero queda anotado en la Actividad y puedes deshacerlo. Si marcas «no volver a sugerirlo», tampoco saldrá en «Comprados otras veces».<br>Para limpiar las sugerencias: en la cesta, «Ver todos» → la <b>✕</b> de cada producto. Los eliminados quedan en «Eliminados de las sugerencias», desde donde se pueden <b>recuperar</b>.'],
  ['Categorías: ordenar las cestas especiales','Cada cesta especial tiene una <b>categoría</b>: Recetas, Regalos, Fiestas y celebraciones, Viajes, Casa u Otras, o una tuya con <b>+ Nueva…</b> (por ejemplo «Cole»). Se elige al crearla o en <b>⋯ → Más opciones → Datos de la cesta</b>, y la ve todo el grupo. En <b>Cestas</b> se agrupan por categoría: toca el título de un grupo para <b>plegarlo o desplegarlo</b> (se recuerda en tu móvil) y con el botón de <b>filtro</b> de arriba (el embudo, junto a la campana) puedes ver solo una categoría o un grupo. Las cestas de antes se colocan solas según su nombre u ocasión; si alguna no cuadra, cámbiala.'],
+ ['Compartir un viaje con quien no tiene la app','En un viaje: <b>⋯ → Compartir para ver → Crear enlace</b> y envíalo por WhatsApp. Quien lo abre ve el viaje al día (gastos, total y quién paga a quién) <b>sin instalar nada y sin poder cambiar nada</b>. Solo deja ver ese viaje. Puedes <b>anular</b> el enlace desde el mismo sitio; caduca 2 meses después de cerrar el viaje.'],
  ['Añadir con Siri o el Apple Watch','Dentro de una cesta (compartida o privada): <b>⋯ → Añadir con Siri / reloj</b> → <b>Crear mi código</b> (una sola vez por grupo) y añade el atajo <b>«A la compra»</b> en el iPhone. Elige ahí a qué cesta van los productos (por defecto, la compra semanal); se puede cambiar cuando quieras sin tocar el atajo. Después di <b>«Oye Siri, a la compra»</b> y dicta: «leche, dos docenas de huevos y tomates». Se añade para todo el grupo y les llega el aviso. El código solo sirve para añadir productos (no deja ver ni borrar) y se puede <b>anular</b> cuando quieras. Necesita conexión. En Android se puede hacer con una app de atajos web (petición POST con <b>codigo</b> y <b>texto</b>).'],
  ['Recetas: la compra de un plato','En la pestaña <b>Recetas</b>: 1) escribe el plato y pulsa <b>Buscar</b>: se abre Google. Elige la receta y, en Android, pulsa <b>Compartir → ShopList360</b>; en iPhone, copia el enlace y vuelve. 2) Pega el enlace y pulsa <b>Leer ingredientes</b>. La app lee los ingredientes de la web, ajusta las cantidades a las personas que digas y desmarca lo que suele haber en casa (sal, aceite…). Eliges si va a una <b>cesta nueva</b> o a una que ya tengas, y cada producto lleva la nota «Para …». Sin conexión puedes usar el <b>recetario</b> (38 platos habituales). Desde una cesta: ⋯ → <b>Añadir desde una receta</b>. Algunas webs (blogs pequeños, vídeos) no traen la lista de ingredientes en un formato que se pueda leer: prueba con otra.'],
  ['Copiar, cerrar y eliminar cestas','Con <b>Hacer copia</b> repites una cesta (también en otro grupo). En <b>Más…</b> puedes cambiar nombre o fecha, cerrar o reabrir. <b>Eliminar</b> siempre pide confirmación y se puede deshacer justo después.'],
@@ -1354,7 +1401,7 @@ async function datosCambio(imp,mon,fecha){if(mon==='EUR')return {precio:imp,camb
  const fx=await tipoCambio(mon,fecha);if(!fx)return {precio:'',cambio:'',cfecha:'',fuente:''};
  return {precio:aEur(imp,fx.r),cambio:String(fx.r),cfecha:fx.d,fuente:fx.src}}
 let fxBusy=false;
-async function fxPend(manual){if(fxBusy||!navigator.onLine)return 0;fxBusy=true;let n=0;
+async function fxPend(manual){if(VER||fxBusy||!navigator.onLine)return 0;fxBusy=true;let n=0;
  try{const pend=Object.values(M.items).filter(i=>i.gasto&&!i.borrado&&i.mon&&i.mon!=='EUR'&&i.precio===''&&i.imp!==''&&M.cestas[i.c]&&isMine(M.cestas[i.c])&&(manual||i.addPor===cfg.yo.id||Date.now()-i.addEn>6*3600e3));
   for(const i of pend){const x=await datosCambio(i.imp,i.mon,i.fecha);if(x.precio!==''){commit(()=>emit('item.edit',i.c,i.id,x));n++}}}
  finally{fxBusy=false}
@@ -2108,6 +2155,15 @@ const A={
   const a2=$('addN');if(a2){const p=a2.value.split(/[,;]/);p.pop();a2.value=p.length?p.join(',').trim()+', ':'';a2.focus()}pintaSug()},
  recDesde(b){RC.dest=b.dataset.id;location.hash='#recetas'},
  siri(b){siriSheet(b.dataset.id)},
+ verShare(b){verSheet(b.dataset.id)},
+ verOtraVez(){VST={cargando:true,error:'',t:0,c:null};verRender();verCargar()},
+ async verCrear(b){const cid=b.dataset.id,c=M.cestas[cid];if(!c)return;b.disabled=true;b.textContent='Creando…';
+  try{if(pend.length)await sync();const codigo=uid(26);await rpc('sl360_ver_alta',{g:c.g,codigo,cesta:cid});cfg.ver=cfg.ver||{};cfg.ver[cid]=codigo;save();verSheet(cid)}
+  catch(e){b.disabled=false;b.textContent='Crear enlace';toast(/cesta no encontrada/.test(e.message||'')?'El viaje aún no está en el servidor: espera a ver «Al día» y prueba otra vez':'Necesitas conexión para crear el enlace')}},
+ async verCopia(b){try{await navigator.clipboard.writeText(verLink(cfg.ver[b.dataset.id]));toast('Enlace copiado')}catch(e){toast('Mantén pulsado el enlace para copiarlo')}},
+ verAnular(b){sheet(`${shHead('¿Anular el enlace?')}<p style="margin:0">Quien lo tenga ya no podrá ver el viaje. Después puedes crear otro.</p><div class="row"><button class="btn wide" data-act="verShare" data-id="${esc(b.dataset.id)}" style="flex:1">Cancelar</button><button class="btn pri wide" data-act="verAnularOk" data-id="${esc(b.dataset.id)}" style="flex:1">Anular</button></div>`)},
+ async verAnularOk(b){const cid=b.dataset.id,c=M.cestas[cid],codigo=cfg.ver?.[cid];if(!c||!codigo)return;
+  try{await rpc('sl360_ver_baja',{g:c.g,codigo});delete cfg.ver[cid];save();toast('Enlace anulado');verSheet(cid)}catch(e){toast('Necesitas conexión para anularlo')}},
  async siriCrear(b){const cid=b.dataset.id,c=M.cestas[cid];if(!c||cfg.demo)return;b.disabled=true;b.textContent='Creando…';
   const cs=siriCestas(c.g),dest=(cs.find(x=>x.tipo==='abierta')||c).id;
   try{const codigo=uid(26);
@@ -2202,7 +2258,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
-<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v54" defer></script>
-<script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días). Si enciendes los recordatorios de temporada, se guarda que los quieres y el último día de uso. La zona de los platos típicos se guarda en tu móvil y, si tienes los recordatorios encendidos, también en el servidor (solo la zona, nunca tu ubicación)." defer></script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v55" defer></script>
+<script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si compartes un viaje para ver, se guarda la huella del enlace (no el enlace). Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días). Si enciendes los recordatorios de temporada, se guarda que los quieres y el último día de uso. La zona de los platos típicos se guarda en tu móvil y, si tienes los recordatorios encendidos, también en el servidor (solo la zona, nunca tu ubicación)." defer></script>
 </body>
 </html>

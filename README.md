@@ -13,11 +13,18 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v46 (26/12/2026).** Aparece en el pie de la app.
+**Versión actual: v55 (01/01/2027).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v55 · 01/01/2027 · Compartir un viaje para verlo sin la app
+- En un viaje: **⋯ → Compartir para ver → Crear enlace**, y se envía por WhatsApp o se copia. Pensado para las personas sin app del viaje.
+- Quien abre el enlace (móvil u ordenador, **sin instalar nada**) ve el viaje **al día**: total, reparto (cuánto le toca a cada uno y quién paga a quién) y los gastos por día con quién pagó. Se actualiza cada 30 segundos y al volver a la pestaña. **No puede cambiar nada.** Abajo, una invitación a conocer ShopList360.
+- En ese modo la app **no lee ni guarda nada** en el móvil de quien lo abre (aunque tenga ShopList360 con sus datos).
+- **Seguridad:** el enlace solo deja ver ese viaje; en el servidor se guarda solo la huella del código; no devuelve el código del grupo ni claves, ni avisos ni invitaciones. Se puede **anular** y caduca 2 meses después de cerrar el viaje. Si el viaje se elimina, deja de verse.
+- Servidor (ya aplicado en GpMTracker): tabla `sl360_ver`, funciones `sl360_ver_alta`, `sl360_ver_baja` (comprueban el código del grupo) y `sl360_ver_datos` (con el código del enlace). `sl360_limpiar_inactivos` borra también estos enlaces. Copia en `supabase-ver.sql`. Probado en una transacción deshecha (otra cesta, avisos, claves y código del grupo no salen; caducidad; anular).
 
 ### v54 · 28/12/2026 · Recordatorios activados por defecto
 - `cfg.temporada` vale por defecto «sí» (`tempOn()`); solo se apaga si la persona lo desmarca o dice «No, gracias». La pregunta tras la primera cesta solo sale si aún no se han permitido los avisos.
@@ -655,7 +662,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v47`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v56`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
