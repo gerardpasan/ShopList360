@@ -13,11 +13,18 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v55 (01/01/2027).** Aparece en el pie de la app.
+**Versión actual: v56 (01/01/2027).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v56 · 01/01/2027 · Enlaces de invitación cortos
+- Los enlaces para invitar a un grupo o a una cesta pasan de más de 200 caracteres a unos **70**: `https://shoplist360.appsis360.com/#unir=SL3.<grupo>` (y `.<cesta>` si es para una cesta). Antes llevaban dentro el nombre del grupo y la conexión al servidor.
+- El nombre del grupo (y de la cesta) se pide al abrir el enlace (función `sl360_inv_info`, con el código del grupo; no da acceso nuevo, porque quien tiene ese código ya puede leer el grupo). Si el grupo no existe, la app avisa de que la invitación no es válida. Sin conexión sale «Grupo» y el nombre llega al sincronizar.
+- Al abrir un enlace de cesta, la pantalla dice «Para la cesta «…»» y, al unirse, va directa a ella.
+- **Los enlaces largos ya enviados siguen funcionando.** Si el grupo usa otro servidor (Avanzado), se sigue usando el enlace largo.
+- «Pegar invitación» reconoce también los enlaces cortos dentro de un mensaje.
 
 ### v55 · 01/01/2027 · Compartir un viaje para verlo sin la app
 - En un viaje: **⋯ → Compartir para ver → Crear enlace**, y se envía por WhatsApp o se copia. Pensado para las personas sin app del viaje.
@@ -662,7 +669,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v56`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v57`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.

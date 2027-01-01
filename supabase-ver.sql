@@ -59,3 +59,21 @@ begin
   return jsonb_build_object('ok', true, 'cesta', v.cesta, 'filas', filas);
 end $$;
 -- Además, sl360_limpiar_inactivos() borra también los enlaces (sl360_ver) de los grupos inactivos.
+
+-- ============ v56 · Enlaces de invitación cortos ============
+-- El enlace lleva solo el código del grupo (y la cesta); el nombre se pide aquí.
+create or replace function public.sl360_inv_info(g text, c text default null)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare gn text; cn text;
+begin
+  if g is null or g !~ '^[A-Za-z0-9_-]{20,100}$' then return null; end if;
+  select left(e.datos->'d'->>'nombre', 60) into gn from public.sl360_eventos e
+    where e.grupo = g and e.datos->>'k' = 'grupo.nombre' order by e.n desc limit 1;
+  if gn is null then return null; end if;
+  if c is not null and c ~ '^[A-Za-z0-9_-]{1,64}$' then
+    select left(e.datos->'d'->>'nombre', 60) into cn from public.sl360_eventos e
+      where e.grupo = g and e.datos->>'c' = c and e.datos->>'k' in ('cesta.crear','cesta.editar') and e.datos->'d' ? 'nombre'
+      order by e.n desc limit 1;
+  end if;
+  return jsonb_strip_nulls(jsonb_build_object('grupo', gn, 'cesta', cn));
+end $$;

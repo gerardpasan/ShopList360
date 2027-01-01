@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-SAada4on+73KjuQrj8dkoi+aLchw2P8/R2MYo4BXOV8=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-HR49weOzECSb3CVp0w0MgXVJcyqpX+SoDMS0H0v5dPM=' 'sha256-qJfsyfiTl4g4JTMB3q1u8E4V4QJQmtBF8KdjqKNf9qc=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.frankfurter.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShopList360 · Lista de la compra compartida en familia</title>
@@ -635,7 +635,7 @@ html[data-pal=noche]{color-scheme:dark;--k2:#111312;--k3:#0C110E;--k4:#90D1AC;--
 
 <script>
 {
-const APP_VERSION='v55',APP_DATE='01/01/2027';
+const APP_VERSION='v56',APP_DATE='01/01/2027';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(n=10)=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
@@ -860,7 +860,7 @@ function render(){if(VER)return verRender();if(location.hash==='#nueva'&&cfg&&!s
 const yaApp=()=>isStandalone()||!invRaw?'':`<div class="zone stack"><h3>¿Ya tienes ShopList360 instalada?</h3><p class="note" style="margin:0">Este enlace se ha abierto en el navegador, no en la app. Para unirte desde la app:</p><ol class="pasos"><li>Pulsa <b>Copiar invitación</b>.</li><li>Abre ShopList360 desde su icono (la bolsa amarilla).</li><li>Ve a <b>Grupos → Tengo una invitación → Pegar invitación</b>.</li></ol><button class="btn pri wide" data-act="copyRaw">Copiar invitación</button><p class="note" style="margin:0">Si no la tienes instalada, únete aquí y luego instálala con el botón amarillo de la flecha.</p></div>`;
 const invTxt=(intro,link)=>intro+' '+link+'\n\nShopList360 se usa desde la app: abre el enlace, instálala si aún no la tienes y ábrela desde su icono. Si la invitación no aparece sola, copia este mensaje y en la app ve a Grupos → Tengo una invitación → Pegar invitación.';
 function vWelcome(){const inv=pendingInvite();return `<div class="stack" style="padding:28px 0">
- <h1>${inv?'Te han invitado a '+esc(inv.g.nombre):'La lista de la compra compartida'}</h1>
+ <h1>${inv?'Te han invitado a '+esc(inv.g.nombre):'La lista de la compra compartida'}</h1>${inv&&inv.cn?`<p style="margin:0">Para la cesta <b>«${esc(inv.cn)}»</b>.</p>`:''}
  <p class="note" style="font-size:16px">${inv?'Escribe tu nombre para que los demás sepan quién añade y quién compra cada cosa.':'Crea grupos (familia, piso, amigos…) y comparte cada cesta solo con el grupo que quieras. Tachas lo que compras y todos ven quién lo ha comprado. Funciona sin cobertura.'}</p>
  <div class="card stack">
   <label class="f">Tu nombre<input id="w_nombre" autocomplete="given-name" placeholder="Ej. Marta"></label>
@@ -978,7 +978,9 @@ function vActividad(){let a=M.act.slice().reverse().filter(e=>(!fWho||e.a===fWho
  <label class="f" style="flex:1 1 150px">Cesta<select id="fCesta"><option value="">Todas</option>${cs.map(c=>`<option value="${esc(c.id)}"${c.id===fCesta?' selected':''}>${esc(c.nombre)}</option>`).join('')}</select></label></div></div>
  <div class="feed">${out||'<div class="empty">Todavía no hay movimientos.</div>'}</div>`}
 
-function inviteCode(g,cid){const o={g:{id:g,nombre:GN(g)},s:cfg.sync};if(cid)o.c=cid;return 'SL360.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'')}
+// v56: con el servidor de ShopList360 el enlace lleva solo el código del grupo (y la cesta): SL3.<grupo>[.<cesta>]. El nombre se pide al abrirlo.
+function inviteCode(g,cid){if(cfg.sync&&cfg.sync.url===CLOUD_DEF.url)return 'SL3.'+g+(cid?'.'+cid:'');
+ const o={g:{id:g,nombre:GN(g)},s:cfg.sync};if(cid)o.c=cid;return 'SL360.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'')}
 const inviteLink=(g,cid)=>location.origin+location.pathname+'#unir='+inviteCode(g,cid);
 function vGrupos(){const me=who(cfg.yo.id);
  const gCard=gr=>{const ms=gMembers(gr.id).sort((a,b)=>who(b).ult-who(a).ult),nc=Object.values(M.cestas).filter(c=>c.g===gr.id&&!c.borrada).length;
@@ -1935,7 +1937,14 @@ function pdfFile(id){const J=window.jspdf?.jsPDF;if(!J){pdfLib().then(ok=>toast(
 function dlFile(f){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
 /* ---------- invitations by link ---------- */
-function parseInvite(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return invOk(o)&&o.s&&typeof o.s.url==='string'&&claveOk(o.s.key)?o:null}catch(e){return null}}
+function parseInvite(t){const k=String(t||'').match(/SL3\.([A-Za-z0-9_-]{20,100})(?:\.([A-Za-z0-9_-]{1,64}))?(?![A-Za-z0-9_.-])/);
+ if(k){const o={g:{id:k[1],nombre:'Grupo'},s:{...CLOUD_DEF},corto:true};if(k[2])o.c=k[2];if(!invOk(o))return null;invInfo(o);return o}
+ return parseInviteLargo(t)}
+async function invInfo(o){try{const r=await fetch(CLOUD_DEF.url+'/rest/v1/rpc/sl360_inv_info',{method:'POST',headers:{apikey:CLOUD_DEF.key,'Content-Type':'application/json'},body:JSON.stringify({g:o.g.id,c:o.c||null})});
+ const x=r.ok?await r.json():null;if(x&&typeof x.grupo==='string'){o.g.nombre=x.grupo.slice(0,60);if(typeof x.cesta==='string')o.cn=x.cesta.slice(0,60)}
+ else if(r.ok&&invite===o){invite=null;toast('Esta invitación ya no es válida: pide un enlace nuevo a quien te la envió')}
+ render()}catch(e){}} // sin conexión: se queda «Grupo» y el nombre llega al sincronizar
+function parseInviteLargo(t){const m=String(t||'').match(/SL360\.([A-Za-z0-9+/]+)/);if(!m)return null;try{let s=m[1];while(s.length%4)s+='=';const o=JSON.parse(decodeURIComponent(escape(atob(s))));return invOk(o)&&o.s&&typeof o.s.url==='string'&&claveOk(o.s.key)?o:null}catch(e){return null}}
 let invite=null;const pendingInvite=()=>invite;
 {const qs=new URLSearchParams(location.search);if(qs.has('url')||qs.has('text')||qs.has('title')){const t=[qs.get('url'),qs.get('text'),qs.get('title')].map(x=>String(x||'').slice(0,2000)).join(' ');const m=t.match(/https?:\/\/[^\s<>"'«»]+/i);if(m)RC.comp=m[0];history.replaceState(null,'',location.pathname+'#recetas')}}
 let invRaw='';
@@ -2258,7 +2267,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 if('serviceWorker' in navigator){const modo=()=>{try{navigator.serviceWorker.controller?.postMessage({t:'modo',sa:isStandalone()})}catch(e){}};modo();navigator.serviceWorker.addEventListener('controllerchange',modo);navigator.serviceWorker.ready.then(modo).catch(()=>{})}
 }
 </script>
-<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v55" defer></script>
+<script src="aviso360.js" data-app="shoplist360" data-nombre="ShopList360" data-version="v56" defer></script>
 <script src="privacidad360.js" data-app="shoplist360" data-nombre="ShopList360" data-resumen="Las listas y las cestas compartidas se guardan en Supabase para que las vean los miembros de tu grupo, y nadie más. Mientras el grupo se use, se conservan todas sus cestas, también las antiguas. Si un grupo pasa 18 meses sin ningún cambio, se borra del servidor. Si activas los avisos, se guarda la suscripción de notificaciones de tu navegador. Si compartes un viaje para ver, se guarda la huella del enlace (no el enlace). Si usas Siri, se guarda la huella de tu código (no el código); en las cestas privadas, lo que dictas espera cifrado para tu móvil hasta que abres la app y se borra al recogerlo (como mucho 14 días). Si enciendes los recordatorios de temporada, se guarda que los quieres y el último día de uso. La zona de los platos típicos se guarda en tu móvil y, si tienes los recordatorios encendidos, también en el servidor (solo la zona, nunca tu ubicación)." defer></script>
 </body>
 </html>
