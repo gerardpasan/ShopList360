@@ -13,11 +13,20 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v56 (01/01/2027).** Aparece en el pie de la app.
+**Versión actual: v57 (02/01/2027).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v57 · 02/01/2027 · Foto del ticket y álbum del viaje
+- **Foto del ticket en cada gasto de viaje:** toca el gasto → **Hacer o elegir foto**. La app la **reduce antes de subirla** (como mucho unos 280 KB; una foto de móvil de 7 MB queda en unos 220 KB). La ve todo el grupo tocando el gasto (icono de cámara en la lista) y también quien tenga el enlace **Compartir para ver** («Ver ticket»). Se puede **cambiar** o **quitar**.
+- **Álbum del viaje:** en **Datos de la cesta** de un viaje, campo para pegar el enlace de un álbum compartido (Google Fotos, iCloud…). Sale como botón **Álbum de fotos del viaje** en el viaje y en el enlace para ver. Solo admite enlaces `https://`.
+- **Límites** (la base de datos gratuita es de 500 MB y se comparte con Time360): 100 fotos por viaje, 25 MB por grupo, 150 MB en total. Se necesita conexión para subir y ver las fotos.
+- **Borrado automático** (tarea diaria): fotos de viajes eliminados, de gastos eliminados hace más de 7 días y de viajes cerrados hace más de 90 días.
+- **Privacidad:** las fotos se guardan en el servidor **sin cifrar**, como el resto de datos del grupo. Solo se pueden pedir con el código del grupo o con el enlace «Compartir para ver» de ese viaje; la tabla no se puede leer directamente.
+- No disponible en viajes privados («Solo yo») ni en el modo de ejemplo.
+- Servidor (ya aplicado en GpMTracker): tabla `sl360_fotos`; funciones `sl360_foto_subir` (valida que sea una imagen JPEG/WebP en base64 y su tamaño), `sl360_foto_bajar`, `sl360_foto_borrar`, `sl360_ver_foto` y `sl360_fotos_limpiar` (interna, la llama `sl360_limpiar_inactivos`). Copia en `supabase-fotos.sql`. Probado en una transacción deshecha: texto que no es imagen, foto enorme, otro grupo, enlace de otra cesta y limpieza.
 
 ### v56 · 01/01/2027 · Enlaces de invitación cortos
 - Los enlaces para invitar a un grupo o a una cesta pasan de más de 200 caracteres a unos **70**: `https://shoplist360.appsis360.com/#unir=SL3.<grupo>` (y `.<cesta>` si es para una cesta). Antes llevaban dentro el nombre del grupo y la conexión al servidor.
@@ -409,6 +418,7 @@ Todos los archivos van **juntos en la raíz** del repositorio, sin carpetas:
 | `sl360-push-index.ts`, `sl360-push-webpush.ts` | Código de la función de Supabase que envía los avisos (ya desplegada; solo como copia). La app no los necesita. |
 | `sl360-receta-url-index.ts`, `supabase-recetas.sql` | Recetas de Internet: función de Supabase que lee los ingredientes y cupo diario (ya instalados en GpMTracker; solo como copia). |
 | `supabase-voz.sql`, `sl360-voz-index.ts` | Añadir con Siri: tabla de códigos y funciones (ya instalados en GpMTracker; solo como copia). |
+| `supabase-fotos.sql` | Fotos de tickets de los viajes (ya instalado en GpMTracker; solo como copia). |
 | `recalcular-csp.py` | Recalcula la política de seguridad (CSP) de `index.html` tras cualquier cambio. La app no lo usa. |
 | `README.md` | Este documento. |
 
@@ -669,7 +679,7 @@ Qué protege la app y qué no (revisión del 12/12/2026, v20):
 ## 11. Publicar una versión nueva
 
 1. **Si has tocado `index.html`, ejecuta `python3 recalcular-csp.py index.html`**: la CSP lleva la huella de los scripts y, si no se recalcula, la app no arranca (pantalla en blanco).
-2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v57`). Así todos los móviles se actualizan.
+2. Comprueba que `APP_VERSION` en `index.html` y `VERSION` en `sw.js` tienen el mismo número nuevo (por ejemplo `v58`). Así todos los móviles se actualizan.
 3. Añade la versión al **Historial de versiones** de este README.
 4. Sube los archivos nuevos a GitHub (a la raíz).
 5. Los móviles cogen la versión nueva al abrir la app con internet; la segunda apertura ya la muestra. El pie indica qué versión tiene cada móvil.
