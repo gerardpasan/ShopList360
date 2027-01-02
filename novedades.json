@@ -1,5 +1,15 @@
 [
  {
+  "version": "v58",
+  "fecha": "02/01/2027",
+  "titulo": "Grupos más seguros",
+  "cambios": [
+   "Al quitar a alguien, el grupo cambia su clave: ya no podrá volver a entrar ni ver nada nuevo, aunque conserve la invitación.",
+   "Nuevo en Grupos → Seguridad del grupo: «Cambiar la clave del grupo», por si alguien salió o una invitación se perdió.",
+   "Los demás no tienen que hacer nada. Las invitaciones y los enlaces «solo ver» enviados antes dejan de valer."
+  ]
+ },
+ {
   "version": "v57",
   "fecha": "02/01/2027",
   "titulo": "Fotos de los tickets del viaje",

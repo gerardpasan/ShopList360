@@ -13,11 +13,15 @@ La lista de la compra compartida de la familia. Hermana de StatBench360 y Time36
 - Cada acción queda registrada: quién añadió, quién compró, cuándo y a qué precio.
 - Funciona **sin cobertura** y se instala en el móvil como una app.
 
-**Versión actual: v57 (02/01/2027).** Aparece en el pie de la app.
+**Versión actual: v58 (02/01/2027).** Aparece en el pie de la app.
 
 ---
 
 ## Historial de versiones
+
+### v58 · 02/01/2027 · Al quitar a alguien, el grupo cambia de clave
+- Quien quita (o pulsa **Grupos → Seguridad del grupo → Cambiar la clave**) genera una clave nueva y la deja cifrada para el móvil de cada miembro que sigue; la antigua solo devuelve ese aviso. Pasan a la nueva todos los cambios, fotos y códigos de Siri; los enlaces «solo ver» se anulan.
+- Servidor: `supabase-renovar.sql` (tabla `sl360_renovados`, función `sl360_renovar`, y topes por conexión en `sl360_push` y `sl360_foto_subir`).
 
 ### v57 · 02/01/2027 · Foto del ticket y álbum del viaje
 - **Foto del ticket en cada gasto de viaje:** toca el gasto → **Hacer o elegir foto**. La app la **reduce antes de subirla** (como mucho unos 280 KB; una foto de móvil de 7 MB queda en unos 220 KB). La ve todo el grupo tocando el gasto (icono de cámara en la lista) y también quien tenga el enlace **Compartir para ver** («Ver ticket»). Se puede **cambiar** o **quitar**.
